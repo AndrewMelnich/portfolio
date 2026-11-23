@@ -10,6 +10,10 @@
     padding-top: 96px;
     scroll-margin-top: 96px;
 
+    @include tablet {
+        min-height: 50lvh;
+    }
+
     @include mobile() {
         padding-top: 72px;
         scroll-margin-top: 80px;
