@@ -56,10 +56,6 @@
     }
 }
 
-.case-view__role {
-    color: rgb(255 255 255 / 48%);
-}
-
 .case-view__title {
     max-width: 18ch;
     color: #fff;
@@ -88,6 +84,7 @@
     margin-top: 8px;
 }
 
+.case-view__role,
 .case-view__tag {
     pointer-events: none;
     padding: 6px 12px;

@@ -50,9 +50,9 @@ const keyVisualShape = item.liveUrl ? `/nextapi/site-icon/?src=${encodeURICompon
             </div>
         )}
 
-        <p class="case-view__role label" data-reveal data-reveal-delay={0.04}>
+        <span class="case-view__role text-tag" data-reveal data-reveal-delay={0.04}>
             {tp(roleLabel, locale)}
-        </p>
+        </span>
         <h1 class="case-view__title h1">{tp(title, locale)}</h1>
         <p class="case-view__lead text-lead-l" data-reveal data-reveal-delay={0.1}>
             {tp(item.teaser[locale], locale)}
