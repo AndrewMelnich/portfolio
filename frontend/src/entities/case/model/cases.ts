@@ -42,21 +42,21 @@ export const CASES: ICase[] = [
         slug: 'tnf',
         title: { ru: 'TNF', en: 'TNF' },
         teaser: {
-            ru: 'Промышленно-энергетический форум: регистрация, сервисы участников, плотная сетка страниц.',
-            en: 'Industrial energy forum — registration, participant services, a dense set of pages.',
+            ru: 'Сайт международного промышленно-энергетического форума: выставка, программа, сервисы участников и интерактивные разделы.',
+            en: 'International industrial energy forum site: exhibition, programme, participant services and interactive sections.',
         },
         description: {
             ru: [
-                'Забрал проект с готовой главной и несколькими страницами — ведущий разработчик уволился. Дальше месяцы срочных экранов. Это был мой первый проект на Next.js.',
-                'Потом около двух лет поддержки с задачами «надо вчера», особенно перед форумами. Темп жёсткий — а сайт один из тех, чем горжусь.',
+                'Подключился к проекту после готовой главной страницы и продолжил разработку сайта. Среди наиболее сложных задач — интерактивная карта выставки и реализация страницы Live с использованием Three.js.',
+                'Отдельно — динамический фон на Canvas, генерация PDF и масштабная оптимизация проекта на Next.js. Почти два года сопровождения и развития: доработки функциональности, технические задачи и подготовка сайта к очередным форумам.',
             ],
             en: [
-                'Took over a site with a homepage and a few pages after the lead left. Months of urgent screens followed. My first Next.js project.',
-                'Then about two years of support with "needed yesterday" tasks, especially before each forum. Tough pace — and a site I\'m proud of.',
+                'Joined after the homepage was already in place and continued building the site. The hardest parts — an interactive exhibition map and the Live page with Three.js.',
+                'Also delivered a dynamic Canvas background, PDF generation and a major Next.js performance pass. Nearly two years of support and growth: feature work, technical tasks and getting the site ready for each new forum.',
             ],
         },
         role: 'built',
-        tags: ['Next.js', 'support'],
+        tags: ['Next.js', 'Three.js', 'support'],
         featured: true,
         liveUrl: 'https://oilgasforum.ru/',
         image: {
