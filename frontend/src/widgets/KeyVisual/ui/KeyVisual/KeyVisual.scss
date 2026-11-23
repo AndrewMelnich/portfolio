@@ -18,6 +18,14 @@
 
     @media (max-width: 1024px) {
         --kv-fit-frame-inline: 1;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgb(0 0 0 / 40%);
+            pointer-events: none;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {

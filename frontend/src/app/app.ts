@@ -86,6 +86,12 @@ function isSamePageHashLink(link: HTMLAnchorElement) {
     return url.pathname === window.location.pathname && url.hash.length > 1;
 }
 
+function isSamePageHomeLink(link: HTMLAnchorElement) {
+    const url = new URL(link.href, window.location.href);
+
+    return url.pathname === window.location.pathname && url.search === window.location.search && url.hash.length <= 1;
+}
+
 function clearAnchorHash() {
     const id = window.location.hash.slice(1);
 
@@ -188,25 +194,34 @@ function flushTransitionScroll() {
 
 lockInstantScroll();
 
-document.addEventListener(
-    'click',
-    (event) => {
-        const target = event.target;
+// fallow-ignore-next-line complexity -- capture: block same-page home VT, arm hash smooth-scroll
+function onCaptureNavClick(event: MouseEvent) {
+    const target = event.target;
 
-        if (!(target instanceof Element)) {
-            return;
-        }
+    if (!(target instanceof Element)) {
+        return;
+    }
 
-        const link = target.closest('a[href]');
+    const link = target.closest('a[href]');
 
-        if (!(link instanceof HTMLAnchorElement) || !isSamePageHashLink(link)) {
-            return;
-        }
+    if (!(link instanceof HTMLAnchorElement)) {
+        return;
+    }
 
-        armSmoothScrollForHash();
-    },
-    true,
-);
+    if (isSamePageHomeLink(link)) {
+        event.preventDefault();
+
+        return;
+    }
+
+    if (!isSamePageHashLink(link)) {
+        return;
+    }
+
+    armSmoothScrollForHash();
+}
+
+document.addEventListener('click', onCaptureNavClick, true);
 
 document.addEventListener('astro:before-preparation', (event) => {
     const previousPath = 'from' in event && event.from instanceof URL ? event.from.pathname : window.location.pathname;

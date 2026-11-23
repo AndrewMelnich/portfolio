@@ -10,7 +10,7 @@ export type NavItem = {
 
 export const NAV_HASH_IDS = ['about', 'work', 'contact'] as const;
 
-export const SECTION_SPY_ORDER = ['work', 'about', 'contact'] as const;
+export const SECTION_SPY_ORDER = ['about', 'work', 'contact'] as const;
 
 const LABELS: Record<NavItemId, Record<AppLocale, string>> = {
     home: { ru: 'Главная', en: 'Home' },
