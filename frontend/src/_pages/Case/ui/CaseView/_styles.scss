@@ -1,3 +1,4 @@
+@use 'app/css/base/variables' as *;
 @use 'app/css/utils/mixins' as *;
 
 .case-view {
@@ -39,10 +40,6 @@
     border: 1px solid rgb(255 255 255 / 8%);
     border-radius: var(--base-border-radius);
 
-    @include mobile() {
-        max-width: 100%;
-    }
-
     .case-view__image {
         position: absolute;
         inset: 0;
@@ -54,6 +51,194 @@
         object-position: center top;
         border-radius: var(--base-border-radius);
     }
+}
+
+.case-view__media--gallery {
+    aspect-ratio: auto;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.case-view__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.case-view__gallery-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 15 / 9;
+    overflow: hidden;
+    background: rgb(255 255 255 / 4%);
+    border: 1px solid rgb(255 255 255 / 8%);
+    border-radius: var(--base-border-radius);
+
+    .case-view__image {
+        z-index: 0;
+        opacity: 0;
+        transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+
+        &.is-under {
+            z-index: 1;
+            opacity: 1;
+        }
+
+        &.is-active {
+            z-index: 2;
+            opacity: 1;
+            transition: none;
+        }
+
+        .case-view__gallery.is-busy & {
+            transition: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+}
+
+.case-view__gallery-fly {
+    position: fixed;
+    z-index: 40;
+    display: block;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    pointer-events: none;
+    transform-origin: top left;
+}
+
+.case-view__gallery-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.case-view__film {
+    @include hidden-scrollbar();
+
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
+
+    .case-view__gallery.is-busy & {
+        pointer-events: none;
+    }
+}
+
+.case-view__gallery-controls {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.case-view__film-item {
+    flex-shrink: 0;
+}
+
+.case-view__film-thumb {
+    position: relative;
+    display: block;
+    width: 64px;
+    aspect-ratio: 15 / 9;
+    overflow: hidden;
+    opacity: 0.45;
+    background: rgb(255 255 255 / 4%);
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 6px;
+    transition:
+        opacity $app-default-duration $app-default-easing,
+        border-color $app-default-duration $app-default-easing,
+        transform $app-press-duration $app-default-easing;
+
+    @include clickable;
+    @include press;
+
+    @include hover() {
+        opacity: 0.85;
+        border-color: rgb(255 255 255 / 22%);
+    }
+
+    &.is-active {
+        opacity: 1;
+        border-color: color-mix(in srgb, var(--neon) 70%, transparent);
+    }
+
+    @include mobile() {
+        width: 56px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.case-view__film-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    pointer-events: none;
+}
+
+.case-view__gallery-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: rgb(255 255 255 / 72%);
+    background: rgb(255 255 255 / 4%);
+    border-radius: 10px;
+    transition:
+        color $app-default-duration $app-default-easing,
+        background-color $app-default-duration $app-default-easing,
+        opacity $app-default-duration $app-default-easing,
+        transform $app-press-duration $app-default-easing;
+
+    @include clickable;
+    @include press;
+
+    @include hover() {
+        color: #fff;
+        background: rgb(255 255 255 / 10%);
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+        opacity: 0.35;
+        pointer-events: none;
+    }
+
+    @include mobile() {
+        width: 36px;
+        height: 36px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.case-view__gallery-icon {
+    display: block;
 }
 
 .case-view__title {

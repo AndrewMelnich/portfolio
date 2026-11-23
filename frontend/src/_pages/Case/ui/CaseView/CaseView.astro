@@ -4,6 +4,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { AppLocale } from '@/shared/config';
 import { SOCIALS } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
+import CaseGallery from './CaseGallery.astro';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'article'> & RawProps;
@@ -19,7 +20,12 @@ const roleLabel =
     item.role === 'built' ? (locale === 'en' ? 'From scratch' : 'С нуля') : locale === 'en' ? 'Support' : 'Поддержка';
 const liveLabel = locale === 'en' ? 'Visit site' : 'Смотреть сайт';
 const ctaLabel = locale === 'en' ? 'Discuss a project like this' : 'Обсудить похожий проект';
+const galleryLabel = locale === 'en' ? 'Screenshots' : 'Скриншоты';
+const prevSlideLabel = locale === 'en' ? 'Previous slide' : 'Предыдущий слайд';
+const nextSlideLabel = locale === 'en' ? 'Next slide' : 'Следующий слайд';
+const galleryStatus = locale === 'en' ? 'Slide {n} of {total}' : 'Слайд {n} из {total}';
 const keyVisualShape = item.icon?.src ?? '';
+const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
 ---
 
 <article
@@ -33,21 +39,32 @@ const keyVisualShape = item.icon?.src ?? '';
             {tp(backLabel, locale)}
         </a>
 
-        {item.image && (
-            <div class="case-view__media js-key-visual-anchor">
-                <img
-                    class="case-view__image"
-                    src={item.image.src}
-                    alt={item.image.alt ?? title}
-                    width={item.image.width ?? 1440}
-                    height={item.image.height ?? 900}
-                    title={item.image.title}
-                    loading="eager"
-                    fetchpriority="high"
-                    decoding="async"
-                    transition:name="case-active-image"
-                />
-            </div>
+        {gallery ? (
+            <CaseGallery
+                slides={gallery}
+                title={title}
+                galleryLabel={galleryLabel}
+                galleryStatus={galleryStatus}
+                prevSlideLabel={prevSlideLabel}
+                nextSlideLabel={nextSlideLabel}
+            />
+        ) : (
+            item.image && (
+                <div class="case-view__media js-key-visual-anchor">
+                    <img
+                        class="case-view__image"
+                        src={item.image.src}
+                        alt={item.image.alt ?? title}
+                        width={item.image.width ?? 1440}
+                        height={item.image.height ?? 900}
+                        title={item.image.title}
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="async"
+                        transition:name="case-active-image"
+                    />
+                </div>
+            )
         )}
 
         <span class="case-view__role text-tag" data-reveal data-reveal-delay={0.04}>
@@ -107,3 +124,15 @@ const keyVisualShape = item.icon?.src ?? '';
 <style lang="scss" is:global>
     @use './styles';
 </style>
+
+<script>
+    import { initCaseGallery } from './caseGallery';
+
+    const boot = () => {
+        initCaseGallery();
+    };
+
+    boot();
+    document.addEventListener('astro:page-load', boot);
+    document.addEventListener('astro:after-swap', boot);
+</script>

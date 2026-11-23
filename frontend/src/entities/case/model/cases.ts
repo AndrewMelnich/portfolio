@@ -31,6 +31,50 @@ export const CASES: ICase[] = [
             height: 612,
             alt: 'Российская энергетическая неделя — главная страница',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/ren/cover.jpg',
+                width: 1024,
+                height: 612,
+                alt: 'Российская энергетическая неделя — главная страница',
+            },
+            {
+                src: '/static/img/cases/ren/gallery-01.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'РЭН — история форума, таймлайн',
+            },
+            {
+                src: '/static/img/cases/ren/gallery-02.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'РЭН — постоянные участники',
+            },
+            {
+                src: '/static/img/cases/ren/gallery-03.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'РЭН — форум и выставка',
+            },
+            {
+                src: '/static/img/cases/ren/gallery-04.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'РЭН — фотобанк мероприятия',
+            },
+            {
+                src: '/static/img/cases/ren/gallery-05.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'РЭН — цифры форума',
+            },
+            {
+                src: '/static/img/cases/ren/gallery-06.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'РЭН — раздел новостей',
+            },
+        ],
         icon: {
             src: '/static/img/cases/ren/icon.png',
             width: 128,

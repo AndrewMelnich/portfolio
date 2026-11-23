@@ -6,20 +6,22 @@ export type Props = HTMLAttributes<'div'> & {
     slides: unknown[];
 };
 
-const { slides, ...props } = Astro.props;
+const { slides, class: className, ...props } = Astro.props;
 ---
 
-<div class:list={['base-slider js-scrolling-slider', props.class]} {...props}>
+<div class:list={['base-slider js-scrolling-slider', className]} {...props}>
     <div class="base-slider__list-container js-scrolling-list-container">
         <ul class="list-unstyled scrolling-list js-scrolling-list">
-            {slides.map(async (slide) => (
+            {slides.map(async (slide, index) => (
                 <li
                     class="scrolling-list__item js-scrolling-list__item"
-                    set:html={sanitizeHtml(await Astro.slots.render('default', [slide]))}
+                    set:html={sanitizeHtml(await Astro.slots.render('default', [slide, index]))}
                 />
             ))}
         </ul>
     </div>
+    <slot name="controls" />
+    <div class="js-scrolling-slider-status visually-hidden" aria-live="polite"></div>
 </div>
 
 <style lang="scss" is:global>

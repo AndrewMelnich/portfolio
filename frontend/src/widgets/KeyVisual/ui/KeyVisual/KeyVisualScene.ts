@@ -22,6 +22,7 @@ const LINK_BREAK_MORPH_RATIO = 1.15;
 const LINK_BREAK_SNAP_RATIO = 2.5;
 const LINK_MAX_PER_PARTICLE = 6;
 const DRIFT_SPEED = 0.4;
+const DRIFT_AMP_MOBILE = 0.4;
 const BREATH_SPEED = 0.4;
 const BREATH_AMOUNT = 0.022;
 const MORPH_BURST_PEAK = 0.38;
@@ -100,6 +101,8 @@ type FitTokens = {
     bleed: number;
     frameInline: number;
     frameAspect: number;
+    frameBlock: number;
+    contentGap: number;
     morphMs: number;
 };
 
@@ -128,6 +131,8 @@ const DEFAULT_FIT_TOKENS: FitTokens = {
     bleed: 1.08,
     frameInline: 0.5,
     frameAspect: 16 / 9,
+    frameBlock: 0,
+    contentGap: 0,
     morphMs: 900,
 };
 
@@ -168,11 +173,15 @@ function readFitTokens(element: Element): FitTokens {
     const styles = getComputedStyle(element);
     const frameInline = readCssNumber(styles, '--kv-fit-frame-inline', DEFAULT_FIT_TOKENS.frameInline);
     const frameAspect = readCssNumber(styles, '--kv-fit-frame-aspect', DEFAULT_FIT_TOKENS.frameAspect);
+    const frameBlock = readCssNumber(styles, '--kv-fit-frame-block', DEFAULT_FIT_TOKENS.frameBlock);
+    const contentGap = readCssNumber(styles, '--kv-fit-content-gap', DEFAULT_FIT_TOKENS.contentGap);
 
     return {
         bleed: readCssNumber(styles, '--kv-fit-bleed', DEFAULT_FIT_TOKENS.bleed),
         frameInline: Math.min(1, Math.max(0.15, frameInline)),
         frameAspect: Math.max(frameAspect, 0.25),
+        frameBlock: Math.min(1, Math.max(0, frameBlock)),
+        contentGap: Math.max(0, contentGap),
         morphMs: readCssNumber(styles, '--kv-morph-ms', DEFAULT_FIT_TOKENS.morphMs),
     };
 }
@@ -636,10 +645,16 @@ function computeFitInFrame(
     };
 }
 
-function resolveFrameBox(viewportW: number, anchor: DOMRect, tokens: FitTokens, isMobile: boolean) {
-    const frameWidth = viewportW * tokens.frameInline;
-    const frameHeight = frameWidth / tokens.frameAspect;
-    const top = anchor.top + window.scrollY + anchor.height * 0.5 - frameHeight * 0.5;
+// fallow-ignore-next-line complexity
+function resolveFrameBox(viewportW: number, viewportH: number, anchor: DOMRect, tokens: FitTokens, isMobile: boolean) {
+    const frameHeight =
+        tokens.frameBlock > 0 ? viewportH * tokens.frameBlock : (viewportW * tokens.frameInline) / tokens.frameAspect;
+    const frameWidth = tokens.frameBlock > 0 ? frameHeight * tokens.frameAspect : viewportW * tokens.frameInline;
+    const anchorTop = anchor.top + window.scrollY;
+    const isCaseMobile = isMobile && document.documentElement.classList.contains('case-page');
+    const top = isCaseMobile
+        ? anchorTop - frameHeight - tokens.contentGap
+        : anchorTop + anchor.height * 0.5 - frameHeight * 0.5;
 
     if (isMobile) {
         return {
@@ -671,7 +686,7 @@ function resolveShapeFit(
         return computeFit(cssWidth, cssHeight, aspect, tokens.bleed);
     }
 
-    const frame = resolveFrameBox(cssWidth, anchor.getBoundingClientRect(), tokens, isMobile);
+    const frame = resolveFrameBox(cssWidth, cssHeight, anchor.getBoundingClientRect(), tokens, isMobile);
 
     return clampFit(
         computeFitInFrame(frame.left, frame.top, frame.width, frame.height, aspect, tokens.bleed),
@@ -1151,7 +1166,7 @@ class KeyVisualScene {
     }
 
     // fallow-ignore-next-line complexity
-    private refreshFitFromAnchor() {
+    refreshFitFromAnchor() {
         if (this.destroyed || !this.ready) {
             return;
         }
@@ -1681,12 +1696,12 @@ class KeyVisualScene {
             const restedX = anchorX + (homeX - anchorX) * breath;
             const restedY = anchorY + (homeY - anchorY) * breath;
             const wave = t * particle.freq;
+            const amp = particle.amp * (this.isMobile ? DRIFT_AMP_MOBILE : 1);
             const driftX =
-                Math.sin(wave + particle.phase) * particle.amp +
-                Math.sin(wave * 1.73 + particle.phase * 2.1) * particle.amp * 0.55;
+                Math.sin(wave + particle.phase) * amp + Math.sin(wave * 1.73 + particle.phase * 2.1) * amp * 0.55;
             const driftY =
-                Math.cos(wave * 0.92 + particle.phase * 1.3) * particle.amp * 0.9 +
-                Math.sin(wave * 1.41 + particle.phase * 0.7) * particle.amp * 0.48;
+                Math.cos(wave * 0.92 + particle.phase * 1.3) * amp * 0.9 +
+                Math.sin(wave * 1.41 + particle.phase * 0.7) * amp * 0.48;
             const baseX = restedX + driftX;
             const baseY = restedY + driftY;
             const next = pointerActive
@@ -2149,6 +2164,20 @@ function syncCaseFitClass(container: ParentNode = document) {
     }
 }
 
+export function refreshFitsFromPage(container: ParentNode = document) {
+    for (const root of container.querySelectorAll<HTMLElement>('.js-key-visual')) {
+        scenes.get(root)?.refreshFitFromAnchor();
+    }
+}
+
+function scheduleFitRefresh(container: ParentNode = document) {
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            refreshFitsFromPage(container);
+        });
+    });
+}
+
 export async function syncFromPage(container: ParentNode = document) {
     stopSectionShapeSync();
     syncCaseFitClass(container);
@@ -2163,9 +2192,11 @@ export async function syncFromPage(container: ParentNode = document) {
             container,
             resolveShapeFallback(primary),
         );
+        scheduleFitRefresh(container);
 
         return;
     }
 
     await applyShapeToScenes(resolvePageShapeSource(container), container, resolveShapeFallback(primary));
+    scheduleFitRefresh(container);
 }
