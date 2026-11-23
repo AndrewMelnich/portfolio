@@ -120,21 +120,21 @@ export const CASES: ICase[] = [
         slug: 'vileda',
         title: { ru: 'Vileda Professional', en: 'Vileda Professional' },
         teaser: {
-            ru: 'B2B-сайт Vileda Professional: каталог, решения для бизнеса, контентные разделы.',
-            en: 'Vileda Professional B2B site — catalog, business solutions, content sections.',
+            ru: 'B2B-сайт профессиональных решений для уборки: каталог продукции, системы, сегменты и информационные разделы.',
+            en: 'B2B site for professional cleaning solutions: product catalogue, systems, segments and information sections.',
         },
         description: {
             ru: [
-                'Пришёл на PHP-проект с готовой, но сломанной вёрсткой части страниц — не на нашем стеке. По сути переписал сайт с нуля.',
-                'Главная менялась уже несколько раз: заказчик любит новые идеи, и с каждым редизайном продукт становится свежее. Много работы по оптимизации и микроразметке — здесь многому научился.',
+                'Получил проект с нестабильной вёрсткой на Pug. Сайт пришлось полностью переработать и интегрировать на PHP, сохранив исходное дизайн-направление. В дальнейшем проект неоднократно проходил через редизайны, которые также реализовывал я.',
+                'Главный экран с анимированной секвенцией — одна из наиболее трудоёмких частей: реализацию неоднократно пересматривали и оптимизировали, в последней итерации добавлен интерактивный ползунок управления. Также — новое меню (три итерации), интерактивный переключатель на контактах, плавные анимации, работа над производительностью и микроразметкой.',
             ],
             en: [
-                'Joined a PHP project with broken pages already in place — off our stack. Effectively rewrote the site from scratch.',
-                'The homepage has been redesigned several times: the client brings new ideas, and each round makes the product fresher. Lots of optimization and structured data — I learned a lot here.',
+                'Took over a project with unstable Pug markup. Had to fully rework the site and integrate it into PHP while keeping the original design direction. Later redesigns — also shipped by me — came more than once.',
+                'The hero with an animated sequence was one of the heaviest parts: rebuilt and optimised several times, with an interactive scrub slider in the latest iteration. Also a new menu (three iterations), an interactive contacts switcher, smooth motion, plus performance and structured data work.',
             ],
         },
         role: 'built',
-        tags: ['PHP', 'microdata', 'PageSpeed'],
+        tags: ['PHP', 'Pug', 'Microdata'],
         liveUrl: 'https://vileda-prof.ru',
         featured: true,
         image: {
