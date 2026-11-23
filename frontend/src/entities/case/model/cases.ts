@@ -10,11 +10,11 @@ export const CASES: ICase[] = [
         },
         description: {
             ru: [
-                'Пришёл, когда была только сырая главная. Дальше конвейер: макет → страница → результат — так прошли все экраны.',
+                'Пришёл, когда была только сырая главная. Дальше конвейер: макет → страница → результат — так прошли все страницы.',
                 'После сборки — круг оптимизации: PageSpeed, a11y, правки заказчика, снова по кругу. Сдан в октябре 2025. Стек — PHP, bitrix, javascript, scss.',
             ],
             en: [
-                'Joined when only a rough homepage existed. Then a factory loop: mockup → page → ship — every screen that way.',
+                'Joined when only a rough homepage existed. Then a factory loop: mockup → page → ship — every page that way.',
                 'After build came the optimization loop: PageSpeed, a11y, client fixes, repeat. Delivered October 2025. Stack: PHP, bitrix, javascript, scss.',
             ],
         },
