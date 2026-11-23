@@ -100,7 +100,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
-        tags: ['Next.js', 'Three.js', 'support'],
+        tags: ['Next.js', 'Three.js', 'Support'],
         featured: true,
         liveUrl: 'https://oilgasforum.ru/',
         image: {
@@ -109,6 +109,50 @@ export const CASES: ICase[] = [
             height: 608,
             alt: 'Международный промышленно-энергетический форум TNF',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/tnf/cover.jpg',
+                width: 1024,
+                height: 608,
+                alt: 'Международный промышленно-энергетический форум TNF',
+            },
+            {
+                src: '/static/img/cases/tnf/gallery-01.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'TNF LIVE — культурная программа',
+            },
+            {
+                src: '/static/img/cases/tnf/gallery-02.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'TNF — ключевые партнеры форума',
+            },
+            {
+                src: '/static/img/cases/tnf/gallery-03.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'TNF — программа форума',
+            },
+            {
+                src: '/static/img/cases/tnf/gallery-04.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'TNF — схема выставки',
+            },
+            {
+                src: '/static/img/cases/tnf/gallery-05.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'TNF LIVE — мероприятия',
+            },
+            {
+                src: '/static/img/cases/tnf/gallery-06.jpg',
+                width: 1024,
+                height: 614,
+                alt: 'TNF — контакты',
+            },
+        ],
         icon: {
             src: '/static/img/cases/tnf/icon.png',
             width: 128,
