@@ -53,7 +53,7 @@ export const CASES: ICase[] = [
         image: {
             src: '/static/img/cases/tnf/cover.jpg',
             width: 1024,
-            height: 603,
+            height: 608,
             alt: 'Международный промышленно-энергетический форум TNF',
         },
     },
