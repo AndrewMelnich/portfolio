@@ -30,6 +30,7 @@ function trailingSlashRedirectMiddleware(): Connect.NextHandleFunction {
 
         if (isViteInternal(raw)) {
             next();
+
             return;
         }
 
@@ -37,6 +38,7 @@ function trailingSlashRedirectMiddleware(): Connect.NextHandleFunction {
 
         if (!needsTrailingSlash(pathname)) {
             next();
+
             return;
         }
 
