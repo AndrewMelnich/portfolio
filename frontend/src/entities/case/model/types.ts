@@ -1,7 +1,7 @@
 import type { AppLocale } from '@/shared/config';
 import type { ImageShape } from '@/shared/model';
 
-export type CaseRole = 'built' | 'support';
+export type CaseRole = 'built' | 'key' | 'support';
 
 export type ICase = {
     slug: string;

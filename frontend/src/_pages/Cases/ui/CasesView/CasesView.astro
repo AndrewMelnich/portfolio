@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { BUILT_CASES, CaseCard, SUPPORT_CASES } from '@/entities/case';
+import { BUILT_CASES, CaseCard, KEY_CASES, SUPPORT_CASES } from '@/entities/case';
 import type { AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
@@ -13,10 +13,26 @@ const locale = Astro.currentLocale as AppLocale;
 const title = locale === 'en' ? 'Cases' : 'Кейсы';
 const intro =
     locale === 'en'
-        ? 'Some I built end to end. Others — live products I keep shipping updates into.'
-        : 'Часть собрал целиком с нуля. Остальное — живые продукты, куда докидываю обновления.';
-const builtTitle = locale === 'en' ? 'Built from scratch' : 'Собрал с нуля';
-const supportTitle = locale === 'en' ? 'Support & updates' : 'Поддержка и доработки';
+        ? 'Full builds, key features, and technical support for live products.'
+        : 'Полная реализация, ключевые блоки и техническое сопровождение живых продуктов.';
+
+const groups = [
+    {
+        id: 'cases-built-title',
+        title: locale === 'en' ? 'Full implementation' : 'Полная реализация',
+        cases: BUILT_CASES,
+    },
+    {
+        id: 'cases-key-title',
+        title: locale === 'en' ? 'Key implementation' : 'Ключевая реализация',
+        cases: KEY_CASES,
+    },
+    {
+        id: 'cases-support-title',
+        title: locale === 'en' ? 'Technical support' : 'Техническое сопровождение',
+        cases: SUPPORT_CASES,
+    },
+];
 ---
 
 <div class:list={['cases-view', className]} {...props}>
@@ -29,31 +45,20 @@ const supportTitle = locale === 'en' ? 'Support & updates' : 'Поддержка
         </p>
     </header>
 
-    <section class="cases-view__group wrapper" aria-labelledby="cases-built-title">
-        <h2 id="cases-built-title" class="cases-view__group-title h3" data-reveal="scatter">
-            {tp(builtTitle, locale)}
-        </h2>
-        <ul class="cases-view__grid list-unstyled">
-            {BUILT_CASES.map((item, index) => (
-                <li class="cases-view__item" data-reveal="card" data-reveal-delay={index * 0.08}>
-                    <CaseCard item={item} locale={locale} />
-                </li>
-            ))}
-        </ul>
-    </section>
-
-    <section class="cases-view__group wrapper" aria-labelledby="cases-support-title">
-        <h2 id="cases-support-title" class="cases-view__group-title h3" data-reveal="scatter">
-            {tp(supportTitle, locale)}
-        </h2>
-        <ul class="cases-view__grid list-unstyled">
-            {SUPPORT_CASES.map((item, index) => (
-                <li class="cases-view__item" data-reveal="card" data-reveal-delay={index * 0.08}>
-                    <CaseCard item={item} locale={locale} />
-                </li>
-            ))}
-        </ul>
-    </section>
+    {groups.map((group) => (
+        <section class="cases-view__group wrapper" aria-labelledby={group.id}>
+            <h2 id={group.id} class="cases-view__group-title h3" data-reveal="scatter">
+                {tp(group.title, locale)}
+            </h2>
+            <ul class="cases-view__grid list-unstyled">
+                {group.cases.map((item, index) => (
+                    <li class="cases-view__item" data-reveal="card" data-reveal-delay={index * 0.08}>
+                        <CaseCard item={item} locale={locale} />
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ))}
 </div>
 
 <style lang="scss" is:global>

@@ -16,8 +16,12 @@ const title = item.title[locale];
 const casesHref = getRelativeLocaleUrl(locale, 'cases');
 const telegramHref = SOCIALS.find((social) => social.id === 'telegram')?.href ?? 'https://t.me/andrew_melnich';
 const backLabel = locale === 'en' ? '← Back' : '← Назад';
-const roleLabel =
-    item.role === 'built' ? (locale === 'en' ? 'From scratch' : 'С нуля') : locale === 'en' ? 'Support' : 'Поддержка';
+const roleLabels = {
+    built: { ru: 'Полная реализация', en: 'Full implementation' },
+    key: { ru: 'Ключевая реализация', en: 'Key implementation' },
+    support: { ru: 'Техническое сопровождение', en: 'Technical support' },
+} as const;
+const roleLabel = roleLabels[item.role][locale];
 const liveLabel = locale === 'en' ? 'Visit site' : 'Смотреть сайт';
 const ctaLabel = locale === 'en' ? 'Discuss a project like this' : 'Обсудить похожий проект';
 const galleryLabel = locale === 'en' ? 'Screenshots' : 'Скриншоты';
