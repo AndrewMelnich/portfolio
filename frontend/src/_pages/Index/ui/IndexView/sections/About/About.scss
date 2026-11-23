@@ -31,7 +31,7 @@
     @include grid-columns(3);
 
     margin-left: auto;
-    min-height: 50vh;
+    margin-bottom: auto;
 
     @include tablet() {
         width: auto;

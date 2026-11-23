@@ -2,7 +2,6 @@
 import type { HTMLAttributes } from 'astro/types';
 import type { AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
-import { sanitizeHtml } from '@/shared/lib/utils';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
@@ -12,14 +11,46 @@ const locale = Astro.currentLocale as AppLocale;
 
 const copy = {
     ru: {
-        title: 'Как со мной работать',
-        description:
-            'Пришлите ТЗ, идеи или задачу, которую хотите решить.<br>Дальше разберёмся вместе: оценю объём и доведу работу до релиза. <br>Поддержка проекта после релиза обсуждается отдельно.',
+        title: 'Как проходит работа',
+        steps: [
+            {
+                title: 'Обсуждаем задачу',
+                subtitle: 'Определяем, что нужно сделать.',
+                text: 'Разбираемся в идее, требованиях и задачах проекта. На этом этапе достаточно даже примерного представления о том, что вы хотите.',
+            },
+            {
+                title: 'Согласуем детали',
+                subtitle: 'Фиксируем объём и сроки.',
+                text: 'Определяем структуру, функциональность и формат работы, чтобы обе стороны понимали, к чему идём.',
+            },
+            {
+                title: 'Разрабатываем и запускаем',
+                subtitle: 'Превращаем договорённости в готовый проект.',
+                text: 'Работаем над реализацией, проверяем результат и готовим сайт к запуску.',
+            },
+        ],
+        note: 'Сопровождение и дальнейшие доработки после запуска обсуждаются отдельно.',
     },
     en: {
         title: 'Working with me',
-        description:
-            "Send a brief, ideas, or the problem you want to solve.<br>From there we'll figure it out together: I'll estimate the scope and calmly take the work through to release. Support after the release is discussed separately.",
+        steps: [
+            {
+                title: 'Discuss the brief',
+                subtitle: 'We clarify what needs to be done.',
+                text: 'We dig into the idea, requirements, and goals. A rough sense of what you want is enough at this stage.',
+            },
+            {
+                title: 'Agree on the details',
+                subtitle: 'We lock scope and timeline.',
+                text: 'We define structure, functionality, and how we work, so both sides know where we’re headed.',
+            },
+            {
+                title: 'Build and launch',
+                subtitle: 'Agreements become a finished project.',
+                text: 'I implement, review the result, and get the site ready to ship.',
+            },
+        ],
+        note: 'Support and further work after launch are discussed separately.',
     },
 }[locale];
 ---
@@ -28,12 +59,26 @@ const copy = {
     <h2 class="soft-skills__title h2" id="soft-skills-title" data-reveal="scatter">
         {tp(copy.title, locale)}
     </h2>
-    <p
-        class="soft-skills__text text-m"
-        data-reveal="instant"
-        data-reveal-delay="0.16"
-        set:html={sanitizeHtml(tp(copy.description, locale))}
-    />
+    <ol class="soft-skills__list list-unstyled">
+        {copy.steps.map((step, index) => (
+            <li class="soft-skills__item" data-reveal="instant" data-reveal-delay={0.16 + index * 0.08}>
+                <span class="soft-skills__num text-xl" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                </span>
+                <div class="soft-skills__body">
+                    <h3 class="soft-skills__item-title text-l">{tp(step.title, locale)}</h3>
+                    <p class="soft-skills__item-subtitle text-m">{tp(step.subtitle, locale)}</p>
+                    <p class="soft-skills__item-text text-m">{tp(step.text, locale)}</p>
+                </div>
+            </li>
+        ))}
+    </ol>
+    <p class="soft-skills__note text-s" data-reveal="instant" data-reveal-delay="0.4">
+        <span class="soft-skills__note-icon" aria-hidden="true">
+            i
+        </span>
+        {tp(copy.note, locale)}
+    </p>
 </section>
 
 <style lang="scss" is:global>
