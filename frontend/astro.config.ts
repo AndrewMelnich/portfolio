@@ -9,6 +9,7 @@ import { cspMetaFirst } from './plugins/astro/csp-meta-first';
 import { generateAssetsFilesPlugin } from './plugins/vite/generate-assets-files';
 import { scssLoadPathsPlugin } from './plugins/vite/scss-load-paths-plugin';
 import { serverOnlyPlugin } from './plugins/vite/server-only';
+import { trailingSlashRedirectPlugin } from './plugins/vite/trailing-slash-redirect';
 import { CSP_ENABLED_INTEGRATIONS, DEFAULT_LOCALE, LOCALES } from './src/shared/config';
 import { buildCspConfig, CDN_DOMAIN, cdnCondition } from './src/shared/lib/utils';
 
@@ -92,7 +93,7 @@ export default defineConfig({
               build: {
                   cssTarget: CSS_TARGET,
               },
-              plugins: [serverOnlyPlugin(), scssLoadPathsPlugin()],
+              plugins: [serverOnlyPlugin(), scssLoadPathsPlugin(), trailingSlashRedirectPlugin()],
               resolve: {
                   alias: {
                       '@': resolve(process.cwd(), 'src'),

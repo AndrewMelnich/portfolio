@@ -20,7 +20,7 @@ type Props = {
 
 const locale = Astro.currentLocale as AppLocale;
 const { htmlClass, meta, withKeyVisual = true } = Astro.props;
-const showKeyVisual = withKeyVisual && !htmlClass?.includes('error-page');
+const showKeyVisual = withKeyVisual;
 const { pathname } = Astro.url;
 
 const cleanPath = getPathWithoutFilter(pathname || '');

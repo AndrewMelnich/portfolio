@@ -1,0 +1,21 @@
+---
+import ErrorView from '@/_pages/Error';
+import RootLayout from '@/app/layouts/RootLayout';
+import { getCommonPageProps } from '@/shared/api/get-common-page-props';
+import { DICT, type AppLocale } from '@/shared/config';
+
+const locale = Astro.currentLocale as AppLocale;
+
+Astro.response.status = 404;
+
+const htmlClass = 'error-page';
+const commonPageProps = await getCommonPageProps();
+const meta = {
+    ...commonPageProps.meta,
+    title: DICT.PAGE_NOT_FOUND[locale],
+};
+---
+
+<RootLayout htmlClass={htmlClass} meta={meta}>
+    <ErrorView code="404" message={DICT.PAGE_NOT_FOUND[locale]} />
+</RootLayout>

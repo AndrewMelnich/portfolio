@@ -1,2 +1,33 @@
 @use 'app/css/base/variables' as *;
 @use 'app/css/utils/mixins' as *;
+
+.error-page-section--not-found {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100lvh;
+    padding-block: 120px 64px;
+
+    @include mobile() {
+        padding-block: 96px 48px;
+    }
+
+    .error-page-section__inner {
+        align-items: center;
+        text-align: center;
+    }
+
+    .error-page-section__message {
+        color: #fff;
+    }
+}
+
+.error-page-section__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.error-page-section__home-link {
+    color: #fff;
+}

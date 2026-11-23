@@ -30,6 +30,6 @@ const meta = {
 };
 ---
 
-<RootLayout htmlClass={htmlClass} meta={meta} withKeyVisual={Boolean(item)}>
+<RootLayout htmlClass={htmlClass} meta={meta}>
     {item ? <CaseView item={item} /> : <ErrorView code="404" message={DICT.PAGE_NOT_FOUND[locale]} />}
 </RootLayout>

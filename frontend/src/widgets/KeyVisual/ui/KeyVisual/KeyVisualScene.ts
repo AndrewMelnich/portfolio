@@ -52,6 +52,8 @@ const MAX_PARTICLES_DESKTOP = 4000;
 const MAX_PARTICLES_MOBILE = 700;
 const MIN_INK_SHAPE_DESKTOP = 1400;
 const MIN_INK_SHAPE_MOBILE = 420;
+const SHAPE_404_URL = '/static/img/404.png';
+const SHAPE_404_PARTICLE_SCALE = 0.6;
 // const IMAGE_URL = '/static/img/key-visual-sticker.jpg';
 const IMAGE_URL = '/static/img/key-visual-hero.jpg';
 const ANCHOR_SELECTOR = '.js-key-visual-anchor';
@@ -518,8 +520,11 @@ async function sampleShape(url: string, isMobile: boolean, mode: SampleMode, tim
     }
 
     const { data, width, height } = imageData;
-    const { maxShape, minInkShape, shapeStep } = particleBudget(isMobile);
-    let shape = collectShapeParticles(data, width, height, shapeStep, mode);
+    const budget = particleBudget(isMobile);
+    const scale = url === SHAPE_404_URL ? SHAPE_404_PARTICLE_SCALE : 1;
+    const maxShape = Math.max(1, Math.round(budget.maxShape * scale));
+    const minInkShape = Math.max(1, Math.round(budget.minInkShape * scale));
+    let shape = collectShapeParticles(data, width, height, budget.shapeStep, mode);
 
     if (mode === 'ink') {
         shape = ensureInkShapeDensity(data, width, height, shape, minInkShape);

@@ -1,21 +1,37 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { DICT, type AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
+import Link from '@/shared/ui/Link';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
 
-const { code, message, ...props } = Astro.props;
+const locale = Astro.currentLocale as AppLocale;
+const { code, message, showHomeLink = code === '404', ...props } = Astro.props;
+const isNotFound = code === '404';
 ---
 
-<section class:list={['error-page-section', props.class]} {...props} aria-labelledby="error-page-title">
+<section
+    class:list={['error-page-section', { 'error-page-section--not-found': isNotFound }, props.class]}
+    {...(isNotFound ? { 'data-key-visual-shape': '/static/img/404.png' } : {})}
+    {...props}
+    aria-labelledby="error-page-title"
+>
     <div class="wrapper error-page-section__inner">
-        <p class="error-page-section__code" data-reveal="instant">
+        <p class:list={['error-page-section__code', { 'visually-hidden': isNotFound }]} data-reveal="instant">
             {tp(code)}
         </p>
         <h1 id="error-page-title" class="error-page-section__message" data-reveal="scatter-instant">
             {tp(message)}
         </h1>
+        {showHomeLink && (
+            <p class="error-page-section__home">
+                <Link href="/" class="link error-page-section__home-link">
+                    {tp(DICT.TO_HOME[locale])}
+                </Link>
+            </p>
+        )}
     </div>
 </section>
 

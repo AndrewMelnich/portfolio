@@ -11,4 +11,8 @@ export const DICT = {
         ru: 'Внутренняя ошибка сервера',
         en: 'Internal server error',
     },
+    TO_HOME: {
+        ru: 'На главную',
+        en: 'Back to home',
+    },
 } as const;
