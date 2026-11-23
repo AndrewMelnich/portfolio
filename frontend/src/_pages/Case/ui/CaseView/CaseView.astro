@@ -19,7 +19,7 @@ const roleLabel =
     item.role === 'built' ? (locale === 'en' ? 'From scratch' : 'С нуля') : locale === 'en' ? 'Support' : 'Поддержка';
 const liveLabel = locale === 'en' ? 'Visit site' : 'Смотреть сайт';
 const ctaLabel = locale === 'en' ? 'Discuss a project like this' : 'Обсудить похожий проект';
-const keyVisualShape = item.liveUrl ? `/nextapi/site-icon/?src=${encodeURIComponent(item.liveUrl)}` : '';
+const keyVisualShape = item.icon?.src ?? '';
 ---
 
 <article

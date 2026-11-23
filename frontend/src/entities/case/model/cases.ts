@@ -28,6 +28,12 @@ export const CASES: ICase[] = [
             height: 612,
             alt: 'Российская энергетическая неделя — главная страница',
         },
+        icon: {
+            src: '/static/img/cases/ren/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Ren favicon',
+        },
     },
     {
         slug: 'tnf',
@@ -55,6 +61,12 @@ export const CASES: ICase[] = [
             width: 1024,
             height: 608,
             alt: 'Международный промышленно-энергетический форум TNF',
+        },
+        icon: {
+            src: '/static/img/cases/tnf/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'TNF favicon',
         },
     },
     {
@@ -84,6 +96,12 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Vileda Professional — главная страница сайта',
         },
+        icon: {
+            src: '/static/img/cases/vileda/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Vileda Professional favicon',
+        },
     },
     {
         slug: 'chillbase',
@@ -104,6 +122,12 @@ export const CASES: ICase[] = [
             width: 1024,
             height: 611,
             alt: 'Chillbase — главная страница сайта',
+        },
+        icon: {
+            src: '/static/img/cases/chillbase/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Chillbase favicon',
         },
     },
     {
@@ -132,6 +156,12 @@ export const CASES: ICase[] = [
             height: 585,
             alt: 'Chipsa — главная страница сайта',
         },
+        icon: {
+            src: '/static/img/cases/chipsa/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Chipsa favicon',
+        },
     },
     {
         slug: 'vki',
@@ -155,6 +185,12 @@ export const CASES: ICase[] = [
             width: 1024,
             height: 587,
             alt: 'VKI — главная страница сайта',
+        },
+        icon: {
+            src: '/static/img/cases/vki/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'VKI favicon',
         },
     },
 
@@ -184,6 +220,12 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Composit — главная страница сайта',
         },
+        icon: {
+            src: '/static/img/cases/composit/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Composit favicon',
+        },
     },
     {
         slug: 'zagranitsa',
@@ -207,6 +249,12 @@ export const CASES: ICase[] = [
             width: 1024,
             height: 611,
             alt: 'Заграница — главная страница сайта',
+        },
+        icon: {
+            src: '/static/img/cases/zagranitsa/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Zagranitsa favicon',
         },
     },
     {
@@ -235,6 +283,12 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Artlife — главная страница сайта',
         },
+        icon: {
+            src: '/static/img/cases/artlife/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Artlife favicon',
+        },
     },
     {
         slug: 'october',
@@ -261,6 +315,12 @@ export const CASES: ICase[] = [
             width: 1024,
             height: 611,
             alt: 'КДЦ Октябрь — главная страница сайта',
+        },
+        icon: {
+            src: '/static/img/cases/october/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'КДЦ Октябрь favicon',
         },
     },
     {
@@ -289,6 +349,12 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Dvizh Online School — главная страница сайта',
         },
+        icon: {
+            src: '/static/img/cases/dvizh/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Dvizh Online School favicon',
+        },
     },
     {
         slug: 'eldis',
@@ -312,6 +378,12 @@ export const CASES: ICase[] = [
             width: 1440,
             height: 900,
             alt: 'Eldis — главная страница сайта',
+        },
+        icon: {
+            src: '/static/img/cases/eldis/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Eldis favicon',
         },
     },
     {
@@ -340,6 +412,12 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'GT Energo — главная страница сайта',
         },
+        icon: {
+            src: '/static/img/cases/gtenergo/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'GT Energo favicon',
+        },
     },
 
     {
@@ -367,6 +445,12 @@ export const CASES: ICase[] = [
             width: 1024,
             height: 611,
             alt: 'Daigo — главная страница сайта',
+        },
+        icon: {
+            src: '/static/img/cases/daigo/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Daigo favicon',
         },
     },
 ];

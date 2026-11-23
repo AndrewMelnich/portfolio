@@ -13,4 +13,5 @@ export type ICase = {
     liveUrl?: string;
     featured?: boolean;
     image?: ImageShape;
+    icon?: ImageShape;
 };
