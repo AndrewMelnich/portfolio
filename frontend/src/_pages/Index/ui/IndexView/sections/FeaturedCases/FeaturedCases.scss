@@ -2,12 +2,16 @@
 @use 'app/css/utils/mixins' as *;
 
 .featured-cases {
+    --section-pad-bottom: 0px;
+    --section-pad-bottom-mobile: 0px;
+
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     min-height: 85lvh;
     width: 100%;
     padding-top: 96px;
+    padding-bottom: var(--section-pad-bottom);
     scroll-margin-top: 96px;
 
     @include tablet {
@@ -15,6 +19,8 @@
     }
 
     @include mobile() {
+        --section-pad-bottom: var(--section-pad-bottom-mobile);
+
         padding-top: 72px;
         scroll-margin-top: 80px;
     }

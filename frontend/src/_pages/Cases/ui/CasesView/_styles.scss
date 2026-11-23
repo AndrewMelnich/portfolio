@@ -17,6 +17,10 @@
     padding-top: 120px;
     padding-bottom: 64px;
 
+    @include tablet {
+        margin-top: 40lvh;
+    }
+
     @include mobile() {
         padding-top: 96px;
         padding-bottom: 48px;

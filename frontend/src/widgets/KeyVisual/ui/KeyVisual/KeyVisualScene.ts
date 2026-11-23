@@ -56,7 +56,7 @@ const MIN_INK_SHAPE_MOBILE = 420;
 const IMAGE_URL = '/static/img/key-visual-hero.jpg';
 const ANCHOR_SELECTOR = '.js-key-visual-anchor';
 const SHAPE_MARKER = '[data-key-visual-shape]';
-const REMOTE_SHAPE_TIMEOUT_MS = 200;
+const REMOTE_SHAPE_TIMEOUT_MS = 8_000;
 const SECTION_SHAPE_ROOT_MARGIN = '-42% 0px -42% 0px';
 
 type Particle = {
@@ -557,6 +557,10 @@ export function resolvePageShapeSource(container: ParentNode = document): string
     }
 
     return marker.getAttribute('data-key-visual-shape') ?? '';
+}
+
+function resolveShapeFallback(marker: HTMLElement | null | undefined) {
+    return marker?.getAttribute('data-key-visual-shape-fallback') ?? '';
 }
 
 function listShapeMarkers(container: ParentNode = document) {
@@ -1531,7 +1535,7 @@ class KeyVisualScene {
     }
 
     // fallow-ignore-next-line complexity
-    async setShapeSource(url: string | null) {
+    async setShapeSource(url: string | null, fallbackUrl = '') {
         const nextKey = shapeSourceKey(url);
 
         if (nextKey === this.shapeKey && this.ready) {
@@ -1576,6 +1580,34 @@ class KeyVisualScene {
 
             if (nextKey === DEFAULT_SHAPE_KEY) {
                 throw new Error('key-visual default shape failed');
+            }
+
+            if (fallbackUrl) {
+                const fallbackKey = shapeSourceKey(fallbackUrl);
+
+                if (fallbackKey !== nextKey && fallbackKey !== AMBIENT_SHAPE_KEY) {
+                    try {
+                        const sampled = await sampleShape(
+                            fallbackUrl,
+                            this.isMobile,
+                            sampleModeForSource(fallbackKey),
+                            shapeTimeoutMs(fallbackKey),
+                        );
+
+                        if (this.destroyed || epoch !== this.shapeEpoch) {
+                            return;
+                        }
+
+                        this.shapeKey = fallbackKey;
+                        this.applyShape(sampled.shape, sampled.aspect);
+
+                        return;
+                    } catch {
+                        if (this.destroyed || epoch !== this.shapeEpoch) {
+                            return;
+                        }
+                    }
+                }
             }
 
             this.shapeKey = AMBIENT_SHAPE_KEY;
@@ -1996,7 +2028,7 @@ function stopSectionShapeSync() {
     sectionShapeObserver = null;
 }
 
-async function applyShapeToScenes(source: string | null, container: ParentNode = document) {
+async function applyShapeToScenes(source: string | null, container: ParentNode = document, fallback = '') {
     const roots = [...container.querySelectorAll<HTMLElement>('.js-key-visual')];
 
     await Promise.all(
@@ -2008,7 +2040,7 @@ async function applyShapeToScenes(source: string | null, container: ParentNode =
             }
 
             try {
-                await scene.setShapeSource(source);
+                await scene.setShapeSource(source, fallback);
             } catch {
                 root.hidden = true;
             }
@@ -2051,7 +2083,7 @@ function startSectionShapeSync(markers: HTMLElement[], container: ParentNode = d
         }
 
         activeSource = nextSource;
-        void applyShapeToScenes(nextSource, container);
+        void applyShapeToScenes(nextSource, container, resolveShapeFallback(best));
     };
 
     sectionShapeObserver = new IntersectionObserver(onSectionShapeIntersect, {
@@ -2117,13 +2149,18 @@ export async function syncFromPage(container: ParentNode = document) {
     syncCaseFitClass(container);
 
     const markers = listShapeMarkers(container);
+    const primary = markers[0];
 
     if (markers.length > 1) {
         startSectionShapeSync(markers, container);
-        await applyShapeToScenes(markers[0]?.getAttribute('data-key-visual-shape') ?? '', container);
+        await applyShapeToScenes(
+            primary?.getAttribute('data-key-visual-shape') ?? '',
+            container,
+            resolveShapeFallback(primary),
+        );
 
         return;
     }
 
-    await applyShapeToScenes(resolvePageShapeSource(container), container);
+    await applyShapeToScenes(resolvePageShapeSource(container), container, resolveShapeFallback(primary));
 }

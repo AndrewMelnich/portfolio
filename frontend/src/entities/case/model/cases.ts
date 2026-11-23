@@ -11,15 +11,15 @@ export const CASES: ICase[] = [
         description: {
             ru: [
                 'Пришёл, когда была только сырая главная. Дальше конвейер: макет → страница → результат — так прошли все экраны.',
-                'После сборки — круг оптимизации: PageSpeed, a11y, правки заказчика, снова по кругу. Сдан в октябре 2025. Стек — PHP.',
+                'После сборки — круг оптимизации: PageSpeed, a11y, правки заказчика, снова по кругу. Сдан в октябре 2025. Стек — PHP, bitrix, javascript, scss.',
             ],
             en: [
                 'Joined when only a rough homepage existed. Then a factory loop: mockup → page → ship — every screen that way.',
-                'After build came the optimization loop: PageSpeed, a11y, client fixes, repeat. Delivered October 2025. Stack: PHP.',
+                'After build came the optimization loop: PageSpeed, a11y, client fixes, repeat. Delivered October 2025. Stack: PHP, bitrix, javascript, scss.',
             ],
         },
         role: 'built',
-        tags: ['PHP', 'PageSpeed', 'a11y'],
+        tags: ['PHP', 'bitrix', 'javascript', 'scss', 'PageSpeed', 'a11y'],
         featured: true,
         liveUrl: 'https://rusenergyweek.com/',
         image: {

@@ -31,6 +31,73 @@
     }
 }
 
+.header__panel {
+    display: none;
+
+    @include mobile() {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: calc(var(--header-height) + 24px) var(--offset-x) 48px;
+        pointer-events: none;
+        background: rgb(5 5 5 / 94%);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition:
+            opacity $app-default-duration $app-default-easing,
+            visibility $app-default-duration $app-default-easing,
+            transform $app-default-duration $app-default-easing;
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+            transform: none;
+        }
+
+        .header.is-open & {
+            pointer-events: auto;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    }
+}
+
+.header__panel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.header__panel-link {
+    position: relative;
+    display: inline-block;
+    padding: 10px 0;
+    color: rgb(255 255 255 / 72%);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    transition:
+        color $app-default-duration $app-default-easing,
+        transform $app-press-duration $app-default-easing;
+
+    @include press;
+
+    @include hover() {
+        color: var(--neon);
+    }
+
+    &.header__link--current {
+        color: var(--neon);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
 .header__inner {
     position: relative;
     z-index: 1;
@@ -115,6 +182,10 @@
 
 .header__nav {
     pointer-events: auto;
+
+    @include mobile() {
+        display: none;
+    }
 }
 
 .header__list {
@@ -141,6 +212,111 @@
 
     @include mobile() {
         gap: 6px 10px;
+    }
+}
+
+.header__burger {
+    display: none;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #fff;
+    opacity: 0.82;
+    transition:
+        color $app-default-duration $app-default-easing,
+        opacity $app-default-duration $app-default-easing,
+        transform $app-press-duration $app-default-easing;
+
+    @include clickable;
+    @include press;
+
+    @include hover() {
+        color: var(--neon);
+        opacity: 1;
+    }
+
+    @include mobile() {
+        display: inline-flex;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.header__burger-icons {
+    position: relative;
+    display: inline-grid;
+    width: 20px;
+    height: 14px;
+}
+
+.header__burger-icon {
+    grid-area: 1 / 1;
+    place-self: center;
+    transition:
+        opacity $app-default-duration ease-in-out,
+        transform $app-default-duration ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
+    .header__burger-icons[data-state='a'] &[data-icon='a'],
+    .header__burger-icons[data-state='b'] &[data-icon='b'] {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .header__burger-icons[data-state='a'] &[data-icon='b'],
+    .header__burger-icons[data-state='b'] &[data-icon='a'] {
+        opacity: 0;
+        transform: scale(0.25);
+    }
+}
+
+.header__burger-icon[data-icon='a'] {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 20px;
+    height: 14px;
+}
+
+.header__burger-bar {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: currentcolor;
+    border-radius: 1px;
+}
+
+.header__burger-close {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 18px;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 1.5px;
+        background: currentcolor;
+        border-radius: 1px;
+    }
+
+    &::before {
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    &::after {
+        transform: translateY(-50%) rotate(-45deg);
     }
 }
 

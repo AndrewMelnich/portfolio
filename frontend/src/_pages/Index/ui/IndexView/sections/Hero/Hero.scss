@@ -2,16 +2,19 @@
 @use 'app/css/utils/mixins' as *;
 
 .hero {
+    --section-pad-bottom: 64px;
+    --section-pad-bottom-mobile: 48px;
+
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     gap: 16px;
     min-height: 100lvh;
     padding-top: 120px;
-    padding-bottom: 64px;
+    padding-bottom: var(--section-pad-bottom);
 
     @include mobile() {
-        padding-bottom: 48px;
+        --section-pad-bottom: var(--section-pad-bottom-mobile);
     }
 }
 

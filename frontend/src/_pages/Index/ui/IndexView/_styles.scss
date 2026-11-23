@@ -1,4 +1,13 @@
+@use 'app/css/utils/mixins' as *;
+
 .index-view {
     position: relative;
     z-index: 1;
+
+    &:has(.page-nav) {
+        > :where(section) {
+            scroll-margin-bottom: var(--page-nav-offset);
+            padding-bottom: calc(var(--section-pad-bottom, 96px) + var(--page-nav-offset));
+        }
+    }
 }

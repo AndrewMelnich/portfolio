@@ -9,20 +9,12 @@ type Props = HTMLAttributes<'footer'>;
 const { class: className, ...props } = Astro.props;
 const locale = Astro.currentLocale as AppLocale;
 const year = new Date().getFullYear();
-
-const tagline =
-    locale === 'en'
-        ? 'Digital products and interfaces — from mockup to code'
-        : 'Цифровые продукты и интерфейсы — от макета до кода';
 ---
 
-<footer class:list={['footer', className]} {...props}>
+<footer class:list={['footer', 'js-footer', className]} {...props}>
     <div class="footer__inner wrapper">
         <p class="footer__name text-l" data-reveal="instant" data-reveal-delay="0.08">
             {tp('Andrew Melnichenko', locale)}
-        </p>
-        <p class="footer__tagline text-s" data-reveal="instant" data-reveal-delay="0.16">
-            {tp(tagline, locale)}
         </p>
         <div class="footer__meta">
             <ul class="footer__socials list-unstyled">

@@ -2,14 +2,21 @@
 @use 'app/css/utils/mixins' as *;
 
 .footer {
+    --footer-pad-bottom: 48px;
+
     margin-top: auto;
     padding-top: 64px;
-    padding-bottom: 48px;
+    padding-bottom: var(--footer-pad-bottom);
     color: rgb(255 255 255 / 72%);
 
+    @include tablet {
+        padding-bottom: calc(var(--footer-pad-bottom) + var(--page-nav-offset, 0px));
+    }
+
     @include mobile() {
+        --footer-pad-bottom: 32px;
+
         padding-top: 48px;
-        padding-bottom: 32px;
     }
 }
 
@@ -21,10 +28,6 @@
 
 .footer__name {
     color: #fff;
-}
-
-.footer__tagline {
-    max-width: 42ch;
 }
 
 .footer__meta {

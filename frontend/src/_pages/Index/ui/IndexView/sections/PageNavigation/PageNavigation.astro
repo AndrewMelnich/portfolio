@@ -1,0 +1,479 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getNavItems, type AppLocale } from '@/shared/config';
+import { tp } from '@/shared/lib/formatting';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'nav'> & RawProps;
+
+const { class: className, ...props } = Astro.props;
+const locale = Astro.currentLocale as AppLocale;
+const homeHref = getRelativeLocaleUrl(locale, '/');
+const navItems = getNavItems(locale, homeHref);
+const sectionsLabel = locale === 'en' ? 'On this page' : 'На странице';
+const prevLabel = locale === 'en' ? 'Previous section' : 'Предыдущий раздел';
+const nextLabel = locale === 'en' ? 'Next section' : 'Следующий раздел';
+const expandLabel = locale === 'en' ? 'Show section navigation' : 'Показать навигацию по разделам';
+const initialLabel = navItems[0]?.label ?? '';
+---
+
+<nav
+    class:list={['page-nav', 'js-page-nav', className]}
+    aria-label={sectionsLabel}
+    data-home-href={homeHref}
+    {...props}
+>
+    <button
+        type="button"
+        class="page-nav__reveal js-page-nav-reveal"
+        aria-expanded="false"
+        aria-controls="page-nav-pill"
+        aria-label={expandLabel}
+        data-press
+    >
+        <svg
+            class="page-nav__reveal-icon"
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+            focusable="false"
+        >
+            <path
+                d="M2.2 7.2 6 3.4l3.8 3.8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            ></path>
+        </svg>
+    </button>
+    <div id="page-nav-pill" class="page-nav__pill js-page-nav-pill" inert aria-hidden="true">
+        <button type="button" class="page-nav__arrow page-nav__arrow--prev js-page-nav-prev" aria-label={prevLabel}>
+            <svg class="page-nav__icon" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" focusable="false">
+                <path
+                    d="M5.8 1.2 2.5 4.5l3.3 3.3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                ></path>
+            </svg>
+        </button>
+        <span class="page-nav__current">
+            <span class="page-nav__label js-page-nav-label label-m">{tp(initialLabel, locale)}</span>
+        </span>
+        <button type="button" class="page-nav__arrow page-nav__arrow--next js-page-nav-next" aria-label={nextLabel}>
+            <svg class="page-nav__icon" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" focusable="false">
+                <path
+                    d="M3.2 1.2 6.5 4.5 3.2 7.8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                ></path>
+            </svg>
+        </button>
+    </div>
+    <ul class="page-nav__list js-page-nav-list list-unstyled" hidden>
+        {navItems.map((item) => (
+            <li>
+                <button
+                    type="button"
+                    class="page-nav__link js-page-nav-link label-m"
+                    data-nav-id={item.id}
+                    data-nav-href={item.href}
+                    data-nav-label={item.label}
+                    tabindex="-1"
+                >
+                    {tp(item.label, locale)}
+                </button>
+            </li>
+        ))}
+    </ul>
+</nav>
+
+<style lang="scss" is:global>
+    @use './PageNavigation';
+</style>
+
+<script>
+    import { NAV_HASH_IDS, SECTION_SPY_ORDER } from '@/shared/config';
+
+    const EXPANDED_CLASS = 'is-expanded';
+    const SELECTED_CLASS = 'page-nav__link--selected';
+    const LABEL_EXIT = 'is-exit';
+    const LABEL_ENTER = 'is-enter-start';
+    const ITEM_IDS = ['home', ...NAV_HASH_IDS] as const;
+    const LABEL_SWAP_MS = 180;
+
+    let bootAbort: AbortController | null = null;
+
+    const headerOffset = () => {
+        const raw = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height'));
+
+        return Number.isFinite(raw) ? raw : 94;
+    };
+
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const bindPageNav = (root: HTMLElement, signal: AbortSignal) => {
+        const reveal = root.querySelector<HTMLButtonElement>('.js-page-nav-reveal');
+        const pill = root.querySelector<HTMLElement>('.js-page-nav-pill');
+        const labelEl = root.querySelector<HTMLElement>('.js-page-nav-label');
+        const prevBtn = root.querySelector<HTMLButtonElement>('.js-page-nav-prev');
+        const nextBtn = root.querySelector<HTMLButtonElement>('.js-page-nav-next');
+        const links = [...root.querySelectorAll<HTMLButtonElement>('.js-page-nav-link')];
+
+        if (!reveal || !pill || !labelEl || !prevBtn || !nextBtn || !links.length) return;
+
+        let currentId: string = links[0]?.dataset.navId || 'home';
+        let expanded = false;
+        let visibleSections = new Set<string>();
+        let programmaticLock: string | null = null;
+        let unlockScroll: (() => void) | null = null;
+        let labelSwapTimer: ReturnType<typeof globalThis.setTimeout> | undefined;
+        let labelPending: string | null = null;
+
+        const applyLabelText = (nextText: string) => {
+            if (labelSwapTimer !== undefined) {
+                globalThis.clearTimeout(labelSwapTimer);
+                labelSwapTimer = undefined;
+            }
+
+            labelPending = null;
+            labelEl.classList.remove(LABEL_EXIT, LABEL_ENTER);
+            labelEl.textContent = nextText;
+        };
+
+        const setLabel = (id: string) => {
+            const link = links.find((item) => item.dataset.navId === id);
+
+            if (!link) return;
+
+            currentId = id;
+
+            const nextText = (link.dataset.navLabel || link.textContent || '').trim();
+
+            for (const item of links) {
+                item.classList.toggle(SELECTED_CLASS, item.dataset.navId === id);
+            }
+
+            if ((labelEl.textContent || '').trim() === nextText) return;
+
+            if (!expanded || prefersReducedMotion()) {
+                applyLabelText(nextText);
+
+                return;
+            }
+
+            labelPending = nextText;
+
+            if (labelEl.classList.contains(LABEL_EXIT)) return;
+
+            labelEl.classList.remove(LABEL_ENTER);
+            labelEl.classList.add(LABEL_EXIT);
+
+            if (labelSwapTimer !== undefined) globalThis.clearTimeout(labelSwapTimer);
+
+            labelSwapTimer = globalThis.setTimeout(() => {
+                const pending = labelPending;
+
+                labelPending = null;
+                labelSwapTimer = undefined;
+
+                if (pending !== null) labelEl.textContent = pending;
+
+                labelEl.classList.add(LABEL_ENTER);
+                labelEl.classList.remove(LABEL_EXIT);
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        labelEl.classList.remove(LABEL_ENTER);
+                    });
+                });
+            }, LABEL_SWAP_MS);
+        };
+
+        const clearPillDrag = () => {
+            pill.classList.remove('is-dragging');
+            pill.style.removeProperty('transform');
+            pill.style.removeProperty('opacity');
+        };
+
+        const setExpanded = (open: boolean) => {
+            if (expanded === open) return;
+
+            expanded = open;
+            root.classList.toggle(EXPANDED_CLASS, open);
+            reveal.setAttribute('aria-expanded', open ? 'true' : 'false');
+            clearPillDrag();
+
+            if (open) {
+                applyLabelText(
+                    links.find((item) => item.dataset.navId === currentId)?.dataset.navLabel?.trim() ||
+                        (labelEl.textContent || '').trim(),
+                );
+                pill.removeAttribute('inert');
+                pill.setAttribute('aria-hidden', 'false');
+                reveal.setAttribute('tabindex', '-1');
+            } else {
+                pill.setAttribute('inert', '');
+                pill.setAttribute('aria-hidden', 'true');
+                reveal.removeAttribute('tabindex');
+            }
+        };
+
+        const releaseProgrammaticLock = () => {
+            unlockScroll?.();
+            unlockScroll = null;
+            programmaticLock = null;
+        };
+
+        const listenForScrollSettle = (onSettle: () => void) => {
+            let timeoutId: ReturnType<typeof globalThis.setTimeout> | undefined;
+            const onScroll = () => {
+                if (timeoutId !== undefined) globalThis.clearTimeout(timeoutId);
+                timeoutId = globalThis.setTimeout(onSettle, 150);
+            };
+
+            globalThis.addEventListener('scroll', onScroll, { passive: true, signal });
+
+            return () => {
+                globalThis.removeEventListener('scroll', onScroll);
+
+                if (timeoutId !== undefined) globalThis.clearTimeout(timeoutId);
+            };
+        };
+
+        const beginProgrammaticNav = (id: string) => {
+            releaseProgrammaticLock();
+            programmaticLock = id;
+            setLabel(id);
+            unlockScroll = listenForScrollSettle(() => {
+                if (programmaticLock !== id) return;
+                releaseProgrammaticLock();
+            });
+        };
+
+        const scrollToId = (id: string) => {
+            beginProgrammaticNav(id);
+
+            if (id === 'home') {
+                const homeHref = root.dataset.homeHref || window.location.pathname;
+
+                window.history.replaceState(null, '', homeHref);
+                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+
+                return;
+            }
+
+            const section = document.getElementById(id);
+
+            if (!section) {
+                releaseProgrammaticLock();
+
+                return;
+            }
+
+            window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${id}`);
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        const step = (delta: number) => {
+            const index = ITEM_IDS.indexOf(currentId as (typeof ITEM_IDS)[number]);
+            const from = index === -1 ? 0 : index;
+            const next = ITEM_IDS[(from + delta + ITEM_IDS.length) % ITEM_IDS.length];
+
+            if (next) scrollToId(next);
+        };
+
+        const resolveVisibleSection = () => {
+            if (programmaticLock !== null) return;
+
+            let next: string | null = null;
+
+            for (const id of SECTION_SPY_ORDER) {
+                if (visibleSections.has(id)) next = id;
+            }
+
+            setLabel(next ?? 'home');
+        };
+
+        const sections = SECTION_SPY_ORDER.map((id) => document.getElementById(id)).filter(
+            (node): node is HTMLElement => Boolean(node),
+        );
+
+        if (!sections.length) {
+            root.hidden = true;
+
+            return;
+        }
+
+        root.hidden = false;
+        root.setAttribute('aria-hidden', 'false');
+        expanded = true;
+        setExpanded(false);
+
+        const topInset = headerOffset();
+        const sectionObserver = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        visibleSections.add(entry.target.id);
+                    } else {
+                        visibleSections.delete(entry.target.id);
+                    }
+                }
+
+                resolveVisibleSection();
+            },
+            {
+                rootMargin: `-${topInset}px 0px -45% 0px`,
+                threshold: 0,
+            },
+        );
+
+        for (const section of sections) {
+            sectionObserver.observe(section);
+        }
+
+        const hash = window.location.hash.slice(1);
+
+        if (hash && (SECTION_SPY_ORDER as readonly string[]).includes(hash)) {
+            setLabel(hash);
+        } else {
+            setLabel('home');
+        }
+
+        const SWIPE_DISMISS_PX = 56;
+        const SWIPE_ARM_PX = 10;
+        let swipePointerId: number | null = null;
+        let swipeStartX = 0;
+        let swipeStartY = 0;
+        let swipeDragging = false;
+        let swipeSuppressClick = false;
+
+        const onPillPointerDown = (event: PointerEvent) => {
+            if (!expanded || event.button !== 0) return;
+
+            swipePointerId = event.pointerId;
+            swipeStartX = event.clientX;
+            swipeStartY = event.clientY;
+            swipeDragging = false;
+        };
+
+        const onPillPointerMove = (event: PointerEvent) => {
+            if (!expanded || event.pointerId !== swipePointerId) return;
+
+            const dx = event.clientX - swipeStartX;
+            const dy = event.clientY - swipeStartY;
+
+            if (!swipeDragging) {
+                if (dy < SWIPE_ARM_PX || dy < Math.abs(dx)) return;
+
+                swipeDragging = true;
+                pill.classList.add('is-dragging');
+
+                try {
+                    pill.setPointerCapture(event.pointerId);
+                } catch {
+                    // ignore
+                }
+            }
+
+            const dragY = Math.max(0, dy);
+            const fade = Math.max(0.35, 1 - dragY / 140);
+
+            pill.style.transform = `translate3d(0, ${dragY}px, 0)`;
+            pill.style.opacity = String(fade);
+        };
+
+        const endPillSwipe = (event: PointerEvent) => {
+            if (event.pointerId !== swipePointerId) return;
+
+            const dy = event.clientY - swipeStartY;
+            const shouldDismiss = swipeDragging && dy >= SWIPE_DISMISS_PX;
+
+            swipePointerId = null;
+
+            if (swipeDragging) {
+                swipeSuppressClick = true;
+                swipeDragging = false;
+
+                if (shouldDismiss) {
+                    setExpanded(false);
+                    reveal.focus();
+                } else {
+                    clearPillDrag();
+                }
+            }
+        };
+
+        reveal.addEventListener(
+            'click',
+            () => {
+                setExpanded(true);
+            },
+            { signal },
+        );
+        prevBtn.addEventListener('click', () => step(-1), { signal });
+        nextBtn.addEventListener('click', () => step(1), { signal });
+
+        pill.addEventListener('pointerdown', onPillPointerDown, { signal });
+        pill.addEventListener('pointermove', onPillPointerMove, { signal });
+        pill.addEventListener('pointerup', endPillSwipe, { signal });
+        pill.addEventListener('pointercancel', endPillSwipe, { signal });
+        pill.addEventListener(
+            'click',
+            (event) => {
+                if (!swipeSuppressClick) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                swipeSuppressClick = false;
+            },
+            { capture: true, signal },
+        );
+
+        document.addEventListener(
+            'keydown',
+            (event) => {
+                if (event.key !== 'Escape' || !expanded) return;
+
+                setExpanded(false);
+                reveal.focus();
+            },
+            { signal },
+        );
+
+        signal.addEventListener(
+            'abort',
+            () => {
+                releaseProgrammaticLock();
+                clearPillDrag();
+
+                if (labelSwapTimer !== undefined) globalThis.clearTimeout(labelSwapTimer);
+                sectionObserver.disconnect();
+            },
+            { once: true },
+        );
+    };
+
+    const boot = () => {
+        bootAbort?.abort();
+        bootAbort = new AbortController();
+        const { signal } = bootAbort;
+
+        for (const root of document.querySelectorAll<HTMLElement>('.js-page-nav')) {
+            bindPageNav(root, signal);
+        }
+    };
+
+    boot();
+    document.addEventListener('astro:page-load', boot);
+</script>

@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { LOCALES, type AppLocale } from '@/shared/config';
+import { getNavItems, LOCALES, type AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 
 type Props = HTMLAttributes<'header'>;
@@ -11,8 +11,12 @@ const locale = Astro.currentLocale as AppLocale;
 const homeHref = getRelativeLocaleUrl(locale, '/');
 const currentPath = Astro.url.pathname;
 const currentHash = Astro.url.hash.replace(/^#/, '');
-const homeLabel = locale === 'en' ? 'Home' : 'Главная';
+const navItems = getNavItems(locale, homeHref);
+const homeLabel = navItems[0]?.label ?? (locale === 'en' ? 'Home' : 'Главная');
 const isHomeCurrent = homeHref === currentPath;
+const menuLabel = locale === 'en' ? 'Menu' : 'Меню';
+const closeLabel = locale === 'en' ? 'Close menu' : 'Закрыть меню';
+const primaryNavLabel = locale === 'en' ? 'Primary' : 'Основная';
 
 const isNavCurrent = (href: string) => {
     const hashIndex = href.indexOf('#');
@@ -25,26 +29,6 @@ const isNavCurrent = (href: string) => {
 
     return href === currentPath;
 };
-
-const navItems = [
-    {
-        href: homeHref,
-        label: homeLabel,
-    },
-    {
-        href: `${homeHref}#about`,
-        label: locale === 'en' ? 'About' : 'Обо мне',
-    },
-    {
-        href: `${homeHref}#work`,
-        label: locale === 'en' ? 'Cases' : 'Кейсы',
-    },
-
-    {
-        href: `${homeHref}#contact`,
-        label: locale === 'en' ? 'Contact' : 'Контакт',
-    },
-] as const;
 
 const pathWithoutLocale = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 
@@ -60,6 +44,31 @@ const defaultLogoFile = '07-signal.svg';
 ---
 
 <header class:list={['header', 'js-header', className]} {...props}>
+    <div class="header__panel js-header-panel" id="header-menu" aria-label={menuLabel} inert aria-hidden="true">
+        <nav class="header__panel-nav" aria-label={primaryNavLabel}>
+            <ul class="header__panel-list list-unstyled">
+                {navItems.map((item) => (
+                    <li>
+                        <a
+                            class:list={[
+                                'header__panel-link',
+                                'js-header__link',
+                                'label-m',
+                                { 'header__link--current': isNavCurrent(item.href) },
+                            ]}
+                            href={item.href}
+                            aria-current={
+                                isNavCurrent(item.href) ? (item.href.includes('#') ? 'location' : 'page') : undefined
+                            }
+                            data-press
+                        >
+                            {tp(item.label, locale)}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+    </div>
     <div class="header__inner wrapper">
         <span class="header__logo-reveal" data-reveal="instant" data-reveal-sticky>
             <a
@@ -78,7 +87,7 @@ const defaultLogoFile = '07-signal.svg';
             </a>
         </span>
         <div class="header__end">
-            <nav class="header__nav js-header-nav" aria-label="Primary">
+            <nav class="header__nav js-header-nav" aria-label={primaryNavLabel}>
                 <ul class="header__list list-unstyled">
                     {navItems.map((item) => (
                         <li>
@@ -124,7 +133,7 @@ const defaultLogoFile = '07-signal.svg';
                                 </span>
                             ) : (
                                 <a
-                                    class="header__link label-m"
+                                    class="header__link js-header-lang label-m"
                                     href={localeHref(item)}
                                     hreflang={item}
                                     lang={item}
@@ -140,6 +149,27 @@ const defaultLogoFile = '07-signal.svg';
                     ))}
                 </ul>
             </nav>
+            <button
+                type="button"
+                class="header__burger js-header-burger"
+                aria-expanded="false"
+                aria-controls="header-menu"
+                aria-label={menuLabel}
+                data-label-open={menuLabel}
+                data-label-close={closeLabel}
+                data-press
+            >
+                <span class="header__burger-icons js-header-burger-icons" data-state="a" aria-hidden="true">
+                    <span class="header__burger-icon" data-icon="a">
+                        <span class="header__burger-bar"></span>
+                        <span class="header__burger-bar"></span>
+                        <span class="header__burger-bar"></span>
+                    </span>
+                    <span class="header__burger-icon" data-icon="b">
+                        <span class="header__burger-close"></span>
+                    </span>
+                </span>
+            </button>
         </div>
     </div>
 </header>
@@ -149,6 +179,8 @@ const defaultLogoFile = '07-signal.svg';
 </style>
 
 <script>
+    import { NO_SCROLL_CLASS, SECTION_SPY_ORDER } from '@/shared/config';
+
     const STORAGE_KEY = 'portfolio-logo-id-v2';
     const WIDE_LOGOS = new Set(['04-wordmark', '07-signal']);
     const LOGO_SIZE: Record<string, { width: number; height: number }> = {
@@ -171,11 +203,13 @@ const defaultLogoFile = '07-signal.svg';
     };
     const LINK_CURRENT = 'header__link--current';
     const LOGO_CURRENT = 'header__logo--current';
-    const SECTION_IDS = ['work', 'about', 'contact'] as const;
+    const OPEN_CLASS = 'is-open';
+    const MOBILE_MQ = '(max-width: 767px), (max-width: 900px) and (orientation: landscape)';
 
     let sectionObserver: IntersectionObserver | null = null;
     let activeSection: string | null = null;
     let visibleSections = new Set<string>();
+    let menuOpen = false;
 
     const applyLogo = () => {
         const link = document.querySelector<HTMLElement>('.js-header-logo');
@@ -193,7 +227,13 @@ const defaultLogoFile = '07-signal.svg';
         link.classList.toggle('header__logo--wide', wide);
     };
 
-    const navLinks = () => [...document.querySelectorAll<HTMLAnchorElement>('.js-header-nav .js-header__link')];
+    const getHeader = () => document.querySelector<HTMLElement>('.js-header');
+
+    const getBurger = () => document.querySelector<HTMLButtonElement>('.js-header-burger');
+
+    const getPanel = () => document.querySelector<HTMLElement>('.js-header-panel');
+
+    const navLinks = () => [...document.querySelectorAll<HTMLAnchorElement>('.js-header .js-header__link')];
 
     const applyCurrent = (sectionId: string | null) => {
         const path = window.location.pathname;
@@ -226,7 +266,7 @@ const defaultLogoFile = '07-signal.svg';
     const resolveVisibleSection = () => {
         let next: string | null = null;
 
-        for (const id of SECTION_IDS) {
+        for (const id of SECTION_SPY_ORDER) {
             if (visibleSections.has(id)) next = id;
         }
 
@@ -239,7 +279,7 @@ const defaultLogoFile = '07-signal.svg';
     const syncFromHash = () => {
         const hash = window.location.hash.slice(1);
 
-        if (hash && (SECTION_IDS as readonly string[]).includes(hash) && document.getElementById(hash)) {
+        if (hash && (SECTION_SPY_ORDER as readonly string[]).includes(hash) && document.getElementById(hash)) {
             activeSection = hash;
             applyCurrent(hash);
 
@@ -256,8 +296,8 @@ const defaultLogoFile = '07-signal.svg';
         visibleSections = new Set();
         activeSection = null;
 
-        const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter((node): node is HTMLElement =>
-            Boolean(node),
+        const sections = SECTION_SPY_ORDER.map((id) => document.getElementById(id)).filter(
+            (node): node is HTMLElement => Boolean(node),
         );
 
         if (!sections.length) {
@@ -296,12 +336,65 @@ const defaultLogoFile = '07-signal.svg';
         syncFromHash();
     };
 
+    const setMenuOpen = (open: boolean, force = false) => {
+        const header = getHeader();
+        const burger = getBurger();
+        const panel = getPanel();
+
+        if (!header || !burger || !panel) return;
+
+        if (!force && menuOpen === open) return;
+
+        menuOpen = open;
+        header.classList.toggle(OPEN_CLASS, open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? (burger.dataset.labelClose ?? '') : (burger.dataset.labelOpen ?? ''));
+
+        const icons = burger.querySelector<HTMLElement>('.js-header-burger-icons');
+
+        if (icons) icons.dataset.state = open ? 'b' : 'a';
+
+        if (open) {
+            panel.removeAttribute('inert');
+            panel.setAttribute('aria-hidden', 'false');
+            document.documentElement.classList.add(NO_SCROLL_CLASS);
+
+            const firstLink = panel.querySelector<HTMLElement>('.js-header__link');
+
+            firstLink?.focus();
+        } else {
+            const restoreFocus = panel.contains(document.activeElement);
+
+            panel.setAttribute('inert', '');
+            panel.setAttribute('aria-hidden', 'true');
+            document.documentElement.classList.remove(NO_SCROLL_CLASS);
+
+            if (restoreFocus) burger.focus();
+        }
+    };
+
+    const closeMenu = (force = false) => setMenuOpen(false, force);
+
     const onHeaderClick = (event: MouseEvent) => {
         const target = event.target;
 
         if (!(target instanceof Element)) return;
 
-        const link = target.closest<HTMLAnchorElement>('a.js-header-logo, .js-header-nav a.js-header__link');
+        const burger = target.closest<HTMLButtonElement>('.js-header-burger');
+
+        if (burger) {
+            setMenuOpen(!menuOpen);
+
+            return;
+        }
+
+        const panelLink = target.closest<HTMLAnchorElement>('.js-header-panel .js-header__link');
+
+        if (panelLink) {
+            closeMenu();
+        }
+
+        const link = target.closest<HTMLAnchorElement>('a.js-header-logo, .js-header a.js-header__link');
 
         if (!link) return;
 
@@ -319,19 +412,68 @@ const defaultLogoFile = '07-signal.svg';
         }
     };
 
+    const onDocumentClick = (event: MouseEvent) => {
+        if (!menuOpen) return;
+
+        const target = event.target;
+
+        if (!(target instanceof Element)) return;
+
+        if (target.closest('.js-header-burger') || target.closest('.js-header-panel')) return;
+
+        closeMenu();
+    };
+
+    const onKeydown = (event: KeyboardEvent) => {
+        if (event.key !== 'Escape' || !menuOpen) return;
+
+        closeMenu();
+    };
+
+    const onResize = () => {
+        if (!menuOpen) return;
+
+        if (window.matchMedia(MOBILE_MQ).matches) return;
+
+        closeMenu();
+    };
+
     const bootNavCurrent = () => {
         requestAnimationFrame(() => {
             setupNavCurrent();
         });
     };
 
+    const bootMenu = () => {
+        closeMenu(true);
+    };
+
+    const syncLocaleLinks = () => {
+        const pathWithoutLocale = window.location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+
+        for (const link of document.querySelectorAll<HTMLAnchorElement>('.js-header-lang')) {
+            const target = link.getAttribute('hreflang');
+
+            if (!target) continue;
+
+            link.href = target === 'en' ? `/en${pathWithoutLocale}` : pathWithoutLocale;
+        }
+    };
+
     applyLogo();
+    syncLocaleLinks();
     bootNavCurrent();
+    bootMenu();
     window.addEventListener('storage', applyLogo);
     window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('resize', onResize);
     document.addEventListener('astro:page-load', () => {
         applyLogo();
+        syncLocaleLinks();
         bootNavCurrent();
+        bootMenu();
     });
     document.addEventListener('click', onHeaderClick);
+    document.addEventListener('click', onDocumentClick);
+    document.addEventListener('keydown', onKeydown);
 </script>

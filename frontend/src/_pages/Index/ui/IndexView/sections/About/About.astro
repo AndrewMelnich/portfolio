@@ -33,6 +33,10 @@ const copy = {
                 'Адаптивная вёрстка',
             ],
         },
+        learningStack: {
+            title: 'В процессе изучения:',
+            items: ['Мобильные приложения', 'Telegram-боты'],
+        },
     },
     en: {
         title: 'About',
@@ -54,6 +58,10 @@ const copy = {
                 'Canvas',
                 'Responsive layout',
             ],
+        },
+        learningStack: {
+            title: 'Currently learning:',
+            items: ['Mobile apps', 'Telegram bots'],
         },
     },
 }[locale];
@@ -80,6 +88,12 @@ const copy = {
             items={copy.techStack.items}
             data-reveal="instant"
             data-reveal-delay="0.16"
+        />
+        <TechStack
+            title={copy.learningStack.title}
+            items={copy.learningStack.items}
+            data-reveal="instant"
+            data-reveal-delay="0.28"
         />
     </div>
 </section>
