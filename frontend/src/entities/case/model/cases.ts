@@ -3,23 +3,26 @@ import type { ICase } from './types';
 export const CASES: ICase[] = [
     {
         slug: 'ren',
-        title: { ru: 'Ren', en: 'Ren' },
+        title: {
+            ru: 'РЭН - Российская энергетическая неделя',
+            en: 'Russian Energy Week',
+        },
         teaser: {
-            ru: 'Сайт Российской энергетической недели: программа, спикеры, сервисы для участников.',
-            en: 'Russian Energy Week site — programme, speakers, participant services.',
+            ru: 'Сайт международного энергетического форума: деловая программа, выставка, сервисы для участников и информационные разделы.',
+            en: 'International energy forum site: business programme, exhibition, participant services and information sections.',
         },
         description: {
             ru: [
-                'Пришёл, когда была только сырая главная. Дальше конвейер: макет → страница → результат — так прошли все страницы.',
-                'После сборки — круг оптимизации: PageSpeed, a11y, правки заказчика, снова по кругу. Сдан в октябре 2025. Стек — PHP, bitrix, javascript, scss.',
+                'Реализация внутренних страниц и разделов сайта: выставка, варианты участия, СМИ, новости, сервисы, документы и контакты. Все страницы — с учётом адаптивности и особенностей взаимодействия на разных устройствах.',
+                'Совместно с backend — генерация PDF-документов и локализация сайта. Отдельный этап — оптимизация производительности, доступности и доработка интерфейсов.',
             ],
             en: [
-                'Joined when only a rough homepage existed. Then a factory loop: mockup → page → ship — every page that way.',
-                'After build came the optimization loop: PageSpeed, a11y, client fixes, repeat. Delivered October 2025. Stack: PHP, bitrix, javascript, scss.',
+                'Built internal pages and sections: exhibition, participation options, media, news, services, documents and contacts. Every page adapted for different devices and interaction patterns.',
+                'With backend — PDF generation and site localization. A separate phase covered performance, accessibility and UI polish.',
             ],
         },
         role: 'built',
-        tags: ['PHP', 'bitrix', 'javascript', 'scss', 'PageSpeed', 'a11y'],
+        tags: ['PHP', 'bitrix', 'javascript', 'scss', 'a11y'],
         featured: true,
         liveUrl: 'https://rusenergyweek.com/',
         image: {
@@ -32,7 +35,7 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/ren/icon.png',
             width: 128,
             height: 128,
-            alt: 'Ren favicon',
+            alt: 'Российская энергетическая неделя — favicon',
         },
     },
     {
