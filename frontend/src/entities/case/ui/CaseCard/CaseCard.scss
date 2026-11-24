@@ -3,6 +3,7 @@
 
 @mixin case-card-active {
     background-color: color-mix(in srgb, #{$neon} 40%, transparent);
+    backdrop-filter: blur(2px);
 
     .case-card__image {
         filter: grayscale(0.2);
@@ -20,8 +21,10 @@
     border-radius: 20px;
     background-color: rgb(0 0 0 / 52%);
     color: #fff;
+    backdrop-filter: blur(0);
     transition:
-        background-color 0.55s $app-default-easing,
+        background-color 0.9s $app-default-easing,
+        backdrop-filter 0.9s $app-default-easing,
         transform $app-press-duration $app-default-easing;
 
     @include hover() {
@@ -63,7 +66,7 @@
     object-fit: cover;
     object-position: center top;
     filter: grayscale(1);
-    transition: filter 0.55s $app-default-easing;
+    transition: filter 0.9s $app-default-easing;
     overflow: hidden;
     border-radius: 16px;
 
