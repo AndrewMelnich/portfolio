@@ -463,6 +463,44 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Artlife — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/artlife/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: 'Artlife — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/artlife/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Artlife — каталог сырья',
+            },
+            {
+                src: '/static/img/cases/artlife/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Artlife — фильтры сырья',
+            },
+            {
+                src: '/static/img/cases/artlife/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Artlife — карточка сырья',
+            },
+            {
+                src: '/static/img/cases/artlife/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Artlife — производство',
+            },
+            {
+                src: '/static/img/cases/artlife/gallery-05.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Artlife — статьи',
+            },
+        ],
         icon: {
             src: '/static/img/cases/artlife/icon.png',
             width: 128,
