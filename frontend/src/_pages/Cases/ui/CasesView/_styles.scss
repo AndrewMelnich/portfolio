@@ -19,11 +19,12 @@
 
     @include tablet {
         margin-top: 40lvh;
+        padding-bottom: 40px;
     }
 
     @include mobile() {
         padding-top: 96px;
-        padding-bottom: 48px;
+        padding-bottom: 30px;
     }
 }
 
@@ -40,6 +41,11 @@
 .cases-view__group {
     padding-top: 48px;
     padding-bottom: 48px;
+
+    @include tablet() {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
 
     @include mobile() {
         padding-top: 32px;

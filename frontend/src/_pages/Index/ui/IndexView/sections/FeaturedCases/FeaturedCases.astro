@@ -41,7 +41,7 @@ const casesHref = getRelativeLocaleUrl(locale, '/cases');
         </a>
     </div>
     <div class="wrapper">
-        <ul class="featured-cases__list list-unstyled">
+        <ul class="featured-cases__list js-case-card-mid-grid list-unstyled">
             {FEATURED_CASES.map((item, index) => (
                 <li class="featured-cases__item" data-reveal="card" data-reveal-delay={index * 0.08}>
                     <CaseCard item={item} locale={locale} />

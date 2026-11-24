@@ -1,4 +1,4 @@
-import { armIncomingCaseCard, initCaseCardTransition } from '@/entities/case';
+import { armIncomingCaseCard, initCaseCardMid, initCaseCardTransition } from '@/entities/case';
 import { calculateScrollbarWidth, vhMobileFix } from '@/shared/lib/dom';
 import { initPress } from '@/shared/lib/press';
 import reveal from '@/shared/lib/reveal';
@@ -9,6 +9,7 @@ calculateScrollbarWidth();
 vhMobileFix();
 initPress();
 initCaseCardTransition();
+initCaseCardMid();
 reveal.init();
 
 const SMOOTH_SCROLL_CLASS = 'is-smooth-scroll';
@@ -254,5 +255,6 @@ document.addEventListener('astro:page-load', () => {
     lockInstantScroll();
     fromPath = null;
     navigationType = null;
+    initCaseCardMid();
     void reveal.startAfterTransitions();
 });
