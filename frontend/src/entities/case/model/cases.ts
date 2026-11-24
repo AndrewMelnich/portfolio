@@ -206,7 +206,7 @@ export const CASES: ICase[] = [
             en: ['Chillbase product site.', 'Live UI support: screen and block updates without a full rebuild.'],
         },
         role: 'support',
-        tags: ['product', 'corporate'],
+        tags: ['product'],
         liveUrl: 'https://chillbase.net/',
         image: {
             src: '/static/img/cases/chillbase/cover.jpg',
@@ -239,7 +239,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
-        tags: ['agency', 'corporate'],
+        tags: ['agency'],
         liveUrl: 'https://chipsa.ru/',
         image: {
             src: '/static/img/cases/chipsa/cover.jpg',
@@ -455,7 +455,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
-        tags: ['biotech', 'corporate', 'Support', 'Redesign'],
+        tags: ['biotech', 'Support', 'Redesign'],
         liveUrl: 'https://biotech.artlife.ru/',
         image: {
             src: '/static/img/cases/artlife/cover.jpg',
@@ -551,7 +551,7 @@ export const CASES: ICase[] = [
             en: ['Eldis corporate site.', 'Ongoing support: small and mid-size interface updates on request.'],
         },
         role: 'key',
-        tags: ['corporate', 'Support', 'Redesign'],
+        tags: ['Support', 'Redesign'],
         liveUrl: 'https://eldis24.ru',
         image: {
             src: '/static/img/cases/eldis/cover.jpg',
@@ -584,7 +584,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
-        tags: ['corporate', 'energy'],
+        tags: ['energy'],
         liveUrl: 'https://www.gtenergo.ru',
         image: {
             src: '/static/img/cases/gtenergo/cover.jpg',
