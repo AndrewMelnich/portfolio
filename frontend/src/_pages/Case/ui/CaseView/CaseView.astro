@@ -74,7 +74,9 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
         <span class="case-view__role text-tag" data-reveal data-reveal-delay={0.04}>
             {tp(roleLabel, locale)}
         </span>
-        <h1 class="case-view__title h1">{tp(title, locale)}</h1>
+        <h1 class="case-view__title h1" data-reveal="scatter">
+            {tp(title, locale)}
+        </h1>
         <p class="case-view__lead text-lead-l" data-reveal data-reveal-delay={0.1}>
             {tp(item.teaser[locale], locale)}
         </p>
