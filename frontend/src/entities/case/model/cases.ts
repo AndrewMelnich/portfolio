@@ -457,7 +457,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
-        tags: ['biotech', 'Support', 'Redesign'],
+        tags: ['Support', 'Redesign'],
         liveUrl: 'https://biotech.artlife.ru/',
         image: {
             src: '/static/img/cases/artlife/cover.jpg',
@@ -560,7 +560,7 @@ export const CASES: ICase[] = [
                 'UI support and updates for new launches and programme changes.',
             ],
         },
-        role: 'key',
+        role: 'support',
         tags: ['education', 'forms'],
         liveUrl: 'https://dvizhenie.school',
         image: {
@@ -716,7 +716,7 @@ export const FEATURED_CASES = CASES.filter((item) => item.featured);
 
 export const BUILT_CASES = CASES.filter((item) => item.role === 'built');
 
-const KEY_CASE_SLUGS = ['composit', 'vki', 'eldis', 'artlife', 'dvizh'] as const;
+const KEY_CASE_SLUGS = ['composit', 'vki', 'eldis', 'artlife'] as const;
 
 export const KEY_CASES = KEY_CASE_SLUGS.map((slug) => CASES.find((item) => item.slug === slug)!);
 
