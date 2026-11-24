@@ -178,7 +178,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
-        tags: ['PHP', 'Pug', 'Microdata'],
+        tags: ['PHP', 'Pug', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://vileda-prof.ru',
         featured: true,
         image: {
@@ -272,7 +272,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
-        tags: ['corporate'],
+        tags: ['Support', 'Redesign'],
         liveUrl: 'https://vk-ing.ru/',
         image: {
             src: '/static/img/cases/vki/cover.jpg',
@@ -354,7 +354,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
-        tags: ['Yandex Maps', 'P2P', 'Support', 'PHP', 'Laravel'],
+        tags: ['Yandex Maps', 'P2P', 'Support', 'PHP', 'Laravel', 'Redesign'],
         liveUrl: 'https://kompozit.online',
         image: {
             src: '/static/img/cases/composit/cover.jpg',
@@ -455,7 +455,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
-        tags: ['biotech', 'corporate'],
+        tags: ['biotech', 'corporate', 'Support', 'Redesign'],
         liveUrl: 'https://biotech.artlife.ru/',
         image: {
             src: '/static/img/cases/artlife/cover.jpg',
@@ -551,7 +551,7 @@ export const CASES: ICase[] = [
             en: ['Eldis corporate site.', 'Ongoing support: small and mid-size interface updates on request.'],
         },
         role: 'key',
-        tags: ['corporate'],
+        tags: ['corporate', 'Support', 'Redesign'],
         liveUrl: 'https://eldis24.ru',
         image: {
             src: '/static/img/cases/eldis/cover.jpg',
@@ -618,7 +618,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
-        tags: ['media', 'content'],
+        tags: ['media', 'content', 'Support', 'Redesign'],
         liveUrl: 'https://daigo.chipsa.design',
         image: {
             src: '/static/img/cases/daigo/cover.jpg',
