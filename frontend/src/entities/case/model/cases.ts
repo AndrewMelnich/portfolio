@@ -540,15 +540,18 @@ export const CASES: ICase[] = [
         slug: 'eldis',
         title: { ru: 'Eldis', en: 'Eldis' },
         teaser: {
-            ru: 'Корпоративный Eldis — регулярные правки интерфейса.',
-            en: 'Eldis corporate site — regular interface updates.',
+            ru: 'Редизайн страниц и техническая доработка сайта.',
+            en: 'Page redesign and technical site updates.',
         },
         description: {
             ru: [
-                'Корпоративный сайт Eldis.',
-                'Постоянное сопровождение: небольшие и средние правки интерфейса по запросу.',
+                'В рамках работы над корпоративным сайтом Eldis я выполнил редизайн главной страницы и страницы «Решения», обновив их визуальную подачу и структуру интерфейса.',
+                'Помимо работы с дизайном, занимался техническими доработками проекта: интегрировал Яндекс SmartCaptcha и подключил Яндекс Метрику непосредственно в код сайта. Также настроил составные цели для отслеживания ключевых действий пользователей и более точного анализа взаимодействия с сайтом.',
             ],
-            en: ['Eldis corporate site.', 'Ongoing support: small and mid-size interface updates on request.'],
+            en: [
+                'On the Eldis corporate site I redesigned the homepage and the Solutions page, refreshing their look and interface structure.',
+                'Beyond design, I handled technical work: integrated Yandex SmartCaptcha and wired Yandex Metrica into the site code. I also set up composite goals to track key user actions and get a clearer picture of how people use the site.',
+            ],
         },
         role: 'key',
         tags: ['Support', 'Redesign'],
@@ -559,6 +562,38 @@ export const CASES: ICase[] = [
             height: 900,
             alt: 'Eldis — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/eldis/cover.jpg',
+                width: 1440,
+                height: 900,
+                alt: 'Eldis — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/eldis/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Eldis — элдис в цифрах',
+            },
+            {
+                src: '/static/img/cases/eldis/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Eldis — страница решений',
+            },
+            {
+                src: '/static/img/cases/eldis/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Eldis — новости и статьи',
+            },
+            {
+                src: '/static/img/cases/eldis/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Eldis — вход в личный кабинет',
+            },
+        ],
         icon: {
             src: '/static/img/cases/eldis/icon.png',
             width: 128,
