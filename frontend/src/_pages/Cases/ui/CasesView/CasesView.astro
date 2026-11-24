@@ -50,7 +50,7 @@ const groups = [
             <h2 id={group.id} class="cases-view__group-title h3" data-reveal="scatter">
                 {tp(group.title, locale)}
             </h2>
-            <ul class="cases-view__grid list-unstyled">
+            <ul class="cases-view__grid js-cases-view__grid list-unstyled">
                 {group.cases.map((item, index) => (
                     <li class="cases-view__item" data-reveal="card" data-reveal-delay={index * 0.08}>
                         <CaseCard item={item} locale={locale} />
@@ -64,3 +64,15 @@ const groups = [
 <style lang="scss" is:global>
     @use './styles';
 </style>
+
+<script>
+    import { initCasesGridMid } from './casesGridMid';
+
+    const boot = () => {
+        initCasesGridMid();
+    };
+
+    boot();
+    document.addEventListener('astro:page-load', boot);
+    document.addEventListener('astro:after-swap', boot);
+</script>

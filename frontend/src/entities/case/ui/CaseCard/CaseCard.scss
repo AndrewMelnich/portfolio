@@ -1,6 +1,14 @@
 @use 'app/css/base/variables' as *;
 @use 'app/css/utils/mixins' as *;
 
+@mixin case-card-active {
+    background-color: color-mix(in srgb, #{$neon} 40%, transparent);
+
+    .case-card__image {
+        filter: grayscale(0.2);
+    }
+}
+
 .case-card {
     display: flex;
     flex: 1 1 auto;
@@ -17,10 +25,12 @@
         transform $app-press-duration $app-default-easing;
 
     @include hover() {
-        background-color: color-mix(in srgb, #{$neon} 40%, transparent);
+        @include case-card-active;
+    }
 
-        .case-card__image {
-            filter: grayscale(0.2);
+    @include tablet {
+        &.is-mid {
+            @include case-card-active;
         }
     }
 
@@ -80,4 +90,8 @@
 
     min-height: calc(1.4em * 3);
     color: rgb(255 255 255 / 72%);
+
+    @include mobile {
+        min-height: unset;
+    }
 }
