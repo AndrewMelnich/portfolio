@@ -441,17 +441,19 @@ export const CASES: ICase[] = [
         slug: 'artlife',
         title: { ru: 'Artlife', en: 'Artlife' },
         teaser: {
-            ru: 'Биотех Artlife — корпоративный сайт на сопровождении.',
-            en: 'Artlife biotech — corporate site under ongoing support.',
+            ru: 'Комплексный редизайн корпоративного сайта.',
+            en: 'Full corporate site redesign.',
         },
         description: {
             ru: [
-                'Корпоративный сайт биотех-направления Artlife.',
-                'Сопровождение фронта: контентные и интерфейсные правки без смены основы.',
+                'В рамках проекта я выполнил полный редизайн корпоративного сайта биотехнологического направления Artlife. Работа охватила все основные разделы и типы страниц: главную страницу, каталог, детальные страницы и текстовые разделы.',
+                'Основное внимание уделялось обновлению визуальной концепции, проработке структуры страниц и пользовательских интерфейсов. При редизайне важно было сохранить целостность сайта, обеспечить единый подход к оформлению разных разделов и сделать взаимодействие с контентом более последовательным и удобным.',
+                'В результате все страницы проекта получили обновлённый дизайн, объединённый общей визуальной системой.',
             ],
             en: [
-                "Corporate site for Artlife's biotech line.",
-                'Frontend support: content and UI updates without rebuilding the foundation.',
+                'I delivered a full redesign of the Artlife biotech corporate site. The work covered every major section and page type: homepage, catalogue, detail pages and text sections.',
+                'Focus was on refreshing the visual concept, page structure and UI. The redesign had to keep the site coherent, apply one look across sections and make content interaction more consistent and usable.',
+                'In the end every page shipped with an updated design under a shared visual system.',
             ],
         },
         role: 'key',
