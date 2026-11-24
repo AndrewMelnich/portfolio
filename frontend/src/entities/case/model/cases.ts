@@ -258,14 +258,17 @@ export const CASES: ICase[] = [
         slug: 'vki',
         title: { ru: 'VKI', en: 'VKI' },
         teaser: {
-            ru: 'Корпоративный VKI — доработки строго по макету.',
-            en: 'VKI corporate site — mockup-driven updates.',
+            ru: 'Редизайн и доработка корпоративного сайта.',
+            en: 'Corporate site redesign and refinement.',
         },
         description: {
-            ru: ['Корпоративный сайт VKI.', 'Точечные доработки фронта по макету — без переписывания всего проекта.'],
+            ru: [
+                'В рамках проекта я занимался обновлением отдельных разделов существующего корпоративного сайта VKI. Работа включала переработку выпадающего меню продукции, страниц каталога и детальных страниц товаров, а также раздела с отзывами.',
+                'Все изменения выполнялись по готовым дизайн-макетам с учётом существующей структуры сайта. Основной акцент был сделан на точном соответствии макетам и аккуратной интеграции новых решений в действующий интерфейс.',
+            ],
             en: [
-                'VKI corporate site.',
-                'Focused frontend updates from the mockup — without rewriting the whole project.',
+                'I updated selected sections of the existing VKI corporate site. The work covered a reworked product dropdown, catalogue and product detail pages, plus the reviews section.',
+                'Everything followed finished design mockups within the existing site structure. The focus was pixel fidelity to the mockups and clean integration into the live interface.',
             ],
         },
         role: 'key',
@@ -277,6 +280,50 @@ export const CASES: ICase[] = [
             height: 587,
             alt: 'VKI — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/vki/cover.jpg',
+                width: 1024,
+                height: 587,
+                alt: 'VKI — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/vki/gallery-01.jpg',
+                width: 1024,
+                height: 548,
+                alt: 'VKI — меню продукции',
+            },
+            {
+                src: '/static/img/cases/vki/gallery-02.jpg',
+                width: 1024,
+                height: 621,
+                alt: 'VKI — каталог с фильтрами',
+            },
+            {
+                src: '/static/img/cases/vki/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'VKI — карточка товара',
+            },
+            {
+                src: '/static/img/cases/vki/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'VKI — характеристики товара',
+            },
+            {
+                src: '/static/img/cases/vki/gallery-05.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'VKI — проект поставки',
+            },
+            {
+                src: '/static/img/cases/vki/gallery-06.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'VKI — доставка и оплата',
+            },
+        ],
         icon: {
             src: '/static/img/cases/vki/icon.png',
             width: 128,
