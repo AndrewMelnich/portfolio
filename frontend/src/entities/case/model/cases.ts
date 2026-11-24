@@ -220,6 +220,56 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Chillbase — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/chillbase/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: 'Chillbase — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/chillbase/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chillbase — OneState',
+            },
+            {
+                src: '/static/img/cases/chillbase/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chillbase — бренд и футер',
+            },
+            {
+                src: '/static/img/cases/chillbase/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chillbase — открытые вакансии',
+            },
+            {
+                src: '/static/img/cases/chillbase/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chillbase — карточка вакансии',
+            },
+            {
+                src: '/static/img/cases/chillbase/gallery-05.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chillbase — ценности и релокация',
+            },
+            {
+                src: '/static/img/cases/chillbase/gallery-06.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chillbase — FAQ найма',
+            },
+            {
+                src: '/static/img/cases/chillbase/gallery-07.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chillbase — новости',
+            },
+        ],
         icon: {
             src: '/static/img/cases/chillbase/icon.png',
             width: 128,
@@ -231,21 +281,23 @@ export const CASES: ICase[] = [
         slug: 'chipsa',
         title: { ru: 'Chipsa', en: 'Chipsa' },
         teaser: {
-            ru: 'Сайт агентства Chipsa — правки своего рабочего дома.',
-            en: "Chipsa agency site — updates to the studio's own home.",
+            ru: 'Техническое сопровождение корпоративного сайта.',
+            en: 'Technical support for the corporate site.',
         },
         description: {
             ru: [
-                'Сайт дизайн-студии Chipsa, где я работаю.',
-                'Поддержка и правки интерфейса: как у клиента, только свой продукт студии.',
+                'В рамках работы над корпоративным сайтом дизайн-студии Chipsa я занимаюсь его техническим сопровождением и постепенным развитием. Работа включает редизайн отдельных блоков интерфейса, доработку существующего функционала и адаптацию сайта под новые задачи студии.',
+                'Также вношу изменения в структуру и визуальные элементы страниц, улучшаю уже реализованные компоненты и поддерживаю корректную работу существующих решений.',
+                'Поскольку сайт является частью собственной цифровой инфраструктуры студии, работа над ним ведётся непрерывно, по мере появления новых задач и потребностей.',
             ],
             en: [
-                'Site for Chipsa design studio, where I work.',
-                "UI support and fixes — same bar as client work, on the studio's own product.",
+                "I provide ongoing technical support and gradual growth for Chipsa design studio's corporate site. The work covers redesigning selected UI blocks, refining existing features and adapting the site to new studio needs.",
+                'I also update page structure and visuals, improve components already in place and keep existing solutions working correctly.',
+                "Because the site is part of the studio's own digital infrastructure, work on it is continuous as new tasks and needs appear.",
             ],
         },
         role: 'support',
-        tags: ['agency'],
+        tags: ['Support'],
         liveUrl: 'https://chipsa.ru/',
         image: {
             src: '/static/img/cases/chipsa/cover.jpg',
@@ -253,6 +305,38 @@ export const CASES: ICase[] = [
             height: 585,
             alt: 'Chipsa — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/chipsa/cover.jpg',
+                width: 1024,
+                height: 585,
+                alt: 'Chipsa — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/chipsa/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chipsa — кейсы',
+            },
+            {
+                src: '/static/img/cases/chipsa/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chipsa — ключевые клиенты',
+            },
+            {
+                src: '/static/img/cases/chipsa/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chipsa — награды',
+            },
+            {
+                src: '/static/img/cases/chipsa/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Chipsa — наша жизнь',
+            },
+        ],
         icon: {
             src: '/static/img/cases/chipsa/icon.png',
             width: 128,
@@ -417,18 +501,23 @@ export const CASES: ICase[] = [
         slug: 'zagranitsa',
         title: { ru: 'Заграница', en: 'Zagranitsa' },
         teaser: {
-            ru: 'Медиа «Заграница» — поддержка страниц и вёрстки.',
-            en: 'Zagranitsa media — page and layout support.',
+            ru: 'Техническое сопровождение и контентное обновление сайта.',
+            en: 'Technical support and ongoing content updates.',
         },
         description: {
             ru: [
-                'Контентный медиа-сайт с регулярными публикациями.',
-                'Поддержка вёрстки и отдельных страниц под новые материалы.',
+                'Сайт Zagranitsa полностью реализован на вёрстке. В рамках сопровождения я занимаюсь его регулярным обновлением и поддержанием актуальности контента.',
+                'Работа включает ручное наполнение страниц, создание карточек креаторов и подготовку их описаний, а также обработку и нарезку видеоматериалов под заданные тайминги и требования сайта.',
+                'Помимо контентной части, я устраняю технические ошибки, дорабатываю существующий функционал и вношу необходимые изменения в интерфейс. Это позволяет поддерживать сайт в актуальном состоянии и оперативно адаптировать его под новые материалы и задачи проекта.',
             ],
-            en: ['Content media site with regular publications.', 'Layout and page support as new materials go live.'],
+            en: [
+                'The Zagranitsa site is built entirely in markup. As part of support I keep it updated and the content current.',
+                'The work covers manual page filling, creator cards and their descriptions, plus editing and cutting video to the site’s timings and requirements.',
+                'Beyond content I fix technical issues, refine existing features and update the UI as needed — so the site stays current and can adapt quickly to new materials and project needs.',
+            ],
         },
         role: 'support',
-        tags: ['media', 'content'],
+        tags: ['media', 'content', 'Support'],
         liveUrl: 'https://zagranitsa.pro/',
         image: {
             src: '/static/img/cases/zagranitsa/cover.jpg',
@@ -436,6 +525,38 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Заграница — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/zagranitsa/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: 'Заграница — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/zagranitsa/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Заграница — работы',
+            },
+            {
+                src: '/static/img/cases/zagranitsa/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Заграница — видеоплеер',
+            },
+            {
+                src: '/static/img/cases/zagranitsa/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Заграница — связанные работы',
+            },
+            {
+                src: '/static/img/cases/zagranitsa/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Заграница — таланты',
+            },
+        ],
         icon: {
             src: '/static/img/cases/zagranitsa/icon.png',
             width: 128,
@@ -520,21 +641,21 @@ export const CASES: ICase[] = [
         slug: 'october',
         title: { ru: 'КДЦ Октябрь', en: 'KDC October' },
         teaser: {
-            ru: 'Культурный центр: афиша, билеты, сервисы — поддержка UI.',
-            en: 'Cultural center — programme, tickets, services; UI support.',
+            ru: 'Техническое сопровождение и развитие функционала.',
+            en: 'Technical support and feature development.',
         },
         description: {
             ru: [
-                'Сайт КДЦ с афишей, билетами и сервисами для посетителей.',
-                'Поддержка фронта: правки сценариев афиши и связанных экранов.',
+                'В рамках работы над KDC я занимаюсь развитием существующего функционала сайта и реализацией изменений по запросам заказчика и тестировщика.',
+                'Работа включает исправление выявленных ошибок, доработку отдельных элементов и пользовательских сценариев, а также обновление используемых библиотек и зависимостей проекта. Это позволяет поддерживать совместимость компонентов, устранять технические недочёты и обеспечивать стабильную работу сайта по мере его развития.',
             ],
             en: [
-                'Cultural center site with programme, tickets, and visitor services.',
-                'Frontend support: programme flows and related screen updates.',
+                'On KDC I grow the existing site features and ship changes requested by the client and QA.',
+                'The work covers fixing reported bugs, refining UI elements and user flows, and updating libraries and dependencies — so components stay compatible, technical debt is cleared and the site stays stable as it evolves.',
             ],
         },
         role: 'support',
-        tags: ['culture', 'events'],
+        tags: ['Support'],
         liveUrl: 'https://kdc-hm.ru/',
         image: {
             src: '/static/img/cases/october/cover.jpg',
@@ -542,6 +663,38 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'КДЦ Октябрь — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/october/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: 'КДЦ Октябрь — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/october/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'КДЦ Октябрь — афиша',
+            },
+            {
+                src: '/static/img/cases/october/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'КДЦ Октябрь — пушкинская карта',
+            },
+            {
+                src: '/static/img/cases/october/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'КДЦ Октябрь — коллективы',
+            },
+            {
+                src: '/static/img/cases/october/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'КДЦ Октябрь — версия для слабовидящих',
+            },
+        ],
         icon: {
             src: '/static/img/cases/october/icon.png',
             width: 128,
@@ -689,21 +842,21 @@ export const CASES: ICase[] = [
         slug: 'gtenergo',
         title: { ru: 'GT Energo', en: 'GT Energo' },
         teaser: {
-            ru: 'Корпоративный сайт энергокомпании — сопровождение интерфейса.',
-            en: 'Energy company corporate site — ongoing UI support.',
+            ru: 'Техническое сопровождение и развитие сайта.',
+            en: 'Technical support and site development.',
         },
         description: {
             ru: [
-                'Корпоративный сайт GT Energo в энергетике.',
-                'Поддержка и точечные правки интерфейса по мере задач от команды.',
+                'В рамках работы над GT Energo я занимаюсь доработкой существующего функционала и расширением структуры сайта. Работа включает исправление технических ошибок, устранение некорректного поведения отдельных элементов и создание новых секций в соответствии с задачами проекта.',
+                'При этом важно сохранить целостность существующего интерфейса и обеспечить корректную работу новых элементов в рамках уже реализованной структуры сайта.',
             ],
             en: [
-                'GT Energo corporate site in the energy sector.',
-                "Support and focused UI fixes as the team's tasks come in.",
+                'On GT Energo I refine existing features and expand the site structure. The work covers fixing technical bugs, correcting broken element behaviour and building new sections to match project needs.',
+                'At the same time the existing interface has to stay coherent, and new pieces must work cleanly inside the structure already in place.',
             ],
         },
         role: 'support',
-        tags: ['energy'],
+        tags: ['Support'],
         liveUrl: 'https://www.gtenergo.ru',
         image: {
             src: '/static/img/cases/gtenergo/cover.jpg',
@@ -711,6 +864,32 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'GT Energo — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/gtenergo/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: 'GT Energo — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/gtenergo/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'GT Energo — главная, объекты генерации',
+            },
+            {
+                src: '/static/img/cases/gtenergo/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'GT Energo — о компании',
+            },
+            {
+                src: '/static/img/cases/gtenergo/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'GT Energo — филиал и предупреждение о мошенниках',
+            },
+        ],
         icon: {
             src: '/static/img/cases/gtenergo/icon.png',
             width: 128,
@@ -723,21 +902,23 @@ export const CASES: ICase[] = [
         slug: 'daigo',
         title: { ru: 'Daigo', en: 'Daigo' },
         teaser: {
-            ru: 'Контентный Daigo — правки блоков и вёрстки.',
-            en: 'Daigo content project — block and layout updates.',
+            ru: 'Сопровождение и развитие функционала сайта.',
+            en: 'Support and growth of site features.',
         },
         description: {
             ru: [
-                'Контентный проект с набором типовых блоков.',
-                'Правки вёрстки и блоков по мере обновления материалов.',
+                'После запуска проекта я занимался его техническим сопровождением и дальнейшей доработкой. Основное внимание уделял развитию пользовательских сценариев, в частности функциональности создания и оформления заказов.',
+                'Также в рамках работы реализовал тёмную тему интерфейса и вносил изменения в существующие компоненты сайта.',
+                'Позднее заказчик принял решение прекратить дальнейшее развитие проекта. В текущей версии Daigo сохранился в формате сайта-визитки, размещённого на тестовом домене.',
             ],
             en: [
-                'Content project built from a set of recurring blocks.',
-                'Layout and block updates as materials change.',
+                'After launch I handled technical support and further development. Focus was on user flows — especially creating and placing orders.',
+                'I also shipped a dark theme and updated existing site components.',
+                'Later the client stopped further development. Daigo now remains as a brochure site on a staging domain.',
             ],
         },
         role: 'support',
-        tags: ['media', 'content', 'Support', 'Redesign'],
+        tags: ['Support'],
         liveUrl: 'https://daigo.chipsa.design',
         image: {
             src: '/static/img/cases/daigo/cover.jpg',
@@ -745,6 +926,44 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Daigo — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/daigo/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: 'Daigo — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/daigo/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Daigo — Daigo Dent, светлая тема',
+            },
+            {
+                src: '/static/img/cases/daigo/gallery-05.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Daigo — Daigo Dent, тёмная тема',
+            },
+            {
+                src: '/static/img/cases/daigo/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Daigo — каталог',
+            },
+            {
+                src: '/static/img/cases/daigo/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Daigo — Daigo Lux',
+            },
+            {
+                src: '/static/img/cases/daigo/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Daigo — состав и эффекты',
+            },
+        ],
         icon: {
             src: '/static/img/cases/daigo/icon.png',
             width: 128,
