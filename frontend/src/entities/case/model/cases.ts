@@ -289,21 +289,25 @@ export const CASES: ICase[] = [
         slug: 'composit',
         title: { ru: 'Composit', en: 'Composit' },
         teaser: {
-            ru: 'Каталог Composit — карточки и разделы, доработки листингов.',
-            en: 'Composit catalog — listings and sections, listing UI updates.',
+            ru: 'Развитие сайта от интерактивной карты до полноценного P2P-магазина.',
+            en: 'Grew the site from an interactive map into a full P2P store.',
         },
         description: {
             ru: [
-                'Каталожный сайт с карточками товаров и разделами.',
-                'Поддержка фронта: правки листингов, карточек и навигации по разделам.',
+                'Работа над Composit началась с разработки сложной интерактивной карты на Яндекс.Картах. Изначально проект представлял собой одностраничный сайт, полностью реализованный на вёрстке. Основной задачей стала разработка карты с большим количеством данных и интерактивных элементов, которые заполнялись вручную.',
+                'По мере развития проекта я расширял его структуру, добавляя новые страницы и разделы: упаковку, контакты и другие направления компании. Постепенно сайт трансформировался в полноценный P2P-магазин.',
+                'В рамках дальнейшей работы я занимался развитием каталога, реализацией карточек товаров, сложной структуры категорий и фильтрации, а также функциональности создания и оформления заказов.',
+                'В результате первоначальный одностраничный сайт превратился в масштабный проект с развитой структурой и функциональностью интернет-магазина.',
             ],
             en: [
-                'Catalog site with product cards and sections.',
-                'Frontend support: listing, card, and section-navigation updates.',
+                'Work on Composit started with a complex interactive Yandex Maps build. At first it was a single-page site built entirely in markup. The main task was a map with a large volume of data and interactive elements, filled in by hand.',
+                'As the project grew, I expanded its structure with new pages and sections: packaging, contacts and other company areas. Gradually the site became a full P2P store.',
+                'Later work covered the catalogue, product cards, a deep category and filter structure, plus order creation and checkout.',
+                'In the end the original one-pager became a large project with a mature e-commerce structure and feature set.',
             ],
         },
         role: 'key',
-        tags: ['catalog', 'corporate'],
+        tags: ['Yandex Maps', 'P2P', 'Support', 'PHP', 'Laravel'],
         liveUrl: 'https://kompozit.online',
         image: {
             src: '/static/img/cases/composit/cover.jpg',
@@ -311,6 +315,44 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Composit — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/composit/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: 'Composit — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/composit/gallery-01.jpg',
+                width: 1024,
+                height: 609,
+                alt: 'Composit — экран загрузки',
+            },
+            {
+                src: '/static/img/cases/composit/gallery-02.jpg',
+                width: 1024,
+                height: 609,
+                alt: 'Composit — вдохновение',
+            },
+            {
+                src: '/static/img/cases/composit/gallery-03.jpg',
+                width: 1024,
+                height: 609,
+                alt: 'Composit — каталог с фильтром',
+            },
+            {
+                src: '/static/img/cases/composit/gallery-04.jpg',
+                width: 1024,
+                height: 609,
+                alt: 'Composit — карточка товара',
+            },
+            {
+                src: '/static/img/cases/composit/gallery-05.jpg',
+                width: 1024,
+                height: 609,
+                alt: 'Composit — оформление заказа',
+            },
+        ],
         icon: {
             src: '/static/img/cases/composit/icon.png',
             width: 128,
