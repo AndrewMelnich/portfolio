@@ -237,10 +237,6 @@
         opacity: 1;
     }
 
-    @include mobile() {
-        display: inline-flex;
-    }
-
     @media (prefers-reduced-motion: reduce) {
         transition: none;
     }
