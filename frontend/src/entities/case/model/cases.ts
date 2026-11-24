@@ -198,15 +198,21 @@ export const CASES: ICase[] = [
         slug: 'chillbase',
         title: { ru: 'Chillbase', en: 'Chillbase' },
         teaser: {
-            ru: 'Продуктовый Chillbase — доработки UI в проде.',
-            en: 'Chillbase product site — UI updates in production.',
+            ru: 'Техническое сопровождение продуктового сайта.',
+            en: 'Technical support for a product site.',
         },
         description: {
-            ru: ['Продуктовый сайт Chillbase.', 'Поддержка живого UI: правки экранов и блоков без полной пересборки.'],
-            en: ['Chillbase product site.', 'Live UI support: screen and block updates without a full rebuild.'],
+            ru: [
+                'В рамках сопровождения Chillbase я занимался поддержкой действующего сайта и развитием его интерфейса. Основная работа включала поиск и исправление ошибок, доработку существующих компонентов и улучшение уже реализованных решений.',
+                'Особое внимание уделял корректной работе интерфейса и устранению возникающих проблем без необходимости масштабных изменений архитектуры проекта. Такой подход позволял поддерживать стабильную работу сайта и постепенно улучшать пользовательский опыт.',
+            ],
+            en: [
+                'While supporting Chillbase I kept the live site running and evolved its UI. The main work was finding and fixing bugs, refining existing components and improving solutions already in place.',
+                'I focused on keeping the interface solid and clearing issues without large architecture changes. That kept the site stable while steadily improving the experience.',
+            ],
         },
         role: 'support',
-        tags: ['product'],
+        tags: ['product', 'Support'],
         liveUrl: 'https://chillbase.net/',
         image: {
             src: '/static/img/cases/chillbase/cover.jpg',
@@ -547,21 +553,21 @@ export const CASES: ICase[] = [
         slug: 'dvizh',
         title: { ru: 'Dvizh Online School', en: 'Dvizh Online School' },
         teaser: {
-            ru: 'Онлайн-школа: курсы и формы — доработки UI.',
-            en: 'Online school — course pages and forms; UI updates.',
+            ru: 'Поддержка и развитие образовательного сайта.',
+            en: 'Support and growth of an education site.',
         },
         description: {
             ru: [
-                'Образовательный сайт со страницами курсов и формами записи.',
-                'Поддержка и доработки UI под новые запуски и правки программ.',
+                'На протяжении двух лет я занимался сопровождением сайта онлайн-школы «Движение». Работа включала доработку существующего функционала, обновление отдельных компонентов интерфейса и адаптацию сайта под новые задачи школы.',
+                'Отдельное внимание уделял развитию главной страницы и раздела курсов: обновлял их структуру и интерфейс, вносил изменения в формы записи и дорабатывал существующие элементы по мере запуска новых образовательных программ.',
             ],
             en: [
-                'Education site with course pages and signup forms.',
-                'UI support and updates for new launches and programme changes.',
+                'For two years I supported the Dvizhenie online school site. The work covered refining existing features, updating UI components and adapting the site to new school needs.',
+                'I paid special attention to the homepage and courses section: updated their structure and interface, changed signup forms and refined existing elements as new programmes launched.',
             ],
         },
-        role: 'support',
-        tags: ['education', 'forms'],
+        role: 'key',
+        tags: ['education', 'forms', 'Support'],
         liveUrl: 'https://dvizhenie.school',
         image: {
             src: '/static/img/cases/dvizh/cover.jpg',
@@ -569,6 +575,44 @@ export const CASES: ICase[] = [
             height: 611,
             alt: 'Dvizh Online School — главная страница сайта',
         },
+        gallery: [
+            {
+                src: '/static/img/cases/dvizh/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: 'Dvizh Online School — главная страница сайта',
+            },
+            {
+                src: '/static/img/cases/dvizh/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Школа Движение — непрерывное обучение',
+            },
+            {
+                src: '/static/img/cases/dvizh/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Школа Движение — образовательная лицензия',
+            },
+            {
+                src: '/static/img/cases/dvizh/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Школа Движение — каталог курсов',
+            },
+            {
+                src: '/static/img/cases/dvizh/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Школа Движение — пакет курсов',
+            },
+            {
+                src: '/static/img/cases/dvizh/gallery-05.jpg',
+                width: 1024,
+                height: 613,
+                alt: 'Школа Движение — тарифы',
+            },
+        ],
         icon: {
             src: '/static/img/cases/dvizh/icon.png',
             width: 128,
@@ -716,7 +760,7 @@ export const FEATURED_CASES = CASES.filter((item) => item.featured);
 
 export const BUILT_CASES = CASES.filter((item) => item.role === 'built');
 
-const KEY_CASE_SLUGS = ['composit', 'vki', 'eldis', 'artlife'] as const;
+const KEY_CASE_SLUGS = ['composit', 'vki', 'eldis', 'artlife', 'dvizh'] as const;
 
 export const KEY_CASES = KEY_CASE_SLUGS.map((slug) => CASES.find((item) => item.slug === slug)!);
 
