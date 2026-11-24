@@ -33,9 +33,9 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
             ))}
         </div>
         <div class="case-view__gallery-toolbar">
-            <ul class="case-view__film list-unstyled">
+            <ul class="case-view__film list-unstyled" data-reveal>
                 {slides.map((slide, index) => (
-                    <li class="case-view__film-item">
+                    <li class="case-view__film-item" data-reveal data-reveal-delay={index * 0.04}>
                         <button
                             type="button"
                             class:list={[
@@ -67,6 +67,8 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
                     aria-label={prevSlideLabel}
                     disabled
                     aria-disabled="true"
+                    data-reveal
+                    data-reveal-delay={slides.length * 0.05}
                 >
                     <svg
                         class="case-view__gallery-icon"
@@ -90,6 +92,8 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
                     type="button"
                     class="case-view__gallery-btn case-view__gallery-btn--next js-case-gallery-next"
                     aria-label={nextSlideLabel}
+                    data-reveal
+                    data-reveal-delay={slides.length * 0.06}
                 >
                     <svg
                         class="case-view__gallery-icon"
