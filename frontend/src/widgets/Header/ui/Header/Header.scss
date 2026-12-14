@@ -150,21 +150,16 @@
     }
 }
 
-.header__logo--wide {
-    .header__logo-mark {
-        width: var(--header-logo-w, auto);
-        height: var(--header-logo-h, 36px);
-    }
-}
-
 .header__logo-mark {
+    $wordmark: url('/static/img/logos/04-wordmark.svg') center / contain no-repeat;
+
     display: block;
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    width: 140px;
+    height: 20px;
     background-color: currentcolor;
-    mask: var(--header-logo-src) center / contain no-repeat;
-    -webkit-mask: var(--header-logo-src) center / contain no-repeat;
+    mask: $wordmark;
+    -webkit-mask: $wordmark;
 }
 
 .header__end {
