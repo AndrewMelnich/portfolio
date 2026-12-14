@@ -1,5 +1,3 @@
-import { ModelCache, modelTarget, type ModelPair } from './models';
-
 const SHAPE_BRIGHTNESS_MIN = 15;
 const SHAPE_PARTICLE_SHARE = 0.8;
 const AMBIENT_KEEP = 0.8;
@@ -13,7 +11,6 @@ const SHAPE_404_PARTICLE_SCALE = 0.6;
 const IMAGE_TIMEOUT_MS = 8_000;
 
 export type Particle = {
-    model?: ModelPair;
     ox: number;
     oy: number;
     x: number;
@@ -332,23 +329,8 @@ function sampleModeForSource(sourceKey: string): SampleMode {
 
 export class ShapeCache {
     private entries = new Map<string, SampledShape>();
-    private models = new ModelCache();
     constructor(private readonly read: Pixels) {}
-    private async loadModel(mobile: boolean) {
-        const points = await this.models.load(mobile, particleBudget(mobile).maxShape);
-        const shape = points.map((model) => {
-            const { x, y, light } = model.laptop;
-            const p = createParticle(x + 0.5, y + 0.5, light);
-
-            p.model = model;
-
-            return p;
-        });
-
-        return { shape, aspect: 1 };
-    }
     async load(url: string, mobile: boolean) {
-        if (modelTarget(url) !== null) return this.loadModel(mobile);
         const mode = sampleModeForSource(url);
         const key = JSON.stringify([url, mobile, mode]);
         let sample = this.entries.get(key);
