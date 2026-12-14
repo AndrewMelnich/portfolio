@@ -1,10 +1,12 @@
 import type { Point, View } from './protocol';
 import type { Particle } from './shapes';
+import { decodeSurface, perspective, SurfaceHover, type Surface } from './surface';
+import { SurfaceWave } from './surfaceWave';
 
-type Vertex = { x: number; y: number; z: number; light: number };
+type Vertex = Surface & { x: number; y: number; z: number; light: number };
 export type ModelPair = { laptop: Vertex; portrait: Vertex };
 
-const vertexBytes = 7;
+const vertexBytes = 9;
 const positionScale = 32767;
 const mix = (from: number, to: number, t: number) => from + (to - from) * t;
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
@@ -24,6 +26,7 @@ function readVertex(data: DataView, offset: number): Vertex {
         y: data.getInt16(offset + 2, true) / positionScale,
         z: data.getInt16(offset + 4, true) / positionScale,
         light: data.getUint8(offset + 6),
+        ...decodeSurface(data.getUint16(offset + 7, true)),
     };
 }
 
@@ -95,10 +98,9 @@ export class ModelMotion {
     private scroll = 0;
     private yaw = 0;
     private pitch = 0;
-    private sinYaw = 0;
-    private cosYaw = 1;
-    private sinPitch = 0;
-    private cosPitch = 1;
+    readonly wave = new SurfaceWave();
+    readonly hover = new SurfaceHover();
+    private rotation = { sinYaw: 0, cosYaw: 1, sinPitch: 0, cosPitch: 1 };
     private dotScale = 1;
     get moving() {
         return this.value !== this.goal;
@@ -129,6 +131,19 @@ export class ModelMotion {
         this.dotScale = view.mobile ? 1.25 : Math.min(1, Math.max(0.65, this.size / 640));
         this.orient(t, delta);
     }
+    tap(point: Point, particles: Particle[], mobile: boolean) {
+        if (this.moving) return;
+        this.wave.tap(point, particles, this.goal === 0 ? 'laptop' : 'portrait', mobile, this.size);
+    }
+    finishFrame(delta: number) {
+        this.hover.resolve();
+        this.wave.apply(delta, this.rotation, this.size);
+    }
+    beginHover(cursor: Point | null, radius: number, delta: number) {
+        const settled = Math.abs(this.value * 2 - 1);
+
+        this.hover.begin(cursor, this.size, radius, smooth(clamp((settled - 0.5) * 2)), delta);
+    }
     private orient(t: number, delta: number) {
         const focusY = this.y - t * this.size * 0.155;
         const reach = Math.max(1, this.size * 0.55);
@@ -141,10 +156,10 @@ export class ModelMotion {
 
         this.yaw = mix(this.yaw, horizontal * yawLimit - scroll * 0.065, ease);
         this.pitch = mix(this.pitch, vertical * pitchLimit + scroll * 0.14, ease);
-        this.sinYaw = Math.sin(this.yaw);
-        this.cosYaw = Math.cos(this.yaw);
-        this.sinPitch = Math.sin(this.pitch);
-        this.cosPitch = Math.cos(this.pitch);
+        this.rotation.sinYaw = Math.sin(this.yaw);
+        this.rotation.cosYaw = Math.cos(this.yaw);
+        this.rotation.sinPitch = Math.sin(this.pitch);
+        this.rotation.cosPitch = Math.cos(this.pitch);
     }
     project(p: Particle, pair: ModelPair, time: number) {
         const { laptop: a, portrait: b } = pair;
@@ -153,15 +168,19 @@ export class ModelMotion {
         const x = mix(a.x, b.x, t) + (a.y - b.y) * arc * 0.57;
         const y = mix(a.y, b.y, t) + (b.x - a.x) * arc * 0.57;
         const z = mix(a.z, b.z, t) + arc * 0.23 * Math.cos(p.phase);
-        const turnedZ = z * this.cosYaw - x * this.sinYaw;
-        const depth = turnedZ * this.cosPitch - y * this.sinPitch;
-        const scale = this.size * (1 + depth * 0.042);
+        const { sinYaw, cosYaw, sinPitch, cosPitch } = this.rotation;
+        const turnedZ = z * cosYaw - x * sinYaw;
+        const depth = turnedZ * cosPitch - y * sinPitch;
+        const viewX = x * cosYaw + z * sinYaw;
+        const viewY = y * cosPitch + turnedZ * sinPitch;
+        const scale = this.size * (1 + depth * perspective);
         const drift = 0.58 + arc * 13;
 
-        p.x = this.x + (x * this.cosYaw + z * this.sinYaw) * scale + drift * Math.sin(p.phase + time * 0.76);
-        p.y = this.y + (y * this.cosPitch + turnedZ * this.sinPitch) * scale + drift * Math.cos(p.phase + time * 0.68);
+        p.x = this.x + viewX * scale + drift * Math.sin(p.phase + time * 0.76);
+        p.y = this.y + viewY * scale + drift * Math.cos(p.phase + time * 0.68);
         p.depth = clamp(0.5 + depth);
         p.brightness = mix(a.light, b.light, t);
         p.size = this.dotScale * (0.74 + p.brightness * 0.0054) * (0.84 + 0.33 * p.freq);
+        this.hover.track(p, t < 0.5 ? a : b, this.rotation, viewX, viewY);
     }
 }

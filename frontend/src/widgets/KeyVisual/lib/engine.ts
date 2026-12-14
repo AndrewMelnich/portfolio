@@ -15,7 +15,7 @@ import {
 } from './links';
 import { ModelMotion, modelTarget } from './models';
 import { easeOutCubic, Flow, introBurstAmount, morphBurstAmount, rayToViewportEdge } from './motion';
-import type { Command, Context, FitBox, FitTokens, Notify, Options, Rgb, Source, View } from './protocol';
+import type { Command, Context, FitBox, FitTokens, Notify, Options, Point, Rgb, Source, View } from './protocol';
 import { Quality } from './quality';
 import { Batches } from './renderer';
 import {
@@ -122,7 +122,11 @@ export class Engine {
         if (message.type === 'input') {
             this.flow.input(message.pointer, message.tilt);
             this.models.input(message.pointer, message.scroll);
-        } else if (this.animateAllowed && this.ready) this.flow.tap(message.point);
+        } else if (this.animateAllowed && this.ready) this.tap(message.point);
+    }
+    private tap(point: Point) {
+        if (this.modelMobile === undefined) this.flow.tap(point);
+        else if (!this.morphing) this.models.tap(point, this.particles, this.isMobile);
     }
     private setHidden(hidden: boolean) {
         this.hidden = hidden;
@@ -219,6 +223,7 @@ export class Engine {
         this.report();
     }
     private selectModel(target: number | null, shape: Particle[]) {
+        this.models.wave.clear();
         this.modelMobile = shape[0]?.model ? this.isMobile : undefined;
 
         if (target !== null) this.models.setTarget(target, false);
@@ -226,6 +231,7 @@ export class Engine {
     private switchModel(target: number | null) {
         if (target === null || this.modelMobile !== this.isMobile) return false;
         this.shapeEpoch++;
+        this.models.wave.clear();
         this.models.setTarget(target, this.animateAllowed);
         this.refreshStatic();
         this.report();
@@ -602,6 +608,7 @@ export class Engine {
             burst = this.introAssembling ? introBurstAmount(this.morphT) : morphBurstAmount(this.morphT);
         }
 
+        this.models.beginHover(burst ? null : this.flow.hoverPoint, this.cursorRadius, delta);
         const shapeAnchorX = left + width * 0.5;
         const shapeAnchorY = top + height * 0.5;
         const viewAnchorX = this.cssWidth * 0.5;
@@ -636,6 +643,7 @@ export class Engine {
 
             this.flow.move(particle, restedX + driftX, restedY + driftY, this.cursorRadius, burst);
         }
+        this.models.finishFrame(delta);
     }
 
     // fallow-ignore-next-line complexity

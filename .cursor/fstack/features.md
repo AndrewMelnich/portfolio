@@ -50,6 +50,8 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 ### Particle models
 
 - Open `/` with motion enabled at 1440 × 900. Move the pointer from the top left to the bottom right. The laptop follows and rests when the pointer stops.
+- Move across the hinge and hands. Particles slide along the surface under the pointer. Hovering the glasses leaves the face behind them in place.
+- Click the laptop bezel or tap the glasses. A pulse travels along the rim and fades. The face behind the glasses stays still. Clicking empty space starts no pulse.
 - Scroll down slowly. The laptop tilts, then the portrait appears. Move the pointer left and right and check the face follows. Scroll back up to return to the laptop.
 - Repeat on `/en/` with reduced motion. The shapes switch without rotation.
 

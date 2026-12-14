@@ -113,6 +113,9 @@ export class Flow {
     private wave: Point | null = null;
     private start = 0;
     private progress = 1;
+    get hoverPoint() {
+        return this.target === OFFSCREEN ? null : this.cursor;
+    }
     input(pointer: Point | null, tilt: Point) {
         this.target = pointer ?? OFFSCREEN;
         this.goal = tilt;
@@ -141,14 +144,14 @@ export class Flow {
         p.x = x + this.tilt.x * shift;
         p.y = y + this.tilt.y * shift;
 
-        if (this.cursor.x > -radius) pushFromPointer(p, x, y, this.cursor, radius);
+        if (!p.model && this.cursor.x > -radius) pushFromPointer(p, x, y, this.cursor, radius);
         const burstX = p.burstX * burst;
         const burstY = p.burstY * burst;
 
         p.x += burstX;
         p.y += burstY;
 
-        if (this.wave) {
+        if (this.wave && !p.model) {
             const dx = x + burstX - this.wave.x,
                 dy = y + burstY - this.wave.y,
                 d = Math.sqrt(dx * dx + dy * dy);

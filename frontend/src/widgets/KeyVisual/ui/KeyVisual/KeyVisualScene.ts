@@ -249,7 +249,7 @@ function startSectionShapeSync(markers: HTMLElement[], container: ParentNode = d
 
     sectionShapeObserver = new IntersectionObserver(onSectionShapeIntersect, {
         rootMargin: SECTION_SHAPE_ROOT_MARGIN,
-        threshold: [0, 0.15, 0.35, 0.55, 0.75, 1],
+        threshold: [0, 0.001, 0.15, 0.35, 0.55, 0.75, 1],
     });
 
     for (const marker of markers) {

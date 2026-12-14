@@ -62,7 +62,7 @@ it('reverses from the current projection and snaps to the same endpoint with mot
 function camera(target: number) {
     const motion = new ModelMotion();
     const p = createAmbientParticles(true)[0]!;
-    const point = { x: 0, y: 0, z: 0.25, light: 255 };
+    const point = { x: 0, y: 0, z: 0.25, light: 255, layer: 0, nx: 0, ny: 0, nz: 1 };
 
     p.phase = 0;
     motion.setTarget(target, false);

@@ -1,4 +1,5 @@
 import { ModelCache, modelTarget, type ModelPair } from './models';
+import type { Displacement } from './surface';
 
 const SHAPE_BRIGHTNESS_MIN = 15;
 const SHAPE_PARTICLE_SHARE = 0.8;
@@ -14,6 +15,7 @@ const IMAGE_TIMEOUT_MS = 8_000;
 
 export type Particle = {
     model?: ModelPair;
+    displacement?: Displacement;
     ox: number;
     oy: number;
     x: number;
