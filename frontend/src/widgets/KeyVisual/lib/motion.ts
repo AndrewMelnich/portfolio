@@ -1,6 +1,8 @@
 import type { Point } from './protocol';
 import type { Particle } from './shapes';
 
+const POINTER_LERP = 0.09;
+const OFFSCREEN = { x: -9999, y: -9999 };
 const MORPH_BURST_PEAK = 0.38;
 
 export function easeOutCubic(t: number) {
@@ -90,22 +92,30 @@ export function ripple(distance: number, progress: number, radius: number) {
     return Math.sin(Math.PI * progress) * (1 - distance / radius) * Math.exp(-phase * phase) * 18;
 }
 
+function pushFromPointer(p: Particle, x: number, y: number, pointer: Point, radius: number) {
+    const dx = x - pointer.x;
+    const dy = y - pointer.y;
+    const distanceSquared = dx * dx + dy * dy;
+
+    if (distanceSquared >= radius * radius || distanceSquared <= 0.001 ** 2) return;
+    const distance = Math.sqrt(distanceSquared);
+    const force = (1 - distance / radius) ** 2 * 28;
+
+    p.x += (dx / distance) * force;
+    p.y += (dy / distance) * force;
+}
+
 export class Flow {
-    private cursor: Point | null = null;
-    private target: Point | null = null;
+    private cursor = { ...OFFSCREEN };
+    private target = OFFSCREEN;
     private tilt = { x: 0, y: 0 };
     private goal = { x: 0, y: 0 };
-    private vx = 0;
-    private vy = 0;
-    private blend = 0;
     private wave: Point | null = null;
     private start = 0;
     private progress = 1;
     input(pointer: Point | null, tilt: Point) {
-        this.target = pointer;
+        this.target = pointer ?? OFFSCREEN;
         this.goal = tilt;
-
-        if (!pointer) this.cursor = null;
     }
     tap(point: Point) {
         this.wave = point;
@@ -114,47 +124,33 @@ export class Flow {
     step(now: number, delta: number) {
         const ease = 1 - Math.exp(-10 * delta);
 
-        this.blend = 1 - Math.exp(-8 * delta);
+        const follow = 1 - Math.exp(-POINTER_LERP * 60 * delta);
+
         this.tilt.x += (this.goal.x - this.tilt.x) * ease;
         this.tilt.y += (this.goal.y - this.tilt.y) * ease;
 
-        if (this.target) {
-            this.cursor ??= { ...this.target };
-            this.vx = this.target.x - this.cursor.x;
-            this.vy = this.target.y - this.cursor.y;
-            this.cursor.x += this.vx * ease;
-            this.cursor.y += this.vy * ease;
-        }
+        this.cursor.x += (this.target.x - this.cursor.x) * follow;
+        this.cursor.y += (this.target.y - this.cursor.y) * follow;
         this.progress = (now - this.start) / 680;
 
         if (this.progress >= 1) this.wave = null;
     }
-    move(p: Particle, x: number, y: number, radius: number) {
-        let tx = 0,
-            ty = 0;
-
-        if (this.cursor) {
-            const dx = x - this.cursor.x,
-                dy = y - this.cursor.y;
-            const d2 = dx * dx + dy * dy;
-
-            if (d2 < radius * radius) {
-                const w = (1 - d2 / (radius * radius)) ** 2 * (p.ambient ? 1.4 : 0.65) * (0.7 + p.depth * 0.6);
-
-                tx = (dx * 0.22 - dy * 0.48 + Math.tanh(this.vx / 70) * 19) * w;
-                ty = (dy * 0.22 + dx * 0.48 + Math.tanh(this.vy / 70) * 19) * w;
-            }
-        }
-        p.impulseX += (tx - p.impulseX) * this.blend;
-        p.impulseY += (ty - p.impulseY) * this.blend;
+    move(p: Particle, x: number, y: number, radius: number, burst = 0) {
         const shift = (p.depth - 0.35) * (p.ambient ? 17 : 8);
 
-        p.x = x + p.impulseX + this.tilt.x * shift;
-        p.y = y + p.impulseY + this.tilt.y * shift;
+        p.x = x + this.tilt.x * shift;
+        p.y = y + this.tilt.y * shift;
+
+        if (this.cursor.x > -radius) pushFromPointer(p, x, y, this.cursor, radius);
+        const burstX = p.burstX * burst;
+        const burstY = p.burstY * burst;
+
+        p.x += burstX;
+        p.y += burstY;
 
         if (this.wave) {
-            const dx = x - this.wave.x,
-                dy = y - this.wave.y,
+            const dx = x + burstX - this.wave.x,
+                dy = y + burstY - this.wave.y,
                 d = Math.sqrt(dx * dx + dy * dy);
             const force = ripple(d, this.progress, radius * 2.4) / Math.max(1, d);
 

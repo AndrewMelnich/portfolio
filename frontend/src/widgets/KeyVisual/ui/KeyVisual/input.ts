@@ -17,8 +17,13 @@ function screenAngle() {
     return ((window.screen.orientation?.angle ?? 0) * Math.PI) / 180;
 }
 
+function tracksHover(e: PointerEvent, hover: boolean) {
+    return hover && e.pointerType !== 'touch' && e.isPrimary;
+}
+
 export function bindInput(signal: AbortSignal, send: Channel['send']) {
     const options = { signal, passive: true };
+    const hover = matchMedia('(any-hover: hover), (hover: hover) and (pointer: fine)');
     let pointer: Point | null = null;
     let tilt = { x: 0, y: 0 };
     let origin: Point | null = null;
@@ -61,7 +66,7 @@ export function bindInput(signal: AbortSignal, send: Channel['send']) {
         (e) => {
             if (moved(e)) down = null;
 
-            if (e.pointerType === 'touch' || !e.isPrimary) return;
+            if (!tracksHover(e, hover.matches)) return;
             pointer = { x: e.clientX, y: e.clientY };
             schedule();
         },

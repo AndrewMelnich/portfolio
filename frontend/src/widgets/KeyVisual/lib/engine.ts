@@ -599,12 +599,7 @@ export class Engine {
             const driftY =
                 (Math.cos(wave * 0.92 + particle.phase) + flow * Math.cos(t + particle.ox * 7)) * amp * depth;
 
-            this.flow.move(
-                particle,
-                restedX + driftX + particle.burstX * burst,
-                restedY + driftY + particle.burstY * burst,
-                this.cursorRadius,
-            );
+            this.flow.move(particle, restedX + driftX, restedY + driftY, this.cursorRadius, burst);
         }
     }
 

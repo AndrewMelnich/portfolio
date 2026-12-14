@@ -27,8 +27,6 @@ export type Particle = {
     depth: number;
     detail: number;
     rank: number;
-    impulseX: number;
-    impulseY: number;
 };
 
 type SampleMode = 'photo' | 'ink';
@@ -56,8 +54,6 @@ function createParticle(ox: number, oy: number, brightness: number, ambient = fa
         depth: Math.random(),
         detail: 1,
         rank: Math.random(),
-        impulseX: 0,
-        impulseY: 0,
     };
 }
 
