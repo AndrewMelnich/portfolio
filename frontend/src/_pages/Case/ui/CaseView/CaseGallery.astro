@@ -1,4 +1,5 @@
 ---
+import { previewUrl } from '@/entities/case';
 import type { ImageShape } from '@/shared/model';
 
 type Props = {
@@ -19,7 +20,8 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
             {slides.map((slide, index) => (
                 <img
                     class:list={['case-view__image', 'js-case-gallery-image', { 'is-active': index === 0 }]}
-                    src={slide.src}
+                    src={index === 0 ? slide.src : previewUrl(slide.src, 128)}
+                    data-src={slide.src}
                     alt={slide.alt ?? title}
                     width={slide.width ?? 1440}
                     height={slide.height ?? 900}
@@ -28,7 +30,6 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
                     fetchpriority={index === 0 ? 'high' : undefined}
                     decoding="async"
                     aria-hidden={index === 0 ? 'false' : 'true'}
-                    transition:name={index === 0 ? 'case-active-image' : undefined}
                 />
             ))}
         </div>
@@ -49,7 +50,7 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
                         >
                             <img
                                 class="case-view__film-image"
-                                src={slide.src}
+                                src={previewUrl(slide.src, 128)}
                                 alt=""
                                 width={slide.width ?? 1440}
                                 height={slide.height ?? 900}

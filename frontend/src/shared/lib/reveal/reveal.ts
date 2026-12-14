@@ -11,6 +11,7 @@ type MotionMode = 'enter' | 'explode';
 const revealTimeouts = new WeakMap<HTMLElement, number>();
 let listenersBound = false;
 let activePath: string | null = null;
+let detached = false;
 let startToken = 0;
 
 // fallow-ignore-next-line complexity -- axis checks are boolean, not branching
@@ -627,7 +628,7 @@ function init(container: Element | Document = document) {
 
     const path = window.location.pathname;
 
-    if (activePath === path) {
+    if (!detached && activePath === path) {
         scheduleHashReveal();
 
         return;
@@ -635,6 +636,7 @@ function init(container: Element | Document = document) {
 
     const skipCardMotion = shouldSkipCardMotion();
 
+    detached = false;
     activePath = path;
 
     collectRevealElements(container).forEach((el) => {
@@ -657,7 +659,7 @@ async function startAfterTransitions(container: Element | Document = document) {
 }
 
 function veil(container: Element | Document = document) {
-    if (activePath === window.location.pathname) {
+    if (!detached && activePath === window.location.pathname) {
         return;
     }
 
@@ -678,6 +680,11 @@ function veil(container: Element | Document = document) {
 }
 
 function destroy(container: Element | Document = document) {
+    if (container === document) {
+        startToken++;
+        detached = true;
+        observer.disconnect();
+    }
     collectRevealElements(container).forEach((el) => {
         clearRevealTimeout(el);
         observer.unobserve(el);

@@ -58,14 +58,24 @@ export default () => {
 
     const resizeObserver = new ResizeObserver(scheduleCalculate);
 
-    resizeObserver.observe(document.documentElement);
-    resizeObserver.observe(document.body);
-    calculateScrollbarWidth();
+    const observePage = () => {
+        resizeObserver.disconnect();
+
+        if (!scrollbarWidthOuter.isConnected) document.body.appendChild(scrollbarWidthOuter);
+        scrollbarWidthLast = realScrollbarWidthLast = -1;
+        resizeObserver.observe(document.documentElement);
+        resizeObserver.observe(document.body);
+        calculateScrollbarWidth();
+    };
+
+    observePage();
+    document.addEventListener('astro:after-swap', observePage);
 
     return () => {
         window.removeEventListener('resize', onResize);
         debouncedCalculate.cancel();
         resizeObserver.disconnect();
-        document.body.removeChild(scrollbarWidthOuter);
+        document.removeEventListener('astro:after-swap', observePage);
+        scrollbarWidthOuter.remove();
     };
 };

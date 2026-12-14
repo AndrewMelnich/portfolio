@@ -47,6 +47,7 @@ export default defineConfig({
     },
 
     build: {
+        inlineStylesheets: 'never',
         assetsPrefix: cdnCondition(PUBLIC_ENV) ? CDN_DOMAIN : undefined,
     },
 
@@ -92,6 +93,7 @@ export default defineConfig({
         : {
               build: {
                   cssTarget: CSS_TARGET,
+                  assetsInlineLimit: 0,
               },
               plugins: [serverOnlyPlugin(), scssLoadPathsPlugin(), trailingSlashRedirectPlugin()],
               resolve: {
@@ -143,6 +145,19 @@ export default defineConfig({
     },
 
     integrations: [
+        {
+            name: 'portfolio-site-icon',
+            hooks: {
+                'astro:config:setup': ({ command, injectRoute }) => {
+                    if (SSR_ENABLED || command === 'dev') {
+                        injectRoute({
+                            pattern: '/nextapi/site-icon',
+                            entrypoint: './src/pages/nextapi/_site-icon/index.ts',
+                        });
+                    }
+                },
+            },
+        },
         react(),
         cspMetaFirst(),
 

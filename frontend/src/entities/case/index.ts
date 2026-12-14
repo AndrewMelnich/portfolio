@@ -3,3 +3,4 @@ export { CASES, getCaseBySlug, FEATURED_CASES, BUILT_CASES, KEY_CASES, SUPPORT_C
 export { armIncomingCaseCard, initCaseCardTransition } from './lib/armCaseCardTransition';
 export { initCaseCardMid } from './lib/caseCardMid';
 export { default as CaseCard } from './ui/CaseCard';
+export { previewName, previewUrl } from './lib/preview';

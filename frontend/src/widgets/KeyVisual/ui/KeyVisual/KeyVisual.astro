@@ -25,7 +25,7 @@ const { class: className, ...props } = Astro.props;
         const { init, syncFromPage } = await import('./KeyVisualScene');
 
         init();
-        await syncFromPage();
+        syncFromPage();
     };
 
     void boot();

@@ -7,6 +7,8 @@ const ROW_TOP_EPSILON = 8;
 let media: MediaQueryList | null = null;
 let active: HTMLElement[] = [];
 let cards: HTMLElement[] = [];
+const visible = new Set<HTMLElement>();
+let observer: IntersectionObserver | undefined;
 let ticking = false;
 let listening = false;
 
@@ -89,7 +91,13 @@ function pickMidCards() {
     }
 
     const viewportMid = window.innerHeight / 2;
-    const entries = cards.map(toEntry);
+    const entries = [...visible].map(toEntry);
+
+    if (!entries.length) {
+        clearMid();
+
+        return;
+    }
     const { best, bestDelta } = closestEntry(entries, viewportMid);
 
     if (bestDelta > viewportMid) {
@@ -117,6 +125,22 @@ function schedulePick() {
 
 function collectCards() {
     cards = [...document.querySelectorAll<HTMLElement>(CARD)];
+    observer ??= new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                const card = entry.target as HTMLElement;
+
+                if (!card.isConnected) continue;
+
+                if (entry.isIntersecting) visible.add(card);
+                else visible.delete(card);
+            }
+            schedulePick();
+        },
+        { rootMargin: '15% 0px' },
+    );
+
+    for (const card of cards) observer.observe(card);
 }
 
 function startListening() {
@@ -141,6 +165,9 @@ function stopListening() {
 }
 
 function syncEnabled() {
+    observer?.disconnect();
+    visible.clear();
+
     if (!media?.matches) {
         stopListening();
         clearMid();

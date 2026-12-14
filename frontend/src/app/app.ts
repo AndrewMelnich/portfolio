@@ -236,8 +236,12 @@ document.addEventListener('astro:before-preparation', (event) => {
 });
 
 document.addEventListener('astro:before-swap', (event) => {
+    void event.viewTransition.ready.catch((error: unknown) => {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) throw error;
+    });
     suppressTransitionScroll = true;
     lockInstantScroll();
+    reveal.destroy();
     reveal.prepareIncomingDocument(event.newDocument);
     armIncomingCaseCard(event.newDocument, fromPath);
 });

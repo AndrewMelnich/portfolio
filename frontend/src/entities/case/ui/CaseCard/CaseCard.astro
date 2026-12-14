@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
+import { previewUrl } from '../../lib/preview';
 import type { ICase } from '../../model';
 
 type Props = {
@@ -22,6 +23,8 @@ const href = getRelativeLocaleUrl(locale, `cases/${item.slug}`);
             <img
                 class="case-card__image js-case-card__image"
                 src={item.image.src}
+                srcset={`${previewUrl(item.image.src, 480)} 480w, ${previewUrl(item.image.src, 800)} 800w, ${previewUrl(item.image.src, 1024)} 1024w`}
+                sizes="(max-width: 767px) 90vw, (max-width: 1199px) 45vw, 30vw"
                 alt=""
                 width={item.image.width ?? 1440}
                 height={item.image.height ?? 900}

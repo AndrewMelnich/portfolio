@@ -255,29 +255,52 @@ function bindGallery(root: BoundRoot) {
         }
     };
 
+    const showDecoded = (index: number) => {
+        if (!prefersReducedMotion()) {
+            flyTo(index);
+
+            return;
+        }
+        applyActive(index, current);
+        thumbs[index]?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'auto' });
+        unlockAndFlush();
+    };
+
     // fallow-ignore-next-line complexity
     const goTo = (index: number) => {
-        if (index < 0 || index >= total || index === current) return;
+        if (index < 0 || index >= total) return;
 
         if (locked) {
             pending = index;
 
             return;
         }
+        const target = images[index];
 
-        if (prefersReducedMotion()) {
-            applyActive(index, current);
-            thumbs[index]?.scrollIntoView({
-                inline: 'nearest',
-                block: 'nearest',
-                behavior: 'auto',
-            });
-
-            return;
-        }
-
+        if (index === current || !target || !target.dataset.src) return;
         setBusy(true);
-        flyTo(index);
+        target.loading = 'eager';
+
+        const previous = target.getAttribute('src');
+
+        if (previous !== target.dataset.src) target.src = target.dataset.src;
+        target
+            .decode()
+            .then(() => {
+                if (!root.isConnected) return;
+
+                if (pending !== null && pending !== index) {
+                    unlockAndFlush();
+
+                    return;
+                }
+
+                showDecoded(index);
+            })
+            .catch(() => {
+                if (previous) target.src = previous;
+                unlockAndFlush();
+            });
     };
 
     prevBtn.addEventListener('click', () => goTo(current - 1));

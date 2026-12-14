@@ -288,3 +288,8 @@
 .case-view__cta {
     color: #fff;
 }
+
+.case-view__media > .case-view__image,
+.case-view__image.is-active {
+    view-transition-name: case-active-image;
+}
