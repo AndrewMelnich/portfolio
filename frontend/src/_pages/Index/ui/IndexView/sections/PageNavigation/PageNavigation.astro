@@ -138,6 +138,7 @@ const initialLabel = navItems[0]?.label ?? '';
         let unlockScroll: (() => void) | null = null;
         let labelSwapTimer: ReturnType<typeof globalThis.setTimeout> | undefined;
         let labelPending: string | null = null;
+        let swipe: { pointerId: number; startX: number; startY: number; dragging: boolean } | null = null;
 
         const applyLabelText = (nextText: string) => {
             if (labelSwapTimer !== undefined) {
@@ -200,6 +201,7 @@ const initialLabel = navItems[0]?.label ?? '';
         };
 
         const clearPillDrag = () => {
+            swipe = null;
             pill.classList.remove('is-dragging');
             pill.style.removeProperty('transform');
             pill.style.removeProperty('opacity');
@@ -352,38 +354,27 @@ const initialLabel = navItems[0]?.label ?? '';
 
         const SWIPE_DISMISS_PX = 56;
         const SWIPE_ARM_PX = 10;
-        let swipePointerId: number | null = null;
-        let swipeStartX = 0;
-        let swipeStartY = 0;
-        let swipeDragging = false;
         let swipeSuppressClick = false;
 
         const onPillPointerDown = (event: PointerEvent) => {
-            if (!expanded || event.button !== 0) return;
+            if (!expanded || swipe || event.button !== 0 || !(event.target instanceof Element)) return;
 
-            swipePointerId = event.pointerId;
-            swipeStartX = event.clientX;
-            swipeStartY = event.clientY;
-            swipeDragging = false;
+            event.target.setPointerCapture(event.pointerId);
+            swipeSuppressClick = false;
+            swipe = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, dragging: false };
         };
 
         const onPillPointerMove = (event: PointerEvent) => {
-            if (!expanded || event.pointerId !== swipePointerId) return;
+            if (event.pointerId !== swipe?.pointerId) return;
 
-            const dx = event.clientX - swipeStartX;
-            const dy = event.clientY - swipeStartY;
+            const dx = event.clientX - swipe.startX;
+            const dy = event.clientY - swipe.startY;
 
-            if (!swipeDragging) {
+            if (!swipe.dragging) {
                 if (dy < SWIPE_ARM_PX || dy < Math.abs(dx)) return;
 
-                swipeDragging = true;
+                swipe.dragging = true;
                 pill.classList.add('is-dragging');
-
-                try {
-                    pill.setPointerCapture(event.pointerId);
-                } catch {
-                    // ignore
-                }
             }
 
             const dragY = Math.max(0, dy);
@@ -394,23 +385,20 @@ const initialLabel = navItems[0]?.label ?? '';
         };
 
         const endPillSwipe = (event: PointerEvent) => {
-            if (event.pointerId !== swipePointerId) return;
+            if (event.pointerId !== swipe?.pointerId) return;
 
-            const dy = event.clientY - swipeStartY;
-            const shouldDismiss = swipeDragging && dy >= SWIPE_DISMISS_PX;
+            const dx = event.clientX - swipe.startX;
+            const dy = event.clientY - swipe.startY;
+            const released = event.type === 'pointerup';
+            const shouldDismiss = released && dy >= SWIPE_DISMISS_PX && (swipe.dragging || dy >= Math.abs(dx));
 
-            swipePointerId = null;
+            swipeSuppressClick = released && (swipe.dragging || Math.hypot(dx, dy) >= SWIPE_ARM_PX);
 
-            if (swipeDragging) {
-                swipeSuppressClick = true;
-                swipeDragging = false;
-
-                if (shouldDismiss) {
-                    setExpanded(false);
-                    reveal.focus();
-                } else {
-                    clearPillDrag();
-                }
+            if (shouldDismiss) {
+                setExpanded(false);
+                reveal.focus();
+            } else {
+                clearPillDrag();
             }
         };
 
@@ -428,10 +416,11 @@ const initialLabel = navItems[0]?.label ?? '';
         pill.addEventListener('pointermove', onPillPointerMove, { signal });
         pill.addEventListener('pointerup', endPillSwipe, { signal });
         pill.addEventListener('pointercancel', endPillSwipe, { signal });
+        pill.addEventListener('lostpointercapture', endPillSwipe, { signal });
         pill.addEventListener(
             'click',
             (event) => {
-                if (!swipeSuppressClick) return;
+                if (!swipeSuppressClick || event.detail === 0) return;
 
                 event.preventDefault();
                 event.stopPropagation();

@@ -49,7 +49,7 @@
         color $app-default-duration $app-default-easing,
         background-color $app-default-duration $app-default-easing,
         opacity $app-default-duration $app-default-easing,
-        visibility $app-default-duration $app-default-easing,
+        visibility 0s linear var(--reveal-hide-delay, 0s),
         transform $app-default-duration $app-default-easing;
 
     @include clickable(absolute);
@@ -71,6 +71,8 @@
     }
 
     .page-nav.is-expanded & {
+        --reveal-hide-delay: #{$app-default-duration};
+
         pointer-events: none;
         opacity: 0;
         visibility: hidden;

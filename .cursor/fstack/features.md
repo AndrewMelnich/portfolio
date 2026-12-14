@@ -12,6 +12,7 @@ Single map of user-facing frontend behavior. The agent proves a behavior by driv
 | Every route renders | direct URL `/`, `/cases/`, `/en/`, `/en/cases/`: HTTP 200, no console or page errors                        | [recipe](#route-smoke) |
 | Particle models     | `/` and `/en/` turn the laptop and portrait toward the pointer and tilt on scroll                           | [recipe](#particle-models) |
 | Home route          | `/` shows name heading, intro landmark, Cases/Contact CTAs                                                  | [recipe](#home-route)  |
+| Section navigation  | Open the bottom panel, drag it down, reopen it and switch sections                                         | [recipe](#section-navigation) |
 | Site header         | logo home, primary nav (Обо мне / Кейсы / Контакт), language switch                                         | [recipe](#site-header) |
 | Skip link           | Tab/Enter to `#main`                                                                                        | [recipe](#skip-link)   |
 | Cases catalog       | `/cases/` lists built and support groups                                                                    | [recipe](#cases-catalog) |
@@ -39,6 +40,12 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 - `$CTRL browser --viewport 1440 goto /` → HTTP 200.
 - `$CTRL browser snapshot --aria` → heading `--name "Andrew Melnichenko"` in `main` and navigation `Primary` in `banner`.
 - `$CTRL browser --viewport 1440 flow`: `goto /` → `click --role link --name "Смотреть работы"` → address includes `#work`.
+
+### Section navigation
+
+- Open `/` and click the bottom button `--name "Показать навигацию по разделам"`. Drag the section label down past the bottom edge in one quick movement and release. The button returns and stays in place when the pointer moves back.
+- Reopen the panel. Drag from the next arrow to the previous arrow. The section stays unchanged. Click `--name "Следующий раздел"` to reach `#about`. Press Escape to return focus to the bottom button.
+- A slow drag alone misses the case where the pointer leaves the panel on the first movement. Run `pnpm test:e2e page-navigation.spec.ts` from `frontend/` for the single-movement drag.
 
 ### Particle models
 
