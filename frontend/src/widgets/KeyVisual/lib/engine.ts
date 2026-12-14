@@ -13,6 +13,7 @@ import {
     shiftLinkTargets,
     type LinkState,
 } from './links';
+import { ModelMotion, modelTarget } from './models';
 import { easeOutCubic, Flow, introBurstAmount, morphBurstAmount, rayToViewportEdge } from './motion';
 import type { Command, Context, FitBox, FitTokens, Notify, Options, Rgb, Source, View } from './protocol';
 import { Quality } from './quality';
@@ -79,6 +80,8 @@ export class Engine {
     private cssHeight = 1;
     private batches = new Batches();
     private flow = new Flow();
+    private models = new ModelMotion();
+    private modelMobile?: boolean;
     private quality: Quality;
     private fit: FitBox = { left: 0, top: 0, width: 1, height: 1 };
     private morphing = false;
@@ -116,8 +119,10 @@ export class Engine {
         else this.interact(message);
     }
     private interact(message: Extract<Command, { type: 'tap' | 'input' }>) {
-        if (message.type === 'input') this.flow.input(message.pointer, message.tilt);
-        else if (this.animateAllowed && this.ready) this.flow.tap(message.point);
+        if (message.type === 'input') {
+            this.flow.input(message.pointer, message.tilt);
+            this.models.input(message.pointer, message.scroll);
+        } else if (this.animateAllowed && this.ready) this.flow.tap(message.point);
     }
     private setHidden(hidden: boolean) {
         this.hidden = hidden;
@@ -134,6 +139,7 @@ export class Engine {
     private setSource(source: Source) {
         if (this.source?.url === source.url && this.source.fallback === source.fallback) return;
         this.source = source;
+
         this.requestShape(source, false);
     }
     private resolveCurrentFit(aspect = this.aspect) {
@@ -176,7 +182,11 @@ export class Engine {
         this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     private requestShape(source: Source, reset: boolean) {
-        void this.load(source.url ?? IMAGE_URL, source.fallback, reset).catch(() => this.notify({ type: 'error' }));
+        const url = source.url ?? IMAGE_URL;
+        const target = modelTarget(url);
+
+        if (!reset && this.switchModel(target)) return;
+        void this.load(url, source.fallback, reset, target).catch(() => this.notify({ type: 'error' }));
     }
     private isCurrent(epoch: number) {
         return !this.destroyed && epoch === this.shapeEpoch;
@@ -195,15 +205,32 @@ export class Engine {
 
         return { shape: [], aspect: 1 };
     }
-    private async load(url: string, fallback: string, reset: boolean) {
+    private async load(url: string, fallback: string, reset: boolean, target: number | null) {
         const epoch = ++this.shapeEpoch;
+
         const result = url ? await this.readShape(url, fallback, epoch) : { shape: [], aspect: 1 };
 
         if (!this.isCurrent(epoch)) return;
 
+        this.selectModel(target, result.shape);
+
         if (reset) this.resetParticles(result.shape, result.aspect);
         else this.showShape(result.shape, result.aspect, url);
         this.report();
+    }
+    private selectModel(target: number | null, shape: Particle[]) {
+        this.modelMobile = shape[0]?.model ? this.isMobile : undefined;
+
+        if (target !== null) this.models.setTarget(target, false);
+    }
+    private switchModel(target: number | null) {
+        if (target === null || this.modelMobile !== this.isMobile) return false;
+        this.shapeEpoch++;
+        this.models.setTarget(target, this.animateAllowed);
+        this.refreshStatic();
+        this.report();
+
+        return true;
     }
     private showShape(shape: Particle[], aspect: number, url: string) {
         if (!url || shape.length || !this.ready) this.applyShape(shape, aspect);
@@ -562,10 +589,12 @@ export class Engine {
     }
 
     // fallow-ignore-next-line complexity
-    private layoutParticles(time: number) {
+    private layoutParticles(time: number, delta = 0) {
         const { left, top, width, height } = this.fit;
         const quality = this.quality.settings;
         const t = time * DRIFT_SPEED;
+
+        if (this.modelMobile !== undefined || this.morphing) this.models.frame(this.view, delta);
         const breath = 1 + Math.sin(time * BREATH_SPEED) * BREATH_AMOUNT;
         let burst = 0;
 
@@ -585,6 +614,12 @@ export class Engine {
             particle.detail += (visible - particle.detail) * 0.12;
 
             if (particle.detail < 0.01) continue;
+
+            if (particle.model) {
+                this.models.project(particle, particle.model, time);
+                this.flow.move(particle, particle.x, particle.y, this.cursorRadius, burst);
+                continue;
+            }
             const homeX = particle.ambient ? particle.ox * this.cssWidth : left + particle.ox * width;
             const homeY = particle.ambient ? particle.oy * this.cssHeight : top + particle.oy * height;
             const anchorX = particle.ambient ? viewAnchorX : shapeAnchorX;
@@ -814,7 +849,7 @@ export class Engine {
 
             if (snap || this.linkRebuildCooldown <= 0) {
                 this.linkRebuildCooldown =
-                    this.morphing || this.linkStaggerStart > 0
+                    this.morphing || this.models.moving || this.linkStaggerStart > 0
                         ? LINK_REBUILD_FRAMES_MORPH
                         : this.quality.settings.interval;
                 this.rebuildLinkTargets();
@@ -861,8 +896,9 @@ export class Engine {
 
         this.trackFrame(now, elapsed);
         this.flow.step(now, delta);
+        this.models.step(delta, this.fitTokens.morphMs);
         this.updateMorph(now);
-        this.layoutParticles((now - this.startTime) / 1000);
+        this.layoutParticles((now - this.startTime) / 1000, delta);
         this.drawFrame(delta, false, now);
         this.reveal();
         this.rafId = requestAnimationFrame(this.tick);

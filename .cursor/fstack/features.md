@@ -10,6 +10,7 @@ Single map of user-facing frontend behavior. The agent proves a behavior by driv
 | Feature             | User paths covered                                                                                          | Recipe                 |
 | ------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------- |
 | Every route renders | direct URL `/`, `/cases/`, `/en/`, `/en/cases/`: HTTP 200, no console or page errors                        | [recipe](#route-smoke) |
+| Particle models     | `/` and `/en/` turn the laptop and portrait toward the pointer and tilt on scroll                           | [recipe](#particle-models) |
 | Home route          | `/` shows name heading, intro landmark, Cases/Contact CTAs                                                  | [recipe](#home-route)  |
 | Site header         | logo home, primary nav (Обо мне / Кейсы / Контакт), language switch                                         | [recipe](#site-header) |
 | Skip link           | Tab/Enter to `#main`                                                                                        | [recipe](#skip-link)   |
@@ -38,6 +39,12 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 - `$CTRL browser --viewport 1440 goto /` → HTTP 200.
 - `$CTRL browser snapshot --aria` → heading `--name "Andrew Melnichenko"` in `main` and navigation `Primary` in `banner`.
 - `$CTRL browser --viewport 1440 flow`: `goto /` → `click --role link --name "Смотреть работы"` → address includes `#work`.
+
+### Particle models
+
+- Open `/` with motion enabled at 1440 × 900. Move the pointer from the top left to the bottom right. The laptop follows and rests when the pointer stops.
+- Scroll down slowly. The laptop tilts, then the portrait appears. Move the pointer left and right and check the face follows. Scroll back up to return to the laptop.
+- Repeat on `/en/` with reduced motion. The shapes switch without rotation.
 
 ### Site header
 

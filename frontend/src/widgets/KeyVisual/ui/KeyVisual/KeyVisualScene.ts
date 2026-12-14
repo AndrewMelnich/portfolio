@@ -134,6 +134,8 @@ class KeyVisualScene {
     private channel: Channel;
     private events = new AbortController();
     private revision = 0;
+    private modelSection: HTMLElement | null = null;
+    private trackSection?: ReturnType<typeof bindInput>;
     constructor(
         private root: HTMLElement,
         canvas: HTMLCanvasElement,
@@ -143,7 +145,7 @@ class KeyVisualScene {
 
         this.channel = connect(root, canvas, { view: measure(root), animate, hidden: document.hidden });
 
-        if (animate) bindInput(signal, this.channel.send);
+        if (animate) this.trackSection = bindInput(signal, this.channel.send);
         const visibility = () => this.channel.send({ type: 'visibility', hidden: document.hidden });
 
         document.addEventListener('visibilitychange', visibility, { signal });
@@ -176,8 +178,12 @@ class KeyVisualScene {
     }
     refreshFitFromAnchor() {
         this.channel.send({ type: 'resize', view: measure(this.root) });
+        this.trackSection?.(this.modelSection ? this.modelSection.getBoundingClientRect().top + window.scrollY : null);
     }
     setShapeSource(url: string | null, fallback: string) {
+        this.modelSection = url?.startsWith('model:')
+            ? document.querySelector<HTMLElement>(`[data-key-visual-shape="${CSS.escape(url)}"]`)
+            : null;
         this.refreshFitFromAnchor();
         const source: Source = { url, fallback, revision: ++this.revision };
 

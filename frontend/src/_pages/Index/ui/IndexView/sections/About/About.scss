@@ -1,3 +1,4 @@
+@use 'app/css/base/variables' as *;
 @use 'app/css/utils/mixins' as *;
 
 .about {
@@ -13,6 +14,15 @@
     gap: var(--grid-gap);
 
     @include tablet() {
+        --portrait-size: min(88vw, 62lvh);
+
+        padding-top: calc(var(--portrait-size) + 64px);
+        background: linear-gradient(
+            transparent var(--portrait-size),
+            rgba($body-bg, 0.93) calc(var(--portrait-size) + 56px),
+            rgba($body-bg, 0.93) calc(100% - 64px),
+            transparent
+        );
         flex-direction: column;
         align-items: stretch;
         gap: 48px;
@@ -22,7 +32,6 @@
         --section-pad-bottom: var(--section-pad-bottom-mobile);
 
         min-height: 70lvh;
-        padding-top: 72px;
         scroll-margin-top: 80px;
     }
 }
@@ -32,6 +41,11 @@
 
     margin-left: auto;
     margin-bottom: auto;
+
+    @media (min-width: 1200px) {
+        background: rgba($body-bg, 0.88);
+        box-shadow: 0 0 28px 18px rgba($body-bg, 0.88);
+    }
 
     @include tablet() {
         width: auto;

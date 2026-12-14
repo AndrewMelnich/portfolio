@@ -29,11 +29,14 @@ export function bindInput(signal: AbortSignal, send: Channel['send']) {
     let origin: Point | null = null;
     let down: { id: number; start: number; x: number; y: number } | null = null;
     let frame = 0;
+    let sectionTop: number | null = null;
     const schedule = () => {
         if (frame || document.hidden) return;
         frame = requestAnimationFrame(() => {
             frame = 0;
-            send({ type: 'input', pointer, tilt });
+            const scroll = sectionTop === null ? 0 : (sectionTop - window.scrollY) / Math.max(1, window.innerHeight);
+
+            send({ type: 'input', pointer, tilt, scroll });
         });
     };
     const reset = () => {
@@ -101,7 +104,15 @@ export function bindInput(signal: AbortSignal, send: Channel['send']) {
     document.addEventListener('visibilitychange', reset, options);
     signal.addEventListener('abort', () => cancelAnimationFrame(frame));
 
-    if (!matchMedia('(any-pointer: coarse)').matches || !window.isSecureContext) return;
+    const trackSection = (top: number | null) => {
+        if (top === null) window.removeEventListener('scroll', schedule);
+        else window.addEventListener('scroll', schedule, options);
+        sectionTop = top;
+
+        if (top !== null) schedule();
+    };
+
+    if (!matchMedia('(any-pointer: coarse)').matches || !window.isSecureContext) return trackSection;
     window.screen.orientation?.addEventListener('change', reset, options);
     window.addEventListener(
         'deviceorientation',
@@ -122,4 +133,6 @@ export function bindInput(signal: AbortSignal, send: Channel['send']) {
         },
         options,
     );
+
+    return trackSection;
 }
