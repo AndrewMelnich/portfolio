@@ -1,0 +1,13 @@
+[mcp_servers."Framelink MCP for Figma"]
+command = "npx"
+args = [
+    "-y",
+    "figma-developer-mcp",
+    "--stdio",
+]
+
+[mcp_servers.planfix]
+url = "https://mcp.planfix.ru/mcp"
+
+[mcp_servers.storybook]
+url = "http://localhost:6006/mcp"

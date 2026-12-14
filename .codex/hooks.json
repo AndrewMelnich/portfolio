@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|StrReplace|Delete|CallDynamicTool|MCP:.*download_figma_images",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/andrewmelnichenko/Sites/portfolio/.codex/hooks/guard-main-checkout.mjs'",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|StrReplace|Delete",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/andrewmelnichenko/Sites/portfolio/.codex/hooks/guard-verify-ui.mjs'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/andrewmelnichenko/Sites/portfolio/.codex/hooks/record-edit.mjs'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
