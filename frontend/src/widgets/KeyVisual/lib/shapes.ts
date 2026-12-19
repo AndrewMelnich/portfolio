@@ -24,6 +24,8 @@ export type Particle = {
     fade: number;
     burstX: number;
     burstY: number;
+    impulseX: number;
+    impulseY: number;
     depth: number;
     detail: number;
     rank: number;
@@ -51,6 +53,8 @@ function createParticle(ox: number, oy: number, brightness: number, ambient = fa
         fade: 1,
         burstX: 0,
         burstY: 0,
+        impulseX: 0,
+        impulseY: 0,
         depth: Math.random(),
         detail: 1,
         rank: Math.random(),

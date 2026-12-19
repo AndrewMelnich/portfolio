@@ -1,13 +1,37 @@
 import { expect, it } from 'vitest';
-import { Flow, ripple } from './motion';
+import { Flow } from './motion';
 import { createAmbientParticles } from './shapes';
 
-it('propagates a bounded ring outward and fades it', () => {
-    expect(ripple(40, 0.4, 100)).toBeGreaterThan(ripple(70, 0.4, 100));
-    expect(ripple(70, 0.7, 100)).toBeGreaterThan(ripple(40, 0.7, 100));
-    expect(ripple(20, 1, 100)).toBe(0);
-    expect(ripple(120, 0.8, 100)).toBe(0);
+it('scatters nearby particles together, peaks at 175 ms and settles by 500 ms', () => {
+    const flow = new Flow();
+    const particles = createAmbientParticles(false).slice(0, 3);
+    const positions = [10, 50, 100];
+
+    const frame = (time: number) => {
+        flow.step(time, 0.016);
+
+        return particles.map((p, i) => {
+            const x = positions[i]!;
+
+            flow.move(p, x, 0, 100);
+
+            return p.x - x;
+        });
+    };
+
+    frame(0);
+    flow.tap({ x: 0, y: 0 }, particles, 100, 0);
+    const early = frame(16);
+    const peak = frame(175);
+
+    for (const i of [0, 1]) {
+        expect(early[i]).toBeGreaterThan(0);
+        expect(peak[i]).toBeGreaterThan(early[i]!);
+    }
+    expect(peak[2]).toBe(0);
+    expect(frame(500)).toEqual([0, 0, 0]);
 });
+
 it('pushes radially with the original falloff and stops outside the hover radius', () => {
     const flow = new Flow();
     const p = createAmbientParticles(false)[0]!;

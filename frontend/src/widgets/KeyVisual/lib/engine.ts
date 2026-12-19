@@ -117,7 +117,7 @@ export class Engine {
     }
     private interact(message: Extract<Command, { type: 'tap' | 'input' }>) {
         if (message.type === 'input') this.flow.input(message.pointer, message.tilt);
-        else if (this.animateAllowed && this.ready) this.flow.tap(message.point);
+        else if (this.animateAllowed && this.ready) this.flow.tap(message.point, this.particles, this.cursorRadius);
     }
     private setHidden(hidden: boolean) {
         this.hidden = hidden;

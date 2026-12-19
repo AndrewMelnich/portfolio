@@ -21,6 +21,10 @@ function tracksHover(e: PointerEvent, hover: boolean) {
     return hover && e.pointerType !== 'touch' && e.isPrimary;
 }
 
+function startsTap(e: PointerEvent) {
+    return e.isPrimary && e.button === 0 && !isControl(e.target);
+}
+
 export function bindInput(signal: AbortSignal, send: Channel['send']) {
     const options = { signal, passive: true };
     const hover = matchMedia('(any-hover: hover), (hover: hover) and (pointer: fine)');
@@ -56,7 +60,13 @@ export function bindInput(signal: AbortSignal, send: Channel['send']) {
         (e) => {
             down = null;
 
-            if (!e.isPrimary || e.button !== 0 || isControl(e.target)) return;
+            if (!startsTap(e)) return;
+
+            if (e.pointerType === 'mouse') {
+                send({ type: 'tap', point: { x: e.clientX, y: e.clientY } });
+
+                return;
+            }
             down = { id: e.pointerId, start: e.timeStamp, x: e.clientX, y: e.clientY };
         },
         options,

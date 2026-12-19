@@ -4,21 +4,30 @@ import type { Particle } from './shapes';
 const POINTER_LERP = 0.09;
 const OFFSCREEN = { x: -9999, y: -9999 };
 const MORPH_BURST_PEAK = 0.38;
+const CLICK_BURST_MS = 500;
+const CLICK_BURST_PEAK = 0.35;
+const CLICK_BURST_MIN = 60;
+const CLICK_BURST_SPAN = 100;
+const CLICK_BURST_JITTER = 24;
 
 export function easeOutCubic(t: number) {
     return 1 - (1 - t) ** 3;
 }
 
 export function morphBurstAmount(t: number) {
+    return burstAmount(t, MORPH_BURST_PEAK);
+}
+
+function burstAmount(t: number, peak: number) {
     if (t <= 0 || t >= 1) {
         return 0;
     }
 
-    if (t < MORPH_BURST_PEAK) {
-        return easeOutCubic(t / MORPH_BURST_PEAK);
+    if (t < peak) {
+        return easeOutCubic(t / peak);
     }
 
-    return 1 - easeOutCubic((t - MORPH_BURST_PEAK) / (1 - MORPH_BURST_PEAK));
+    return 1 - easeOutCubic((t - peak) / (1 - peak));
 }
 
 export function introBurstAmount(t: number) {
@@ -85,11 +94,25 @@ export function rayToViewportEdge(
     };
 }
 
-export function ripple(distance: number, progress: number, radius: number) {
-    if (progress <= 0 || progress >= 1 || distance >= radius) return 0;
-    const phase = (distance / radius - progress) * 9;
+function applyClickImpulse(particle: Particle, clickX: number, clickY: number, radius: number) {
+    const dx = particle.x - clickX;
+    const dy = particle.y - clickY;
+    const dist = Math.hypot(dx, dy);
 
-    return Math.sin(Math.PI * progress) * (1 - distance / radius) * Math.exp(-phase * phase) * 18;
+    if (dist >= radius) {
+        particle.impulseX = 0;
+        particle.impulseY = 0;
+
+        return;
+    }
+
+    const ux = dist > 0.001 ? dx / dist : Math.cos(particle.phase);
+    const uy = dist > 0.001 ? dy / dist : Math.sin(particle.phase);
+    const falloff = (1 - dist / radius) ** 2;
+    const power = (CLICK_BURST_MIN + Math.random() * CLICK_BURST_SPAN) * falloff;
+
+    particle.impulseX = ux * power + (Math.random() - 0.5) * CLICK_BURST_JITTER;
+    particle.impulseY = uy * power + (Math.random() - 0.5) * CLICK_BURST_JITTER;
 }
 
 function pushFromPointer(p: Particle, x: number, y: number, pointer: Point, radius: number) {
@@ -110,16 +133,15 @@ export class Flow {
     private target = OFFSCREEN;
     private tilt = { x: 0, y: 0 };
     private goal = { x: 0, y: 0 };
-    private wave: Point | null = null;
-    private start = 0;
-    private progress = 1;
+    private clickStart = -Infinity;
+    private clickBurst = 0;
     input(pointer: Point | null, tilt: Point) {
         this.target = pointer ?? OFFSCREEN;
         this.goal = tilt;
     }
-    tap(point: Point) {
-        this.wave = point;
-        this.start = performance.now();
+    tap(point: Point, particles: Particle[], radius: number, now = performance.now()) {
+        for (const p of particles) applyClickImpulse(p, point.x, point.y, radius);
+        this.clickStart = now;
     }
     step(now: number, delta: number) {
         const ease = 1 - Math.exp(-10 * delta);
@@ -131,9 +153,7 @@ export class Flow {
 
         this.cursor.x += (this.target.x - this.cursor.x) * follow;
         this.cursor.y += (this.target.y - this.cursor.y) * follow;
-        this.progress = (now - this.start) / 680;
-
-        if (this.progress >= 1) this.wave = null;
+        this.clickBurst = burstAmount((now - this.clickStart) / CLICK_BURST_MS, CLICK_BURST_PEAK);
     }
     move(p: Particle, x: number, y: number, radius: number, burst = 0) {
         const shift = (p.depth - 0.35) * (p.ambient ? 17 : 8);
@@ -142,20 +162,8 @@ export class Flow {
         p.y = y + this.tilt.y * shift;
 
         if (this.cursor.x > -radius) pushFromPointer(p, x, y, this.cursor, radius);
-        const burstX = p.burstX * burst;
-        const burstY = p.burstY * burst;
 
-        p.x += burstX;
-        p.y += burstY;
-
-        if (this.wave) {
-            const dx = x + burstX - this.wave.x,
-                dy = y + burstY - this.wave.y,
-                d = Math.sqrt(dx * dx + dy * dy);
-            const force = ripple(d, this.progress, radius * 2.4) / Math.max(1, d);
-
-            p.x += dx * force;
-            p.y += dy * force;
-        }
+        p.x += p.burstX * burst + p.impulseX * this.clickBurst;
+        p.y += p.burstY * burst + p.impulseY * this.clickBurst;
     }
 }
