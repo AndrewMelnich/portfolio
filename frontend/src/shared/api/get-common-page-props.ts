@@ -6,8 +6,7 @@ export const getCommonPageProps = async (): Promise<Omit<CommonPageProps, 'bread
     return {
         meta: {
             baseTitle: WEBSITE_METADATA.name,
-            description: '[APP_DESCRIPTION]',
-            ogImage: '/static/img/og-image.jpg',
+            ogImage: '/og/home.jpg',
             title: WEBSITE_METADATA.name,
         },
     };

@@ -11,6 +11,7 @@ test('keeps one renderer across Astro navigation and updates the mobile budget',
     const worker = page.workers().find((w) => w.url().includes('scene.worker'));
 
     expect(worker).toBeDefined();
+    await expect(visual).toHaveCSS('--kv-morph-ms', '900');
     await page.setViewportSize({ width: 390, height: 844 });
     await expect.poll(async () => Number(await visual.getAttribute('data-particles'))).toBeLessThanOrEqual(700);
     await page.setViewportSize({ width: 1440, height: 900 });

@@ -1,32 +1,26 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const srcSvg = join(root, 'public/static/img/favicon.svg');
+const srcSvg = join(root, 'public/favicon.svg');
 const outDir = join(root, 'public/static/img');
 
-const prepareSvg = (svg) =>
-    svg
-        .replace(/<style>[\s\S]*?<\/style>/, '')
-        .replace(/<rect[^/]*\/>/, '')
-        .replace(/\sfill="[^"]*"/g, '')
-        .replace(/<path /g, '<path fill="#000000" ');
+const svg = await readFile(srcSvg);
 
 const writePng = async (name, size, { padRatio = 0 } = {}) => {
-    const svg = prepareSvg(await readFile(srcSvg, 'utf8'));
     const logoSize = Math.round(size * (1 - padRatio * 2));
     const offset = Math.round((size - logoSize) / 2);
 
-    const logo = await sharp(Buffer.from(svg)).resize(logoSize, logoSize, { fit: 'contain' }).png().toBuffer();
+    const logo = await sharp(svg).resize(logoSize, logoSize, { fit: 'contain' }).png().toBuffer();
 
     await sharp({
         create: {
             width: size,
             height: size,
             channels: 3,
-            background: '#ffffff',
+            background: '#050505',
         },
     })
         .composite([{ input: logo, left: offset, top: offset }])
@@ -37,8 +31,6 @@ const writePng = async (name, size, { padRatio = 0 } = {}) => {
 };
 
 await mkdir(outDir, { recursive: true });
-
-await writeFile(join(outDir, 'favicon.svg'), await readFile(srcSvg));
 
 await writePng('icon-192.png', 192);
 await writePng('icon-512.png', 512);

@@ -1,0 +1,58 @@
+---
+import type { BreadcrumbList, CreativeWork, Person, WebSite, WithContext } from 'schema-dts';
+import type { AppLocale } from '@/shared/config';
+import type { PageMeta } from '@/shared/model';
+import JsonLd from './JsonLd.astro';
+
+type Props = {
+    locale: AppLocale;
+    home: string;
+    url: string;
+    image: string;
+    meta: PageMeta;
+};
+
+const { locale, home, url, image, meta } = Astro.props;
+const en = locale === 'en';
+const name = en ? 'Andrew Melnichenko' : 'Андрей Мельниченко';
+const person: WithContext<Person> = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': new URL('/#person', home).href,
+    name,
+    jobTitle: en ? 'Frontend developer' : 'Фронтенд-разработчик',
+    url: home,
+};
+const website: WithContext<WebSite> = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': new URL('/#website', home).href,
+    name,
+    url: new URL('/', home).href,
+    inLanguage: ['ru', 'en'],
+    author: { '@id': person['@id'] },
+};
+const breadcrumbs: WithContext<BreadcrumbList> = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+        { name: en ? 'Home' : 'Главная', item: home },
+        { name: en ? 'Cases' : 'Кейсы', item: new URL('cases/', home).href },
+        ...(meta.caseTitle ? [{ name: meta.caseTitle, item: url }] : []),
+    ].map((entry, index) => ({ '@type': 'ListItem' as const, position: index + 1, ...entry })),
+};
+const work: WithContext<CreativeWork> = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: meta.caseTitle,
+    description: meta.description,
+    author: { '@id': person['@id'] },
+    url,
+    image,
+    inLanguage: locale,
+};
+---
+
+<JsonLd data={person} />
+{url === home ? <JsonLd data={website} /> : <JsonLd data={breadcrumbs} />}
+{meta.caseTitle && <JsonLd data={work} />}

@@ -45,7 +45,7 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
 
         {gallery ? (
             <CaseGallery
-                slides={gallery}
+                slides={gallery.map((slide) => ({ ...slide, alt: slide.alt[locale] }))}
                 title={title}
                 galleryLabel={galleryLabel}
                 galleryStatus={galleryStatus}
@@ -58,7 +58,7 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
                     <img
                         class="case-view__image"
                         src={item.image.src}
-                        alt={item.image.alt ?? title}
+                        alt={item.image.alt[locale]}
                         width={item.image.width ?? 1440}
                         height={item.image.height ?? 900}
                         title={item.image.title}

@@ -10,3 +10,17 @@
 - У пользователя `portfolio-deploy` в SSH закреплена единственная команда `/usr/local/bin/publish-portfolio` (копия [скрипта](../scripts/publish-portfolio.py), обновляется администратором вручную). Nginx в Coolify читает `/data/portfolio/site/releases/current` через существующий том. При ошибке проверки HTTPS на VPS скрипт возвращает предыдущую версию.
 
 Для ручного отката под администратором перейди в `/data/portfolio/site/releases`. Имя предыдущего каталога есть в логе успешного деплоя в строке `previous release`. Проверь наличие в нём `index.html`, затем выполни `ln -s ИМЯ_КАТАЛОГА .rollback && mv -Tf .rollback current`. Проверь сайт. Следующий успешный деплой заменит выбранную версию.
+
+## Канонические адреса
+
+Nginx в Coolify получает конфигурацию из `/data/portfolio/default.conf` на VPS. При переносе сервиса сохрани в блоке `server` правила для адресов без завершающего слеша и для явных запросов к `index.html`. Проверка по `$request_uri` исключает цикл при внутренней выдаче индексного файла.
+
+```nginx
+absolute_redirect off;
+
+if ($request_uri ~ "^(/(?:.*/)?)index\.html(?:\?|$)") {
+    return 301 https://andrewmelnichenko.com$1$is_args$args;
+}
+```
+
+После изменения проверь конфигурацию через `nginx -t`. Адреса `/en/cases/ren` и `/en/cases/ren/index.html?from=test` должны за один переход вести на HTTPS-адрес со слешем и сохранять параметры запроса.

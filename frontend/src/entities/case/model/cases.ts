@@ -3,6 +3,10 @@ import type { ICase } from './types';
 export const CASES: ICase[] = [
     {
         slug: 'ren',
+        metaDescription: {
+            ru: 'Как я разработал внутренние страницы сайта Российской энергетической недели, настроил генерацию PDF и работал над доступностью и локализацией.',
+            en: 'How I built the exhibition and participant pages for Russian Energy Week and worked on PDF generation, accessibility and localization.',
+        },
         title: {
             ru: 'РЭН - Российская энергетическая неделя',
             en: 'Russian Energy Week',
@@ -29,50 +33,53 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/ren/cover.jpg',
             width: 1024,
             height: 612,
-            alt: 'Российская энергетическая неделя — главная страница',
+            alt: { ru: 'Российская энергетическая неделя — главная страница', en: 'Russian Energy Week — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/ren/cover.jpg',
                 width: 1024,
                 height: 612,
-                alt: 'Российская энергетическая неделя — главная страница',
+                alt: {
+                    ru: 'Российская энергетическая неделя — главная страница',
+                    en: 'Russian Energy Week — homepage',
+                },
             },
             {
                 src: '/static/img/cases/ren/gallery-01.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'РЭН — история форума, таймлайн',
+                alt: { ru: 'РЭН — история форума, таймлайн', en: 'Russian Energy Week — forum history timeline' },
             },
             {
                 src: '/static/img/cases/ren/gallery-02.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'РЭН — постоянные участники',
+                alt: { ru: 'РЭН — постоянные участники', en: 'Russian Energy Week — regular participants' },
             },
             {
                 src: '/static/img/cases/ren/gallery-03.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'РЭН — форум и выставка',
+                alt: { ru: 'РЭН — форум и выставка', en: 'Russian Energy Week — forum and exhibition' },
             },
             {
                 src: '/static/img/cases/ren/gallery-04.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'РЭН — фотобанк мероприятия',
+                alt: { ru: 'РЭН — фотобанк мероприятия', en: 'Russian Energy Week — event photo library' },
             },
             {
                 src: '/static/img/cases/ren/gallery-05.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'РЭН — цифры форума',
+                alt: { ru: 'РЭН — цифры форума', en: 'Russian Energy Week — forum statistics' },
             },
             {
                 src: '/static/img/cases/ren/gallery-06.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'РЭН — раздел новостей',
+                alt: { ru: 'РЭН — раздел новостей', en: 'Russian Energy Week — news section' },
             },
         ],
         icon: {
@@ -84,6 +91,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'tnf',
+        metaDescription: {
+            ru: 'Разработка сайта форума TNF на Next.js. Интерактивная карта выставки, страница Live на Three.js и анимированный фон на Canvas.',
+            en: 'Building the TNF forum website with Next.js, including an interactive exhibition map, a Three.js Live page and animated Canvas backgrounds.',
+        },
         title: { ru: 'TNF', en: 'TNF' },
         teaser: {
             ru: 'Сайт международного промышленно-энергетического форума: выставка, программа, сервисы участников и интерактивные разделы.',
@@ -107,50 +118,56 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/tnf/cover.jpg',
             width: 1024,
             height: 608,
-            alt: 'Международный промышленно-энергетический форум TNF',
+            alt: {
+                ru: 'Международный промышленно-энергетический форум TNF',
+                en: 'TNF International Industrial and Energy Forum',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/tnf/cover.jpg',
                 width: 1024,
                 height: 608,
-                alt: 'Международный промышленно-энергетический форум TNF',
+                alt: {
+                    ru: 'Международный промышленно-энергетический форум TNF',
+                    en: 'TNF International Industrial and Energy Forum',
+                },
             },
             {
                 src: '/static/img/cases/tnf/gallery-01.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'TNF LIVE — культурная программа',
+                alt: { ru: 'TNF LIVE — культурная программа', en: 'TNF LIVE — cultural programme' },
             },
             {
                 src: '/static/img/cases/tnf/gallery-02.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'TNF — ключевые партнеры форума',
+                alt: { ru: 'TNF — ключевые партнеры форума', en: 'TNF — key forum partners' },
             },
             {
                 src: '/static/img/cases/tnf/gallery-03.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'TNF — программа форума',
+                alt: { ru: 'TNF — программа форума', en: 'TNF — forum programme' },
             },
             {
                 src: '/static/img/cases/tnf/gallery-04.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'TNF — схема выставки',
+                alt: { ru: 'TNF — схема выставки', en: 'TNF — exhibition floor plan' },
             },
             {
                 src: '/static/img/cases/tnf/gallery-05.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'TNF LIVE — мероприятия',
+                alt: { ru: 'TNF LIVE — мероприятия', en: 'TNF LIVE — events' },
             },
             {
                 src: '/static/img/cases/tnf/gallery-06.jpg',
                 width: 1024,
                 height: 614,
-                alt: 'TNF — контакты',
+                alt: { ru: 'TNF — контакты', en: 'TNF — contacts' },
             },
         ],
         icon: {
@@ -162,6 +179,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'vileda',
+        metaDescription: {
+            ru: 'Как я переработал вёрстку Vileda Professional, интегрировал сайт на PHP и добавил управление анимацией на главной странице.',
+            en: 'How I rebuilt the Vileda Professional website, integrated its templates with PHP and added a slider to control the homepage animation.',
+        },
         title: { ru: 'Vileda Professional', en: 'Vileda Professional' },
         teaser: {
             ru: 'B2B-сайт профессиональных решений для уборки: каталог продукции, системы, сегменты и информационные разделы.',
@@ -185,7 +206,7 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/vileda/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'Vileda Professional — главная страница сайта',
+            alt: { ru: 'Vileda Professional — главная страница сайта', en: 'Vileda Professional — homepage' },
         },
         icon: {
             src: '/static/img/cases/vileda/icon.png',
@@ -196,6 +217,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'chillbase',
+        metaDescription: {
+            ru: 'Как я поддерживал сайт Chillbase, исправлял ошибки интерфейса и дорабатывал компоненты в рамках существующей архитектуры.',
+            en: 'Maintaining the Chillbase website, fixing interface bugs and refining components within the existing frontend architecture.',
+        },
         title: { ru: 'Chillbase', en: 'Chillbase' },
         teaser: {
             ru: 'Техническое сопровождение продуктового сайта.',
@@ -218,56 +243,56 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/chillbase/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'Chillbase — главная страница сайта',
+            alt: { ru: 'Chillbase — главная страница сайта', en: 'Chillbase — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/chillbase/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: 'Chillbase — главная страница сайта',
+                alt: { ru: 'Chillbase — главная страница сайта', en: 'Chillbase — homepage' },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chillbase — OneState',
+                alt: { ru: 'Chillbase — OneState', en: 'Chillbase — OneState' },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chillbase — бренд и футер',
+                alt: { ru: 'Chillbase — бренд и футер', en: 'Chillbase — branding and footer' },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chillbase — открытые вакансии',
+                alt: { ru: 'Chillbase — открытые вакансии', en: 'Chillbase — open positions' },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chillbase — карточка вакансии',
+                alt: { ru: 'Chillbase — карточка вакансии', en: 'Chillbase — job description' },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chillbase — ценности и релокация',
+                alt: { ru: 'Chillbase — ценности и релокация', en: 'Chillbase — values and relocation' },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-06.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chillbase — FAQ найма',
+                alt: { ru: 'Chillbase — FAQ найма', en: 'Chillbase — recruitment FAQ' },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-07.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chillbase — новости',
+                alt: { ru: 'Chillbase — новости', en: 'Chillbase — news' },
             },
         ],
         icon: {
@@ -279,6 +304,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'chipsa',
+        metaDescription: {
+            ru: 'Поддержка сайта дизайн-студии Chipsa. Как я обновляю структуру страниц, внедряю редизайн блоков и дорабатываю компоненты интерфейса.',
+            en: 'Ongoing frontend work for design studio Chipsa, from updating page layouts to implementing redesigned sections and refining existing components.',
+        },
         title: { ru: 'Chipsa', en: 'Chipsa' },
         teaser: {
             ru: 'Техническое сопровождение корпоративного сайта.',
@@ -303,38 +332,38 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/chipsa/cover.jpg',
             width: 1024,
             height: 585,
-            alt: 'Chipsa — главная страница сайта',
+            alt: { ru: 'Chipsa — главная страница сайта', en: 'Chipsa — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/chipsa/cover.jpg',
                 width: 1024,
                 height: 585,
-                alt: 'Chipsa — главная страница сайта',
+                alt: { ru: 'Chipsa — главная страница сайта', en: 'Chipsa — homepage' },
             },
             {
                 src: '/static/img/cases/chipsa/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chipsa — кейсы',
+                alt: { ru: 'Chipsa — кейсы', en: 'Chipsa — case studies' },
             },
             {
                 src: '/static/img/cases/chipsa/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chipsa — ключевые клиенты',
+                alt: { ru: 'Chipsa — ключевые клиенты', en: 'Chipsa — key clients' },
             },
             {
                 src: '/static/img/cases/chipsa/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chipsa — награды',
+                alt: { ru: 'Chipsa — награды', en: 'Chipsa — awards' },
             },
             {
                 src: '/static/img/cases/chipsa/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Chipsa — наша жизнь',
+                alt: { ru: 'Chipsa — наша жизнь', en: 'Chipsa — studio life' },
             },
         ],
         icon: {
@@ -346,6 +375,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'vki',
+        metaDescription: {
+            ru: 'Редизайн сайта VKI по готовым макетам. Как я обновил меню продукции, каталог, карточки товаров и раздел с отзывами.',
+            en: 'Implementing new designs for VKI within the existing website, from the product menu and catalogue to product pages and customer reviews.',
+        },
         title: { ru: 'VKI', en: 'VKI' },
         teaser: {
             ru: 'Редизайн и доработка корпоративного сайта.',
@@ -368,50 +401,50 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/vki/cover.jpg',
             width: 1024,
             height: 587,
-            alt: 'VKI — главная страница сайта',
+            alt: { ru: 'VKI — главная страница сайта', en: 'VKI — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/vki/cover.jpg',
                 width: 1024,
                 height: 587,
-                alt: 'VKI — главная страница сайта',
+                alt: { ru: 'VKI — главная страница сайта', en: 'VKI — homepage' },
             },
             {
                 src: '/static/img/cases/vki/gallery-01.jpg',
                 width: 1024,
                 height: 548,
-                alt: 'VKI — меню продукции',
+                alt: { ru: 'VKI — меню продукции', en: 'VKI — product menu' },
             },
             {
                 src: '/static/img/cases/vki/gallery-02.jpg',
                 width: 1024,
                 height: 621,
-                alt: 'VKI — каталог с фильтрами',
+                alt: { ru: 'VKI — каталог с фильтрами', en: 'VKI — catalogue filters' },
             },
             {
                 src: '/static/img/cases/vki/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'VKI — карточка товара',
+                alt: { ru: 'VKI — карточка товара', en: 'VKI — product details' },
             },
             {
                 src: '/static/img/cases/vki/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'VKI — характеристики товара',
+                alt: { ru: 'VKI — характеристики товара', en: 'VKI — product specifications' },
             },
             {
                 src: '/static/img/cases/vki/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'VKI — проект поставки',
+                alt: { ru: 'VKI — проект поставки', en: 'VKI — supply project' },
             },
             {
                 src: '/static/img/cases/vki/gallery-06.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'VKI — доставка и оплата',
+                alt: { ru: 'VKI — доставка и оплата', en: 'VKI — delivery and payment' },
             },
         ],
         icon: {
@@ -424,6 +457,10 @@ export const CASES: ICase[] = [
 
     {
         slug: 'composit',
+        metaDescription: {
+            ru: 'Как одностраничный сайт Composit вырос в P2P-магазин. Разработка интерактивной карты на Яндекс Картах и новых разделов сайта.',
+            en: 'How Composit grew from a single page with an interactive Yandex map into a P2P store, with new sections for packaging and contacts.',
+        },
         title: { ru: 'Composit', en: 'Composit' },
         teaser: {
             ru: 'Развитие сайта от интерактивной карты до полноценного P2P-магазина.',
@@ -450,44 +487,44 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/composit/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'Composit — главная страница сайта',
+            alt: { ru: 'Composit — главная страница сайта', en: 'Composit — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/composit/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: 'Composit — главная страница сайта',
+                alt: { ru: 'Composit — главная страница сайта', en: 'Composit — homepage' },
             },
             {
                 src: '/static/img/cases/composit/gallery-01.jpg',
                 width: 1024,
                 height: 609,
-                alt: 'Composit — экран загрузки',
+                alt: { ru: 'Composit — экран загрузки', en: 'Composit — loading screen' },
             },
             {
                 src: '/static/img/cases/composit/gallery-02.jpg',
                 width: 1024,
                 height: 609,
-                alt: 'Composit — вдохновение',
+                alt: { ru: 'Composit — вдохновение', en: 'Composit — inspiration' },
             },
             {
                 src: '/static/img/cases/composit/gallery-03.jpg',
                 width: 1024,
                 height: 609,
-                alt: 'Composit — каталог с фильтром',
+                alt: { ru: 'Composit — каталог с фильтром', en: 'Composit — filtered catalogue' },
             },
             {
                 src: '/static/img/cases/composit/gallery-04.jpg',
                 width: 1024,
                 height: 609,
-                alt: 'Composit — карточка товара',
+                alt: { ru: 'Composit — карточка товара', en: 'Composit — product details' },
             },
             {
                 src: '/static/img/cases/composit/gallery-05.jpg',
                 width: 1024,
                 height: 609,
-                alt: 'Composit — оформление заказа',
+                alt: { ru: 'Composit — оформление заказа', en: 'Composit — checkout' },
             },
         ],
         icon: {
@@ -499,6 +536,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'zagranitsa',
+        metaDescription: {
+            ru: 'Сопровождение сайта Zagranitsa. Как я создаю карточки креаторов, обновляю страницы и готовлю видеофрагменты для публикации.',
+            en: 'Maintaining the Zagranitsa website, creating profiles for creators, editing page content and cutting videos to fit the site’s timing requirements.',
+        },
         title: { ru: 'Заграница', en: 'Zagranitsa' },
         teaser: {
             ru: 'Техническое сопровождение и контентное обновление сайта.',
@@ -523,38 +564,38 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/zagranitsa/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'Заграница — главная страница сайта',
+            alt: { ru: 'Заграница — главная страница сайта', en: 'Zagranitsa — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/zagranitsa/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: 'Заграница — главная страница сайта',
+                alt: { ru: 'Заграница — главная страница сайта', en: 'Zagranitsa — homepage' },
             },
             {
                 src: '/static/img/cases/zagranitsa/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Заграница — работы',
+                alt: { ru: 'Заграница — работы', en: 'Zagranitsa — projects' },
             },
             {
                 src: '/static/img/cases/zagranitsa/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Заграница — видеоплеер',
+                alt: { ru: 'Заграница — видеоплеер', en: 'Zagranitsa — video player' },
             },
             {
                 src: '/static/img/cases/zagranitsa/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Заграница — связанные работы',
+                alt: { ru: 'Заграница — связанные работы', en: 'Zagranitsa — related projects' },
             },
             {
                 src: '/static/img/cases/zagranitsa/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Заграница — таланты',
+                alt: { ru: 'Заграница — таланты', en: 'Zagranitsa — talent' },
             },
         ],
         icon: {
@@ -566,6 +607,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'artlife',
+        metaDescription: {
+            ru: 'Полный редизайн сайта Artlife. Как я обновил главную страницу, каталог сырья и карточки, сохранив единый стиль во всех разделах.',
+            en: 'Redesigning the Artlife biotechnology website, from the homepage and raw materials catalogue to detail pages and editorial layouts.',
+        },
         title: { ru: 'Artlife', en: 'Artlife' },
         teaser: {
             ru: 'Комплексный редизайн корпоративного сайта.',
@@ -590,44 +635,44 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/artlife/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'Artlife — главная страница сайта',
+            alt: { ru: 'Artlife — главная страница сайта', en: 'Artlife — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/artlife/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: 'Artlife — главная страница сайта',
+                alt: { ru: 'Artlife — главная страница сайта', en: 'Artlife — homepage' },
             },
             {
                 src: '/static/img/cases/artlife/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Artlife — каталог сырья',
+                alt: { ru: 'Artlife — каталог сырья', en: 'Artlife — raw materials catalogue' },
             },
             {
                 src: '/static/img/cases/artlife/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Artlife — фильтры сырья',
+                alt: { ru: 'Artlife — фильтры сырья', en: 'Artlife — raw material filters' },
             },
             {
                 src: '/static/img/cases/artlife/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Artlife — карточка сырья',
+                alt: { ru: 'Artlife — карточка сырья', en: 'Artlife — raw material details' },
             },
             {
                 src: '/static/img/cases/artlife/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Artlife — производство',
+                alt: { ru: 'Artlife — производство', en: 'Artlife — production' },
             },
             {
                 src: '/static/img/cases/artlife/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Artlife — статьи',
+                alt: { ru: 'Artlife — статьи', en: 'Artlife — articles' },
             },
         ],
         icon: {
@@ -639,6 +684,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'october',
+        metaDescription: {
+            ru: 'Развитие сайта КДЦ «Октябрь». Как я дорабатываю пользовательские сценарии, исправляю ошибки и обновляю библиотеки проекта.',
+            en: 'Maintaining the October cultural centre website, refining user flows, fixing reported issues and updating libraries to keep components compatible.',
+        },
         title: { ru: 'КДЦ Октябрь', en: 'KDC October' },
         teaser: {
             ru: 'Техническое сопровождение и развитие функционала.',
@@ -661,38 +710,38 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/october/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'КДЦ Октябрь — главная страница сайта',
+            alt: { ru: 'КДЦ Октябрь — главная страница сайта', en: 'October Cultural Centre — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/october/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: 'КДЦ Октябрь — главная страница сайта',
+                alt: { ru: 'КДЦ Октябрь — главная страница сайта', en: 'October Cultural Centre — homepage' },
             },
             {
                 src: '/static/img/cases/october/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'КДЦ Октябрь — афиша',
+                alt: { ru: 'КДЦ Октябрь — афиша', en: 'October Cultural Centre — event calendar' },
             },
             {
                 src: '/static/img/cases/october/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'КДЦ Октябрь — пушкинская карта',
+                alt: { ru: 'КДЦ Октябрь — пушкинская карта', en: 'October Cultural Centre — Pushkin Card programme' },
             },
             {
                 src: '/static/img/cases/october/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'КДЦ Октябрь — коллективы',
+                alt: { ru: 'КДЦ Октябрь — коллективы', en: 'October Cultural Centre — performing groups' },
             },
             {
                 src: '/static/img/cases/october/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'КДЦ Октябрь — версия для слабовидящих',
+                alt: { ru: 'КДЦ Октябрь — версия для слабовидящих', en: 'October Cultural Centre — low vision mode' },
             },
         ],
         icon: {
@@ -704,6 +753,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'dvizh',
+        metaDescription: {
+            ru: 'Два года поддержки сайта онлайн-школы «Движение». Как я обновлял главную страницу, каталог курсов и формы записи на новые программы.',
+            en: 'Two years of frontend support for Dvizh Online School, adapting its homepage, course catalogue and enrolment forms to new programmes.',
+        },
         title: { ru: 'Dvizh Online School', en: 'Dvizh Online School' },
         teaser: {
             ru: 'Поддержка и развитие образовательного сайта.',
@@ -726,44 +779,44 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/dvizh/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'Dvizh Online School — главная страница сайта',
+            alt: { ru: 'Dvizh Online School — главная страница сайта', en: 'Dvizh Online School — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/dvizh/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: 'Dvizh Online School — главная страница сайта',
+                alt: { ru: 'Dvizh Online School — главная страница сайта', en: 'Dvizh Online School — homepage' },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Школа Движение — непрерывное обучение',
+                alt: { ru: 'Школа Движение — непрерывное обучение', en: 'Dvizh Online School — continuing education' },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Школа Движение — образовательная лицензия',
+                alt: { ru: 'Школа Движение — образовательная лицензия', en: 'Dvizh Online School — education licence' },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Школа Движение — каталог курсов',
+                alt: { ru: 'Школа Движение — каталог курсов', en: 'Dvizh Online School — course catalogue' },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Школа Движение — пакет курсов',
+                alt: { ru: 'Школа Движение — пакет курсов', en: 'Dvizh Online School — course bundle' },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Школа Движение — тарифы',
+                alt: { ru: 'Школа Движение — тарифы', en: 'Dvizh Online School — pricing' },
             },
         ],
         icon: {
@@ -775,6 +828,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'eldis',
+        metaDescription: {
+            ru: 'Редизайн главной страницы и раздела «Решения» сайта Eldis. Интеграция Яндекс SmartCaptcha и настройка составных целей в Метрике.',
+            en: 'Redesigning the Eldis homepage and solutions section, integrating Yandex SmartCaptcha and setting up multi-step goals in Yandex Metrica.',
+        },
         title: { ru: 'Eldis', en: 'Eldis' },
         teaser: {
             ru: 'Редизайн страниц и техническая доработка сайта.',
@@ -797,38 +854,38 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/eldis/cover.jpg',
             width: 1440,
             height: 900,
-            alt: 'Eldis — главная страница сайта',
+            alt: { ru: 'Eldis — главная страница сайта', en: 'Eldis — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/eldis/cover.jpg',
                 width: 1440,
                 height: 900,
-                alt: 'Eldis — главная страница сайта',
+                alt: { ru: 'Eldis — главная страница сайта', en: 'Eldis — homepage' },
             },
             {
                 src: '/static/img/cases/eldis/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Eldis — элдис в цифрах',
+                alt: { ru: 'Eldis — элдис в цифрах', en: 'Eldis — company statistics' },
             },
             {
                 src: '/static/img/cases/eldis/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Eldis — страница решений',
+                alt: { ru: 'Eldis — страница решений', en: 'Eldis — solutions' },
             },
             {
                 src: '/static/img/cases/eldis/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Eldis — новости и статьи',
+                alt: { ru: 'Eldis — новости и статьи', en: 'Eldis — news and articles' },
             },
             {
                 src: '/static/img/cases/eldis/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Eldis — вход в личный кабинет',
+                alt: { ru: 'Eldis — вход в личный кабинет', en: 'Eldis — account sign-in' },
             },
         ],
         icon: {
@@ -840,6 +897,10 @@ export const CASES: ICase[] = [
     },
     {
         slug: 'gtenergo',
+        metaDescription: {
+            ru: 'Поддержка сайта GT Energo. Как я создаю новые разделы, исправляю ошибки и дорабатываю элементы существующего интерфейса.',
+            en: 'Frontend support for GT Energo, adding sections to the corporate website, fixing interface issues and extending existing components.',
+        },
         title: { ru: 'GT Energo', en: 'GT Energo' },
         teaser: {
             ru: 'Техническое сопровождение и развитие сайта.',
@@ -862,32 +923,35 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/gtenergo/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'GT Energo — главная страница сайта',
+            alt: { ru: 'GT Energo — главная страница сайта', en: 'GT Energo — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/gtenergo/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: 'GT Energo — главная страница сайта',
+                alt: { ru: 'GT Energo — главная страница сайта', en: 'GT Energo — homepage' },
             },
             {
                 src: '/static/img/cases/gtenergo/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'GT Energo — главная, объекты генерации',
+                alt: { ru: 'GT Energo — главная, объекты генерации', en: 'GT Energo — power plants on the homepage' },
             },
             {
                 src: '/static/img/cases/gtenergo/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'GT Energo — о компании',
+                alt: { ru: 'GT Energo — о компании', en: 'GT Energo — about the company' },
             },
             {
                 src: '/static/img/cases/gtenergo/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'GT Energo — филиал и предупреждение о мошенниках',
+                alt: {
+                    ru: 'GT Energo — филиал и предупреждение о мошенниках',
+                    en: 'GT Energo — branch information and fraud warning',
+                },
             },
         ],
         icon: {
@@ -900,6 +964,10 @@ export const CASES: ICase[] = [
 
     {
         slug: 'daigo',
+        metaDescription: {
+            ru: 'Развитие сайта Daigo после запуска. Как я доработал создание и оформление заказов, обновил компоненты и реализовал тёмную тему.',
+            en: 'Improving the Daigo website after launch, from order creation and checkout to updating interface components and implementing dark mode.',
+        },
         title: { ru: 'Daigo', en: 'Daigo' },
         teaser: {
             ru: 'Сопровождение и развитие функционала сайта.',
@@ -924,44 +992,44 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/daigo/cover.jpg',
             width: 1024,
             height: 611,
-            alt: 'Daigo — главная страница сайта',
+            alt: { ru: 'Daigo — главная страница сайта', en: 'Daigo — homepage' },
         },
         gallery: [
             {
                 src: '/static/img/cases/daigo/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: 'Daigo — главная страница сайта',
+                alt: { ru: 'Daigo — главная страница сайта', en: 'Daigo — homepage' },
             },
             {
                 src: '/static/img/cases/daigo/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Daigo — Daigo Dent, светлая тема',
+                alt: { ru: 'Daigo — Daigo Dent, светлая тема', en: 'Daigo — Daigo Dent, light mode' },
             },
             {
                 src: '/static/img/cases/daigo/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Daigo — Daigo Dent, тёмная тема',
+                alt: { ru: 'Daigo — Daigo Dent, тёмная тема', en: 'Daigo — Daigo Dent, dark mode' },
             },
             {
                 src: '/static/img/cases/daigo/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Daigo — каталог',
+                alt: { ru: 'Daigo — каталог', en: 'Daigo — catalogue' },
             },
             {
                 src: '/static/img/cases/daigo/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Daigo — Daigo Lux',
+                alt: { ru: 'Daigo — Daigo Lux', en: 'Daigo — Daigo Lux' },
             },
             {
                 src: '/static/img/cases/daigo/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: 'Daigo — состав и эффекты',
+                alt: { ru: 'Daigo — состав и эффекты', en: 'Daigo — ingredients and effects' },
             },
         ],
         icon: {

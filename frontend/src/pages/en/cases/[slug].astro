@@ -26,6 +26,9 @@ const brandName = locale === 'en' ? 'Andrew Melnichenko' : 'Андрей Мел�
 const htmlClass = item ? 'case-page' : 'error-page';
 const meta = {
     ...commonPageProps.meta,
+    description: item?.metaDescription[locale],
+    ogImage: item?.image ? '/og/' + item.slug + '.jpg' : commonPageProps.meta.ogImage,
+    caseTitle: item?.title[locale],
     title: item ? `${item.title[locale]} — ${brandName}` : DICT.PAGE_NOT_FOUND[locale],
 };
 ---
