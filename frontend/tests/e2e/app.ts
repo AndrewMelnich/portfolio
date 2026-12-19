@@ -22,10 +22,13 @@ export const verifyServer = () => {
     const fill = (template: string) =>
         template.replaceAll('{host}', host).replaceAll('{port}', String(port)).replaceAll('{url}', url);
 
+    const commands =
+        process.env.PORTFOLIO_PREBUILT === '1' ? [`${verify.serve} --ignore-lock`] : [verify.build, verify.serve];
+
     return {
         url,
         appReady: verify.appReady as string | undefined,
-        command: [verify.build, verify.serve].filter(Boolean).map(fill).join(' && '),
+        command: commands.filter(Boolean).map(fill).join(' && '),
         cwd: resolve(dirname(file), '../..', app),
         env: Object.fromEntries(Object.entries<string>(verify.env ?? {}).map(([key, value]) => [key, fill(value)])),
     };

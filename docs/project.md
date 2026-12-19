@@ -69,7 +69,7 @@
 | --------- | --- | ----- | ---------------- | ---------- |
 | dev       |     |       |                  |            |
 | stage     |     |       |                  |            |
-| prod      | https://andrewmelnichenko.com | master | [Coolify на FirstVDS](https://coolify.andrewmelnichenko.com) | [Сервис Portfolio](https://coolify.andrewmelnichenko.com/project/l0o6pf343cf7d6wimiznmhnk/environment/urttlexhmpjsuauvph9mwlhd/service/oewzg4pcvlicnbbf0bmbvjes), ручная публикация локальной сборки |
+| prod      | https://andrewmelnichenko.com | master | [Coolify на FirstVDS](https://coolify.andrewmelnichenko.com) | [Сервис Portfolio](https://coolify.andrewmelnichenko.com/project/l0o6pf343cf7d6wimiznmhnk/environment/urttlexhmpjsuauvph9mwlhd/service/oewzg4pcvlicnbbf0bmbvjes), [автодеплой после проверок](https://github.com/AndrewMelnich/portfolio/actions/workflows/portfolio.yml) |
 
 ## Rollbar
 
