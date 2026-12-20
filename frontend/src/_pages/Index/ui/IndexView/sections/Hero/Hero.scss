@@ -9,7 +9,7 @@
     flex-direction: column;
     justify-content: flex-end;
     gap: 16px;
-    min-height: 100lvh;
+    min-height: vh(100, 1lvh);
     padding-top: 120px;
     padding-bottom: var(--section-pad-bottom);
 

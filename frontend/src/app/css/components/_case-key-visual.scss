@@ -1,3 +1,5 @@
+@use 'app/css/utils/mixins' as *;
+
 html.case-page {
     .key-visual {
         --kv-fit-bleed: 1.08;
@@ -21,7 +23,7 @@ html.case-page {
         }
 
         @media (min-width: 768px) and (max-width: 1024px) {
-            margin-top: calc(20vh + 72px);
+            margin-top: calc(vh(20) + 72px);
         }
     }
 }

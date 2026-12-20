@@ -8,14 +8,14 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 85lvh;
+    min-height: vh(85, 1lvh);
     width: 100%;
     padding-top: 96px;
     padding-bottom: var(--section-pad-bottom);
     scroll-margin-top: 96px;
 
     @include tablet {
-        min-height: 50lvh;
+        min-height: vh(50, 1lvh);
     }
 
     @include mobile() {

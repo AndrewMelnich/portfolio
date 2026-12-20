@@ -18,7 +18,7 @@
     padding-bottom: 64px;
 
     @include tablet {
-        margin-top: 40lvh;
+        margin-top: vh(40, 1lvh);
         padding-bottom: 40px;
     }
 

@@ -4,7 +4,7 @@
     --section-pad-bottom: 96px;
     --section-pad-bottom-mobile: 72px;
 
-    min-height: 85lvh;
+    min-height: vh(85, 1lvh);
     padding-top: 96px;
     padding-bottom: var(--section-pad-bottom);
     scroll-margin-top: 96px;
@@ -21,7 +21,7 @@
     @include mobile() {
         --section-pad-bottom: var(--section-pad-bottom-mobile);
 
-        min-height: 70lvh;
+        min-height: vh(70, 1lvh);
         padding-top: 72px;
         scroll-margin-top: 80px;
     }
