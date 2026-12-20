@@ -208,6 +208,57 @@ export const CASES: ICase[] = [
             height: 611,
             alt: { ru: 'Vileda Professional — главная страница сайта', en: 'Vileda Professional — homepage' },
         },
+        gallery: [
+            {
+                src: '/static/img/cases/vileda/cover.jpg',
+                width: 1024,
+                height: 611,
+                alt: { ru: 'Vileda Professional — главная страница сайта', en: 'Vileda Professional — homepage' },
+            },
+
+            {
+                src: '/static/img/cases/vileda/gallery-01.jpg',
+                width: 1024,
+                height: 611,
+                alt: { ru: 'Анонс салфетки МикроГрид', en: 'MicroGrid cloth announcement' },
+            },
+            {
+                src: '/static/img/cases/vileda/gallery-02.jpg',
+                width: 1024,
+                height: 611,
+                alt: { ru: 'Главный экран с ползунком управления анимацией', en: 'Homepage with an animation slider' },
+            },
+            {
+                src: '/static/img/cases/vileda/gallery-03.jpg',
+                width: 1024,
+                height: 611,
+                alt: { ru: 'Меню каталога продукции', en: 'Product catalogue menu' },
+            },
+            {
+                src: '/static/img/cases/vileda/gallery-04.jpg',
+                width: 1024,
+                height: 611,
+                alt: { ru: 'Система уборки пола Свеп Про', en: 'Swep Pro floor cleaning system' },
+            },
+            {
+                src: '/static/img/cases/vileda/gallery-05.jpg',
+                width: 1024,
+                height: 611,
+                alt: { ru: 'Преимущества системы Свеп Про', en: 'Benefits of the Swep Pro system' },
+            },
+            {
+                src: '/static/img/cases/vileda/gallery-06.jpg',
+                width: 1024,
+                height: 611,
+                alt: { ru: 'Каталог медицинских изделий с фильтрами', en: 'Medical equipment catalogue with filters' },
+            },
+            {
+                src: '/static/img/cases/vileda/gallery-07.jpg',
+                width: 1024,
+                height: 611,
+                alt: { ru: 'Страница «О нас» со зданием Vileda', en: 'About page featuring the Vileda building' },
+            },
+        ],
         icon: {
             src: '/static/img/cases/vileda/icon.png',
             width: 128,
