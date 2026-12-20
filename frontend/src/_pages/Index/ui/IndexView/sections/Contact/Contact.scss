@@ -24,12 +24,20 @@
 .contact__title {
     max-width: 14ch;
     color: #fff;
+
+    @include tablet {
+        max-width: 100%;
+    }
 }
 
 .contact__text {
     margin-top: 16px;
     max-width: 42ch;
     color: rgb(255 255 255 / 58%);
+
+    @include tablet() {
+        color: rgb(255 255 255 / 86%);
+    }
 }
 
 .contact__channels {

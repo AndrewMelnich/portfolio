@@ -18,7 +18,7 @@ function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function createFlyClone(src: string, to: DOMRect) {
+function createFlyClone(src: string) {
     const clone = document.createElement('img');
 
     clone.className = 'case-view__gallery-fly';
@@ -27,13 +27,7 @@ function createFlyClone(src: string, to: DOMRect) {
     clone.setAttribute('aria-hidden', 'true');
     clone.draggable = false;
     clone.decoding = 'sync';
-    clone.style.left = `${to.left}px`;
-    clone.style.top = `${to.top}px`;
-    clone.style.width = `${to.width}px`;
-    clone.style.height = `${to.height}px`;
     clone.style.willChange = 'transform';
-
-    document.body.appendChild(clone);
 
     return clone;
 }
@@ -214,7 +208,9 @@ function bindGallery(root: BoundRoot) {
         setStatus(index);
 
         const stageRadius = getComputedStyle(stage).borderRadius || `${THUMB_RADIUS_PX}px`;
-        const clone = createFlyClone(target.currentSrc || target.src, toRect);
+        const clone = createFlyClone(target.currentSrc || target.src);
+
+        root.appendChild(clone);
 
         // fallow-ignore-next-line complexity
         const startFly = () => {
@@ -222,11 +218,6 @@ function bindGallery(root: BoundRoot) {
             const liveTo = stage.getBoundingClientRect();
             const flyFrom = liveFrom.width >= 1 && liveFrom.height >= 1 ? liveFrom : fromRect;
             const flyTo = liveTo.width >= 1 && liveTo.height >= 1 ? liveTo : toRect;
-
-            clone.style.left = `${flyTo.left}px`;
-            clone.style.top = `${flyTo.top}px`;
-            clone.style.width = `${flyTo.width}px`;
-            clone.style.height = `${flyTo.height}px`;
 
             const animation = animateFlyClone(clone, flyFrom, flyTo, stageRadius);
 

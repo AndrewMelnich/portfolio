@@ -39,3 +39,32 @@ test('retains the cover after a failed download and permits a retry', async ({ p
     await next.click();
     await expect(active).toHaveAttribute('src', /gallery-01.jpg/);
 });
+
+test('keeps the flying slide aligned with the gallery during page scroll', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openRoute(page, '/cases/ren/');
+    await page.locator('.js-case-gallery-next').click();
+
+    const slide = page.locator('.case-view__gallery-fly');
+    const movement = await slide.evaluate(async (image) => {
+        const stage = document.querySelector('.js-case-gallery-stage')!;
+        const animation = image.getAnimations()[0];
+
+        animation.pause();
+        await animation.ready;
+        const offset = () => image.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+        const before = offset();
+        const start = window.scrollY;
+
+        window.scrollBy({ top: 180, behavior: 'instant' });
+        const drift = offset() - before;
+
+        animation.play();
+
+        return { drift, scroll: window.scrollY - start };
+    });
+
+    expect(movement.scroll).toBeGreaterThan(0);
+    expect(Math.abs(movement.drift)).toBeLessThan(1);
+    await expect(slide).toHaveCount(0);
+});

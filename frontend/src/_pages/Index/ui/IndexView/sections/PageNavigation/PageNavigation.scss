@@ -55,6 +55,10 @@
     @include clickable(absolute);
     @include press;
 
+    @include tablet() {
+        bottom: 0;
+    }
+
     @include hover() {
         color: #fff;
         background: rgb(20 20 20 / 96%);

@@ -58,6 +58,10 @@
 
 .soft-skills__item-text {
     color: rgb(255 255 255 / 58%);
+
+    @include tablet() {
+        color: rgb(255 255 255 / 76%);
+    }
 }
 
 .soft-skills__note {

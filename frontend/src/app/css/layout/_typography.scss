@@ -1,5 +1,6 @@
 @use 'app/css/base/variables' as *;
 @use 'app/css/layout/typography-placeholders' as *;
+@use 'app/css/utils/mixins' as *;
 
 html {
     font-family: $font-fallback;
@@ -75,4 +76,23 @@ body {
 
 .label-m {
     @extend %label-m;
+}
+
+.text-intro,
+.text-description {
+    color: rgb(255 255 255 / 62%);
+}
+
+.text-intro--strong {
+    color: rgb(255 255 255 / 72%);
+}
+
+@include tablet() {
+    .text-intro {
+        color: rgb(255 255 255 / 90%);
+    }
+
+    .text-description {
+        color: rgb(255 255 255 / 86%);
+    }
 }

@@ -46,4 +46,8 @@
 .about__text {
     max-width: 52ch;
     color: rgb(255 255 255 / 58%);
+
+    @include tablet() {
+        color: rgb(255 255 255 / 86%);
+    }
 }

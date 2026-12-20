@@ -62,16 +62,21 @@
 }
 
 .case-view__gallery {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 12px;
     width: 100%;
 }
 
-.case-view__gallery-stage {
-    position: relative;
+.case-view__gallery-stage,
+.case-view__gallery-fly {
     width: 100%;
     aspect-ratio: 15 / 9;
+}
+
+.case-view__gallery-stage {
+    position: relative;
     overflow: hidden;
     background: rgb(255 255 255 / 4%);
     border: 1px solid rgb(255 255 255 / 8%);
@@ -105,7 +110,9 @@
 }
 
 .case-view__gallery-fly {
-    position: fixed;
+    position: absolute;
+    top: 0;
+    left: 0;
     z-index: 40;
     display: block;
     max-width: none;
@@ -248,7 +255,6 @@
 
 .case-view__lead {
     max-width: 42ch;
-    color: rgb(255 255 255 / 72%);
 }
 
 .case-view__description {
@@ -256,10 +262,6 @@
     flex-direction: column;
     gap: 14px;
     max-width: 65ch;
-}
-
-.case-view__text {
-    color: rgb(255 255 255 / 62%);
 }
 
 .case-view__tags {
