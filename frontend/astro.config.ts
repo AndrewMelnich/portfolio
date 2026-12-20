@@ -47,7 +47,7 @@ export default defineConfig({
     },
 
     build: {
-        inlineStylesheets: 'never',
+        inlineStylesheets: 'always',
         assetsPrefix: cdnCondition(PUBLIC_ENV) ? CDN_DOMAIN : undefined,
     },
 

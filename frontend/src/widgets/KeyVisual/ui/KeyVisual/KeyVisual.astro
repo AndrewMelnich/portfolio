@@ -15,14 +15,14 @@ const { class: className, ...props } = Astro.props;
 </style>
 
 <script>
+    import { init, syncFromPage } from './KeyVisualScene';
+
     const boot = async () => {
         if (document.prerendering) {
             await new Promise<void>((resolve) => {
                 document.addEventListener('prerenderingchange', () => resolve(), { once: true });
             });
         }
-
-        const { init, syncFromPage } = await import('./KeyVisualScene');
 
         init();
         syncFromPage();
