@@ -68,3 +68,51 @@ test('keeps the flying slide aligned with the gallery during page scroll', async
     expect(Math.abs(movement.drift)).toBeLessThan(1);
     await expect(slide).toHaveCount(0);
 });
+
+test('keeps the thumbnail strip at its full height while scrolling past the visible slides', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openRoute(page, '/cases/chillbase/');
+
+    const gallery = page.locator('.js-case-gallery');
+    const film = page.locator('.case-view__film');
+    const thumbs = page.locator('.js-case-gallery-thumb');
+    const next = page.locator('.js-case-gallery-next');
+    const prev = page.locator('.js-case-gallery-prev');
+
+    await expect(film).toHaveClass(/is-reveal-complete/);
+    const firstHidden = await film.evaluate((element) => {
+        const right = element.getBoundingClientRect().right;
+
+        return Array.from(element.children).findIndex((item) => item.getBoundingClientRect().left >= right);
+    });
+
+    expect(firstHidden).toBeGreaterThan(0);
+
+    await film.evaluate((element) => {
+        element.addEventListener('scroll', () => {
+            if (element.scrollTop !== 0) element.setAttribute('data-vertical-scroll', 'true');
+        });
+    });
+
+    for (let index = 1; index <= firstHidden; index++) {
+        await next.click();
+        await expect(thumbs.nth(index)).toHaveAttribute('aria-pressed', 'true');
+        await expect(gallery).not.toHaveClass(/is-busy/);
+    }
+
+    expect(await film.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+    expect(await film.evaluate((element) => element.scrollHeight)).toBe(
+        await film.evaluate((element) => element.clientHeight),
+    );
+    await expect(film).not.toHaveAttribute('data-vertical-scroll', 'true');
+
+    for (let index = firstHidden - 1; index >= 0; index--) {
+        await prev.click();
+        await expect(thumbs.nth(index)).toHaveAttribute('aria-pressed', 'true');
+        await expect(gallery).not.toHaveClass(/is-busy/);
+    }
+
+    expect(await film.evaluate((element) => element.scrollLeft)).toBe(0);
+    await expect(film).not.toHaveAttribute('data-vertical-scroll', 'true');
+});

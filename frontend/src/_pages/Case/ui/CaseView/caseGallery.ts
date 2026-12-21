@@ -1,6 +1,7 @@
 const ROOT = '.js-case-gallery';
 const STAGE = '.js-case-gallery-stage';
 const STAGE_IMAGE = '.js-case-gallery-image';
+const FILM = '.js-case-gallery-film';
 const THUMB = '.js-case-gallery-thumb';
 const PREV = '.js-case-gallery-prev';
 const NEXT = '.js-case-gallery-next';
@@ -16,6 +17,15 @@ type BoundRoot = HTMLElement & { __caseGalleryBound?: boolean };
 
 function prefersReducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function scrollThumbIntoView(film: HTMLElement, thumb: HTMLElement) {
+    const filmRect = film.getBoundingClientRect();
+    const thumbRect = thumb.getBoundingClientRect();
+    const left = thumbRect.left - filmRect.left;
+    const right = thumbRect.right - filmRect.right;
+
+    film.scrollBy({ left: Math.min(left, 0) + Math.max(right, 0), behavior: 'instant' });
 }
 
 function createFlyClone(src: string) {
@@ -63,6 +73,7 @@ function bindGallery(root: BoundRoot) {
     if (root.__caseGalleryBound) return;
 
     const stage = root.querySelector<HTMLElement>(STAGE);
+    const film = root.querySelector<HTMLElement>(FILM);
     const images = [...root.querySelectorAll<HTMLImageElement>(STAGE_IMAGE)];
     const thumbs = [...root.querySelectorAll<HTMLButtonElement>(THUMB)];
     const prevBtn = root.querySelector<HTMLButtonElement>(PREV);
@@ -70,7 +81,7 @@ function bindGallery(root: BoundRoot) {
     const status = root.querySelector<HTMLElement>(STATUS);
     const total = images.length;
 
-    if (!stage || !total || !prevBtn || !nextBtn || thumbs.length !== total) return;
+    if (!stage || !film || !total || !prevBtn || !nextBtn || thumbs.length !== total) return;
 
     root.__caseGalleryBound = true;
 
@@ -170,7 +181,7 @@ function bindGallery(root: BoundRoot) {
             return;
         }
 
-        thumb.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'auto' });
+        scrollThumbIntoView(film, thumb);
 
         const fromRect = thumb.getBoundingClientRect();
         const toRect = stage.getBoundingClientRect();
@@ -253,7 +264,9 @@ function bindGallery(root: BoundRoot) {
             return;
         }
         applyActive(index, current);
-        thumbs[index]?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'auto' });
+        const thumb = thumbs[index];
+
+        if (thumb) scrollThumbIntoView(film, thumb);
         unlockAndFlush();
     };
 

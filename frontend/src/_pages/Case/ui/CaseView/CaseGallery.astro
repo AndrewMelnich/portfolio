@@ -34,9 +34,9 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
             ))}
         </div>
         <div class="case-view__gallery-toolbar">
-            <ul class="case-view__film list-unstyled" data-reveal>
+            <ul class="case-view__film js-case-gallery-film list-unstyled" data-reveal>
                 {slides.map((slide, index) => (
-                    <li class="case-view__film-item" data-reveal data-reveal-delay={index * 0.04}>
+                    <li class="case-view__film-item">
                         <button
                             type="button"
                             class:list={[
