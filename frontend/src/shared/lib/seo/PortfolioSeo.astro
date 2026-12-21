@@ -14,12 +14,15 @@ type Props = {
 
 const { locale, home, url, image, meta } = Astro.props;
 const en = locale === 'en';
-const name = en ? 'Andrew Melnichenko' : 'Андрей Мельниченко';
+const englishName = 'Andrew Melnichenko';
+const russianName = 'Андрей Мельниченко';
+const name = en ? englishName : russianName;
 const person: WithContext<Person> = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': new URL('/#person', home).href,
     name,
+    alternateName: en ? russianName : englishName,
     jobTitle: en ? 'Frontend developer' : 'Фронтенд-разработчик',
     url: home,
 };
@@ -27,7 +30,8 @@ const website: WithContext<WebSite> = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': new URL('/#website', home).href,
-    name,
+    name: englishName,
+    alternateName: russianName,
     url: new URL('/', home).href,
     inLanguage: ['ru', 'en'],
     author: { '@id': person['@id'] },
