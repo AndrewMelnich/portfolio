@@ -6,18 +6,26 @@
         @include scrollbar(#8a8a8a);
     }
 
+    pre,
+    textarea {
+        scrollbar-gutter: stable;
+    }
+
     :root {
         interpolate-size: allow-keywords;
         color-scheme: dark;
     }
 
     html {
+        scrollbar-gutter: stable;
         background-color: $body-bg;
         color: $body-color;
 
         &.no-scroll {
             overflow: hidden;
-            padding-right: var(--layout-scrollbar-width);
+            @supports not (scrollbar-gutter: stable) {
+                padding-right: var(--layout-scrollbar-width);
+            }
         }
 
         &.is-smooth-scroll {

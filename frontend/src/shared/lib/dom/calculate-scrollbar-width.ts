@@ -30,7 +30,7 @@ export default () => {
 
     const calculateScrollbarWidth = () => {
         const scrollbarWidth = CONTAINER_WIDTH - scrollbarWidthInner.offsetWidth;
-        const realScrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        const realScrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.offsetWidth);
 
         if (scrollbarWidthLast !== scrollbarWidth) {
             document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);

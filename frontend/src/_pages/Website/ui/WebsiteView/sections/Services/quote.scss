@@ -1,0 +1,480 @@
+@use 'app/css/utils/mixins' as *;
+@use 'app/css/base/variables' as *;
+
+html:has(.quote[open]) {
+    overflow: hidden;
+
+    @supports not (scrollbar-gutter: stable) {
+        padding-right: var(--layout-scrollbar-width);
+    }
+}
+
+.quote {
+    margin: auto;
+    width: min(620px, 100% - 32px);
+    max-width: none;
+    background: #101010;
+    color: white;
+    border: 1px solid #363636;
+    border-radius: 20px;
+    padding: 0;
+    max-height: none;
+
+    &::backdrop {
+        background: rgb(0 0 0 / 84%);
+    }
+
+    .quote__form {
+        display: flex;
+        flex-direction: column;
+        max-height: min(850px, 100dvh - 48px);
+    }
+
+    .quote__controls [hidden],
+    [hidden] {
+        display: none;
+    }
+
+    .quote__title {
+        margin: 0 0 20px;
+        outline: none;
+    }
+
+    .quote__subtitle {
+        margin: 24px 0 8px;
+    }
+
+    .quote__text,
+    .quote__hint,
+    [data-items] {
+        color: #bcbcbc;
+    }
+
+    [data-items] > * {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        color: white;
+        border-bottom: 1px solid #373737;
+    }
+
+    [data-items] > * > :last-child {
+        white-space: nowrap;
+    }
+
+    .quote__text {
+        margin: 14px 0;
+    }
+
+    .quote__close,
+    [data-delta],
+    [data-back],
+    [data-email],
+    .action-button {
+        cursor: pointer;
+    }
+
+    .quote__close,
+    [data-delta],
+    [data-back],
+    [data-email] {
+        min-width: 44px;
+        @include hover {
+            color: #d7a3fc;
+        }
+    }
+
+    [data-delta]:disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+}
+
+.quote__intro {
+    color: #bbb;
+    max-width: 42ch;
+    margin: -14px 0 26px;
+}
+
+.quote__example,
+.quote__row,
+.quote__head,
+.quote__controls,
+.quote__status,
+.quote__counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.quote__example {
+    width: 100%;
+    text-align: left;
+    padding: 20px 0;
+    border-top: 1px solid #383838;
+
+    .quote__hint {
+        display: block;
+        margin-top: 5px;
+        color: #aaa;
+    }
+
+    .quote__label:last-child {
+        white-space: nowrap;
+    }
+    @include hover {
+        color: #d7a3fc;
+    }
+}
+
+.quote__estimate {
+    margin-top: 20px;
+}
+
+.quote__head,
+.quote__footer {
+    padding: 14px 32px;
+    flex: none;
+}
+
+.quote__head {
+    color: #bbb;
+}
+
+.quote__close {
+    margin-right: -12px;
+    min-height: 44px;
+}
+
+.quote__body {
+    min-height: 0;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+    padding: 8px 32px 22px;
+}
+
+.quote__row {
+    cursor: pointer;
+    min-height: 53px;
+    border-bottom: 1px solid #303030;
+    padding: 10px 0;
+
+    .quote__input {
+        appearance: auto;
+        width: 19px;
+        height: 19px;
+        flex: none;
+        accent-color: $neon;
+        cursor: pointer;
+    }
+
+    .quote__label {
+        flex: 1;
+    }
+
+    .quote__hint {
+        white-space: nowrap;
+    }
+
+    &:has(:checked) .quote__hint {
+        color: #d7a3fc;
+    }
+    @include hover {
+        color: #d7a3fc;
+    }
+}
+
+.quote__counter {
+    gap: 4px;
+    margin: 18px 0 8px;
+
+    .quote__label {
+        flex: 1;
+    }
+
+    [data-delta] {
+        border: 1px solid #494949;
+        border-radius: 50%;
+        min-height: 44px;
+    }
+
+    .quote__output {
+        min-width: 34px;
+        text-align: center;
+    }
+}
+
+.quote__footer {
+    border-top: 1px solid #383838;
+    padding-bottom: 24px;
+}
+
+.quote__status {
+    font-variant-numeric: tabular-nums;
+    color: #aaa;
+    margin-bottom: 16px;
+
+    .quote__output {
+        color: white;
+    }
+}
+
+.quote__controls {
+    justify-content: flex-end;
+
+    [data-back] {
+        margin-right: auto;
+    }
+
+    [data-email] {
+        display: flex;
+        align-items: center;
+    }
+}
+
+.quote__comment {
+    display: block;
+    margin-top: 22px;
+
+    .quote__field {
+        display: block;
+        padding: 12px;
+        width: 100%;
+        border: 1px solid #464646;
+        border-radius: 10px;
+        color: white;
+        background: transparent;
+        font: inherit;
+        resize: vertical;
+        margin-top: 10px;
+    }
+}
+@include mobile {
+    .quote {
+        width: calc(100% - 16px);
+
+        .quote__form {
+            max-height: calc(100dvh - 20px);
+        }
+    }
+
+    .quote__head,
+    .quote__body,
+    .quote__footer {
+        padding-inline: 16px;
+    }
+
+    .quote__head {
+        padding-block: 6px;
+    }
+
+    .quote__row {
+        gap: 8px;
+    }
+
+    .quote__controls {
+        gap: 10px;
+    }
+}
+
+.quote__hosting {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+
+    &[inert] {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.quote__hosting-content {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.quote__select {
+    --select-inset: 12px;
+
+    appearance: none;
+    min-height: 44px;
+    max-width: 55%;
+    padding-inline: var(--select-inset) calc(var(--select-inset) * 2 + 10px);
+    background-color: #191919;
+    background-image:
+        linear-gradient(135deg, transparent 40%, currentColor 42% 58%, transparent 60%),
+        linear-gradient(45deg, transparent 40%, currentColor 42% 58%, transparent 60%);
+    background-position:
+        right var(--select-inset) center,
+        right calc(var(--select-inset) + 5px) center;
+    background-size: 5px 6px;
+    background-repeat: no-repeat;
+    color: inherit;
+    border: 1px solid #464646;
+    border-radius: 8px;
+    font: inherit;
+
+    @media (forced-colors: active) {
+        appearance: auto;
+        padding-inline-end: var(--select-inset);
+        background-image: none;
+    }
+}
+
+.quote__select:focus-visible {
+    outline: 1px solid $neon;
+    outline-offset: -2px;
+}
+
+.quote[data-pointer-focus] .quote__select:focus {
+    outline: none;
+}
+
+.quote__quantity {
+    appearance: textfield;
+    width: 3.1em;
+    min-height: 44px;
+    padding: 4px;
+    border: 1px solid #494949;
+    border-radius: 8px;
+    background: #191919;
+    color: inherit;
+    text-align: center;
+    font: inherit;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+        appearance: none;
+        margin: 0;
+    }
+}
+
+.quote__counter .quote__label {
+    flex: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .quote {
+        --quote-backdrop-duration: 300ms;
+        --quote-open-duration: 500ms;
+        --quote-close-duration: 340ms;
+        --quote-close-total: calc(var(--quote-close-duration) + var(--quote-backdrop-duration));
+        --quote-open-easing: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+        opacity: 0;
+        transform: translateY(14px) scale(0.975);
+        transition:
+            opacity var(--quote-close-duration) ease-in-out,
+            transform var(--quote-close-duration) ease-in-out,
+            display var(--quote-close-total) allow-discrete,
+            overlay var(--quote-close-total) allow-discrete;
+
+        &::backdrop {
+            opacity: 0;
+            transition:
+                opacity var(--quote-backdrop-duration) ease-in-out var(--quote-close-duration),
+                display var(--quote-close-total) allow-discrete,
+                overlay var(--quote-close-total) allow-discrete;
+        }
+
+        &::before {
+            position: absolute;
+            inset: 0 10% auto;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, $neon, transparent);
+            content: '';
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &[open] {
+            opacity: 1;
+            transform: none;
+            transition:
+                opacity var(--quote-open-duration) ease-out var(--quote-backdrop-duration),
+                transform var(--quote-open-duration) var(--quote-open-easing) var(--quote-backdrop-duration);
+
+            &::before {
+                animation: quote-edge-light 780ms var(--quote-open-easing) var(--quote-backdrop-duration);
+            }
+
+            &::backdrop {
+                opacity: 1;
+                transition: opacity var(--quote-backdrop-duration) ease-in-out;
+            }
+        }
+
+        @starting-style {
+            &[open] {
+                opacity: 0;
+                transform: translateY(14px) scale(0.975);
+
+                &::backdrop {
+                    opacity: 0;
+                }
+            }
+        }
+    }
+
+    .quote__hosting {
+        transition:
+            grid-template-rows 360ms ease-in-out,
+            opacity 260ms ease,
+            visibility 360ms step-end;
+
+        &:not([inert]) {
+            transition-timing-function: ease-in-out, ease, step-start;
+        }
+    }
+
+    .quote__row {
+        transition:
+            color 210ms ease,
+            background-color 210ms ease;
+
+        .quote__hint {
+            transition: color 210ms ease;
+        }
+    }
+
+    .quote__controls {
+        .action-button,
+        [data-back],
+        [data-email] {
+            transition:
+                opacity 240ms ease,
+                background-color 210ms ease,
+                border-color 210ms ease,
+                color 210ms ease;
+        }
+
+        @starting-style {
+            .action-button,
+            [data-back],
+            [data-email] {
+                opacity: 0;
+            }
+        }
+    }
+}
+
+@keyframes quote-edge-light {
+    0% {
+        opacity: 0;
+        transform: scaleX(0.2);
+    }
+
+    43% {
+        opacity: 0.95;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scaleX(1);
+    }
+}

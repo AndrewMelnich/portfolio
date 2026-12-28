@@ -1,0 +1,76 @@
+const english: Record<string, string> = {
+    'Одна страница до 5 блоков по вашему макету. Адаптивная вёрстка, форма заявки и запуск.':
+        'A single page with up to 5 sections based on your design. Responsive layout, enquiry form and launch.',
+    'Корпоративный сайт': 'Business website',
+    'До 5 страниц с дизайном, адаптивной вёрсткой, формой заявки и запуском.':
+        'Up to 5 pages with design, responsive layouts, an enquiry form and launch.',
+    'Промостраница с индивидуальным дизайном, адаптивной вёрсткой, сценарной анимацией и запуском.':
+        'A promotional page with custom design, responsive layout, choreographed animations and launch.',
+    'Каталог с фильтрами': 'Filterable catalogue',
+    Домен: 'Domain',
+    Сервер: 'Server',
+    'Есть домен?': 'Do you have a domain?',
+    'Есть сервер или хостинг?': 'Do you have web hosting?',
+    'Подключение нового домена': 'New domain setup',
+    'Подбор и настройка сервера': 'Hosting selection and setup',
+    'Сайт компании с каталогом': 'Business website with a catalogue',
+    'Дизайн, каталог с фильтрами и панель управления': 'Design, filterable catalogue and content management',
+    'Промосайт с 3D': 'Promotional website with 3D',
+    'Индивидуальный дизайн, анимация и интерактивная 3D-сцена': 'Custom design, animation and an interactive 3D scene',
+
+    'Передача заявок в CRM': 'Send enquiries to a CRM',
+    'Квиз или калькулятор': 'Quiz or calculator',
+    'Анимация при прокрутке': 'Scroll animations',
+    'Второй язык': 'Second language',
+    Лендинг: 'Landing page',
+    'До 5 блоков по вашему макету. Адаптивная вёрстка, шапка, подвал, одна форма заявки и запуск включены.':
+        'Up to 5 sections based on your design. Includes a responsive layout, header, footer, enquiry form and launch.',
+    'Разработать макет': 'Page design',
+    'Написать тексты': 'Copywriting',
+    'Подобрать или создать изображения': 'Image sourcing or creation',
+    'Сайт компании': 'Business website',
+    'До 5 страниц с дизайном, адаптивной вёрсткой и формой заявки. Тексты и фото предоставляете вы.':
+        'Up to 5 pages with design, responsive layouts and an enquiry form. You provide the copy and photos.',
+    'Панель управления': 'Content management system',
+    'Раздел новостей': 'News section',
+    'Каталог или магазин': 'Catalogue or online store',
+    'Каталог до 100 товаров с фильтрами, карточками и формой заказа. Загрузка из готовой таблицы.':
+        'Up to 100 products with filters, product pages and an order form. I import products from your spreadsheet.',
+    'Корзина и онлайн-оплата': 'Shopping cart and online payment',
+    'Расчёт доставки': 'Shipping calculator',
+    'Обмен с 1С': '1C integration',
+    'Креативный сайт': 'Interactive website',
+    'Промостраница с индивидуальным дизайном, сценарной анимацией, адаптацией под телефон и запуском.':
+        'A custom promotional page with choreographed animations, mobile layout and launch.',
+    'Интерактивная 3D-сцена': 'Interactive 3D scene',
+    'Создание 3D-модели': '3D modelling',
+    'Доработка сайта': 'Website updates',
+    'Первый час работы над существующим сайтом. Уточню объём после знакомства с проектом.':
+        'The first hour of work on your website. I’ll confirm the scope after reviewing the site.',
+    'Адаптация страницы под телефон': 'Mobile layout for one page',
+    'Ускорение загрузки': 'Page speed optimisation',
+    'Новая форма заявки': 'New enquiry form',
+    'Личный кабинет или сервис': 'Customer portal or web app',
+    'Первая версия сервиса с регистрацией, профилем и одним основным сценарием для пользователя.':
+        'An initial release with registration, user profiles and one core user journey.',
+    'Роли и права доступа': 'Roles and permissions',
+    'Платежи и подписки': 'Payments and subscriptions',
+    'Панель администратора': 'Admin dashboard',
+    'Лендинг для курса': 'Course landing page',
+    '5 блоков, готовый макет, тексты и фото': '5 sections with design, copy and photos supplied',
+    'Сайт стоматологии': 'Dental clinic website',
+    '7 блоков с дизайном, текстами и фото': '7 sections including design, copy and photos',
+    'Интернет-магазин': 'Online store',
+    'Каталог, корзина, оплата и доставка': 'Catalogue, shopping cart, payment and shipping',
+};
+
+export const translateOffer = (text: string, en: boolean) => {
+    if (!en) return text;
+
+    return (
+        english[text] ??
+        text
+            .replace(/^Дополнительные блоки × /, 'Additional sections × ')
+            .replace(/^Дополнительные страницы × /, 'Additional pages × ')
+    );
+};
