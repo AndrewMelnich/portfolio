@@ -1,7 +1,17 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { SOCIALS } from '@/shared/config';
-import { estimate, examples, extraBlockPrice, extraPagePrice, infrastructure, offers, priceFrom } from './prices';
+import {
+    estimate,
+    examples,
+    extraBlockPrice,
+    extraPagePrice,
+    extraScreenPrice,
+    formatPrice,
+    infrastructure,
+    offers,
+    priceFrom,
+} from './prices';
 import { translateOffer } from './translations';
 import type { RawProps } from './types';
 
@@ -10,6 +20,38 @@ const { class: className, ...props } = Astro.props;
 const en = Astro.currentLocale === 'en';
 const copy = (ru: string, english: string) => (en ? english : ru);
 const telegram = SOCIALS.find((item) => item.id === 'telegram');
+const pages = {
+    label: copy('Количество страниц', 'Number of pages'),
+    minus: copy('Убрать страницу', 'Remove a page'),
+    plus: copy('Добавить страницу', 'Add a page'),
+};
+const quantityFields = [
+    {
+        label: copy('Блоков на странице', 'Sections on the page'),
+        minus: copy('Убрать блок', 'Remove a section'),
+        plus: copy('Добавить блок', 'Add a section'),
+        hint: copy(
+            `Считайте только содержательные секции. С шестого блока — ещё ${formatPrice(extraBlockPrice)} за вёрстку каждого.`,
+            `Count content sections only. Each section after the first five adds ${formatPrice(extraBlockPrice)}.`,
+        ),
+    },
+    ...offers.slice(1, 3).map(({ included }) => ({
+        ...pages,
+        hint: copy(
+            `Страниц в базовой цене — ${included}. За каждую следующую — ${priceFrom(extraPagePrice, false)}.`,
+            `Pages included in the base price: ${included}. Each additional page starts at ${formatPrice(extraPagePrice)}.`,
+        ),
+    })),
+    {
+        label: copy('Количество экранов', 'Number of screens'),
+        minus: copy('Убрать экран', 'Remove a screen'),
+        plus: copy('Добавить экран', 'Add a screen'),
+        hint: copy(
+            `Два экрана включены. Каждый следующий — ${priceFrom(extraScreenPrice, false)}.`,
+            `Two screens are included. Each additional screen starts at ${formatPrice(extraScreenPrice)}.`,
+        ),
+    },
+].map((field, index) => ({ ...field, included: offers[index]!.included }));
 ---
 
 <section
@@ -66,64 +108,35 @@ const telegram = SOCIALS.find((item) => item.id === 'telegram');
             </div>
             <div data-stage hidden>
                 <p class="quote__text text-s" data-included></p>
-                {offers
-                    .map((offer, index) =>
-                        index === 0
-                            ? {
-                                  label: copy('Блоков на странице', 'Sections on the page'),
-                                  minus: copy('Убрать блок', 'Remove a section'),
-                                  plus: copy('Добавить блок', 'Add a section'),
-                                  hint:
-                                      copy(
-                                          'Считайте только содержательные секции. Вёрстка каждого блока после пятого — ',
-                                          'Count content sections only. Layout for each section after the first five — ',
-                                      ) +
-                                      priceFrom(extraBlockPrice, en) +
-                                      '.',
-                                  included: offer.included,
-                              }
-                            : {
-                                  label: copy('Количество страниц', 'Number of pages'),
-                                  minus: copy('Убрать страницу', 'Remove a page'),
-                                  plus: copy('Добавить страницу', 'Add a page'),
-                                  hint:
-                                      copy(
-                                          'Страниц в базовой цене — ' + offer.included + '. За каждую следующую — ',
-                                          'Pages included in the base price: ' +
-                                              offer.included +
-                                              '. Each additional page — ',
-                                      ) +
-                                      priceFrom(extraPagePrice, en) +
-                                      '.',
-                                  included: offer.included,
-                              },
-                    )
-                    .map(({ label, minus, plus, hint, included }, index) => (
-                        <div data-count hidden>
-                            <div class="quote__counter">
-                                <label class="quote__label" for={'quote-count-' + index}>
-                                    {label}
-                                </label>
-                                <button class="quote__adjust h5" type="button" aria-label={minus} data-delta="-1">
-                                    −
-                                </button>
-                                <input
-                                    class="quote__quantity"
-                                    id={'quote-count-' + index}
-                                    type="number"
-                                    inputmode="numeric"
-                                    min="1"
-                                    max="999"
-                                    step="1"
-                                    value={included}
-                                />
-                                <button class="quote__adjust h5" type="button" aria-label={plus} data-delta="1">
-                                    +
-                                </button>
-                            </div>
-                            <small class="quote__hint text-s">{hint}</small>
+                {quantityFields.map(({ label, minus, plus, hint, included }, index) => (
+                    <div data-count hidden>
+                        <div class="quote__counter">
+                            <label class="quote__label" for={'quote-count-' + index}>
+                                {label}
+                            </label>
+                            <button class="quote__adjust h5" type="button" aria-label={minus} data-delta="-1">
+                                −
+                            </button>
+                            <input
+                                class="quote__quantity"
+                                id={'quote-count-' + index}
+                                type="number"
+                                inputmode="numeric"
+                                min="1"
+                                max="999"
+                                step="1"
+                                value={included}
+                            />
+                            <button class="quote__adjust h5" type="button" aria-label={plus} data-delta="1">
+                                +
+                            </button>
                         </div>
-                    ))}
+                        <small class="quote__hint text-s">
+                            {hint}{' '}
+                            {copy('Итоговая стоимость зависит от сложности.', 'The final price depends on complexity.')}
+                        </small>
+                    </div>
+                ))}
                 <h4 class="quote__subtitle h5">{copy('Что добавить?', 'What would you like to add?')}</h4>
                 {offers.map(({ extras }) => (
                     <div data-options hidden>

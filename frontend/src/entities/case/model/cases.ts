@@ -2,6 +2,66 @@ import type { ICase } from './types';
 
 export const CASES: ICase[] = [
     {
+        slug: 'soma',
+        title: { ru: 'SOMA', en: 'SOMA' },
+        metaDescription: {
+            ru: 'SOMA — Telegram Mini App с личным и общим календарём, доступом для пары и аналитикой.',
+            en: 'SOMA is a Telegram Mini App with private and shared calendars, partner access and analytics.',
+        },
+        teaser: {
+            ru: 'Приватный календарь близости для одного человека или пары.',
+            en: 'A private intimacy calendar for individuals and couples.',
+        },
+        description: {
+            ru: [
+                'Разработал мини-приложение с личным календарём, отметками и аналитикой. Записи открываются в Telegram и могут быть защищены PIN-кодом.',
+                'Для пары реализовал приглашения и общий календарь. Пользователи сами выбирают, какими записями делиться.',
+            ],
+            en: [
+                'Built a Telegram Mini App with a private calendar, activity logging and analytics. Users can protect access to their entries with a PIN.',
+                'Added partner invitations and a shared calendar. Each person can choose which entries to share.',
+            ],
+        },
+        role: 'built',
+        tags: ['Telegram Mini App', 'Node.js', 'PostgreSQL'],
+        image: {
+            src: '/static/img/cases/soma/cover.jpg',
+            width: 1024,
+            height: 612,
+            alt: { ru: 'Логотип SOMA', en: 'SOMA logo' },
+        },
+    },
+    {
+        slug: 'trenlog',
+        title: { ru: 'Тренлог', en: 'Trenlog' },
+        metaDescription: {
+            ru: 'Тренлог — дневник тренировок в Telegram с календарём, шаблонами занятий и статистикой.',
+            en: 'Trenlog is a Telegram workout journal with a calendar, workout templates and statistics.',
+        },
+        teaser: {
+            ru: 'Дневник тренировок в Telegram. Планирование занятий, записи упражнений и отслеживание прогресса.',
+            en: 'A workout journal inside Telegram for planning sessions, logging exercises and tracking progress.',
+        },
+        description: {
+            ru: [
+                'Сделал дневник, в котором можно запланировать тренировку на дату, сохранить подходы и повторить занятие из шаблона.',
+                'Добавил календарь, историю и статистику прогресса. У каждого пользователя свой дневник, который открывается через Telegram.',
+            ],
+            en: [
+                'Built a journal for scheduling workouts, logging sets and repeating sessions from a template.',
+                'Added a calendar, workout history and progress stats. Each user opens their own journal through Telegram.',
+            ],
+        },
+        role: 'built',
+        tags: ['Telegram Mini App', 'Python', 'SQLite'],
+        image: {
+            src: '/static/img/cases/trenlog/cover.jpg',
+            width: 1024,
+            height: 612,
+            alt: { ru: 'Иллюстрация гантели из Тренлога', en: 'A dumbbell illustration from Trenlog' },
+        },
+    },
+    {
         slug: 'ren',
         metaDescription: {
             ru: 'Как я разработал внутренние страницы сайта Российской энергетической недели, настроил генерацию PDF и работал над доступностью и локализацией.',

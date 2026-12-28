@@ -1,9 +1,19 @@
 const rubles = new Intl.NumberFormat('ru-RU');
 
-export const priceFrom = (amount: number, en: boolean) => (en ? 'From ' : 'от ') + rubles.format(amount) + ' ₽';
+export const formatPrice = (amount: number) => rubles.format(amount) + ' ₽';
 
-type Extra = { label: string; price: number; perBlock?: number };
-type Offer = { title: string; price: number; includes: string; included: number; admin: number; extras: Extra[] };
+export const priceFrom = (amount: number, en: boolean) => (en ? 'From ' : 'от ') + formatPrice(amount);
+
+type PriceLine = { label: string; price: number };
+type Extra = PriceLine & { perBlock?: number };
+type Offer = {
+    title: string;
+    price: number;
+    includes: string;
+    included: number;
+    admin: number;
+    extras: Extra[];
+};
 
 export const offers: Offer[] = [
     {
@@ -37,6 +47,20 @@ export const offers: Offer[] = [
         admin: 80000,
         extras: [{ label: 'Интерактивная 3D-сцена', price: 50000 }],
     },
+    {
+        title: 'Telegram Mini App',
+        price: 40000,
+        includes: 'До 2 экранов, вход через Telegram, один основной сценарий, простое хранение данных и запуск в боте.',
+        included: 2,
+        admin: 15000,
+        extras: [
+            { label: 'Простое уведомление через бота', price: 5000 },
+            { label: 'Аналитика', price: 8000 },
+            { label: 'Совместный доступ и роли', price: 12000 },
+            { label: 'Оплата и подписки', price: 10000 },
+            { label: 'Интеграция с внешним сервисом', price: 15000 },
+        ],
+    },
 ];
 
 export const infrastructure = [
@@ -52,10 +76,16 @@ export const infrastructure = [
 
 export const extraBlockPrice = 2000;
 export const extraPagePrice = 10000;
+export const extraScreenPrice = 5000;
 
 const extraPages = { label: 'Дополнительные страницы × ', price: extraPagePrice };
 
-const volumeCharges = [{ label: 'Дополнительные блоки × ', price: extraBlockPrice }, extraPages, extraPages];
+const volumeCharges = [
+    { label: 'Дополнительные блоки × ', price: extraBlockPrice },
+    extraPages,
+    extraPages,
+    { label: 'Дополнительные экраны × ', price: extraScreenPrice },
+];
 
 function additionalVolume(offer: Offer, extra: number) {
     const volume = volumeCharges[offers.indexOf(offer)];
@@ -72,7 +102,7 @@ function setupCharges(setup: string[], admin: boolean) {
 export function estimate(offer: Offer, quantity: number, selected: number[], admin = false, setup: string[] = []) {
     const extra = Math.max(0, quantity - offer.included);
     const extraBlocks = offer === offers[0] ? extra : 0;
-    const rows = [{ label: offer.title, price: offer.price }];
+    const rows: PriceLine[] = [{ label: offer.title, price: offer.price }];
 
     rows.push(...additionalVolume(offer, extra));
     const options = offer.extras.map(({ label, price, perBlock }) => ({
@@ -109,5 +139,12 @@ export const examples = [
         offer: 2,
         admin: false,
         selected: [0],
+    },
+    {
+        title: 'Мини-приложение в Telegram',
+        description: '2 экрана, вход через Telegram, хранение данных и запуск',
+        offer: 3,
+        admin: false,
+        selected: [],
     },
 ];

@@ -9,6 +9,7 @@ function initCalculator(dialog: HTMLDialogElement) {
         : ['Что нужно сделать?', 'Что войдёт в работу?', 'Ваш расчёт'];
     const blockLabel = copy('Блоков на странице — ', 'Sections on the page — ');
     const pageLabel = copy('Количество страниц — ', 'Number of pages — ');
+    const quantityLabels = [blockLabel, pageLabel, pageLabel, copy('Количество экранов — ', 'Number of screens — ')];
     const nextLabel = copy('Далее', 'Next');
     const summaryLabel = copy('Показать расчёт', 'Show estimate');
     const t = (text: string) => translateOffer(text, en);
@@ -117,7 +118,7 @@ function initCalculator(dialog: HTMLDialogElement) {
         const admin = adminInput.checked;
         const kind = offers.indexOf(offer);
         const summary = rows.map((row) => t(row.label) + ' — ' + priceFrom(row.price, en));
-        const scope = (kind === 0 ? blockLabel : pageLabel) + quantity(kind);
+        const scope = quantityLabels[kind] + quantity(kind);
         const details = (admin ? hosting : hosting.slice(0, 1)).map(
             ({ label, input }) => t(label) + ' — ' + answers[input.value],
         );

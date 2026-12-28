@@ -1,4 +1,14 @@
 const english: Record<string, string> = {
+    'До 2 экранов, вход через Telegram, один основной сценарий, простое хранение данных и запуск в боте.':
+        'Up to 2 screens, Telegram sign-in, one main user flow, basic data storage and launch in the bot.',
+    Аналитика: 'Analytics',
+    'Простое уведомление через бота': 'One basic bot notification',
+    'Совместный доступ и роли': 'Shared access and roles',
+    'Оплата и подписки': 'Payments and subscriptions',
+    'Интеграция с внешним сервисом': 'Third-party integration',
+    'Мини-приложение в Telegram': 'Telegram Mini App',
+    '2 экрана, вход через Telegram, хранение данных и запуск': '2 screens, Telegram sign-in, data storage and launch',
+
     'Одна страница до 5 блоков по вашему макету. Адаптивная вёрстка, форма заявки и запуск.':
         'A single page with up to 5 sections based on your design. Responsive layout, enquiry form and launch.',
     'Корпоративный сайт': 'Business website',
@@ -72,5 +82,6 @@ export const translateOffer = (text: string, en: boolean) => {
         text
             .replace(/^Дополнительные блоки × /, 'Additional sections × ')
             .replace(/^Дополнительные страницы × /, 'Additional pages × ')
+            .replace(/^Дополнительные экраны × /, 'Additional screens × ')
     );
 };
