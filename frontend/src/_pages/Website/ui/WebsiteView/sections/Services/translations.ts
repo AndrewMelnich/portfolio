@@ -2,6 +2,7 @@ const english: Record<string, string> = {
     'До 2 экранов, вход через Telegram, один основной сценарий, простое хранение данных и запуск в боте.':
         'Up to 2 screens, Telegram sign-in, one main user flow, basic data storage and launch in the bot.',
     Аналитика: 'Analytics',
+    'Каталог, корзина и заявка в чат': 'Catalogue, cart and order request in chat',
     'Простое уведомление через бота': 'One basic bot notification',
     'Совместный доступ и роли': 'Shared access and roles',
     'Оплата и подписки': 'Payments and subscriptions',
