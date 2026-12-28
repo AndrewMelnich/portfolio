@@ -8,6 +8,30 @@ import { getHtmlDir, getHtmlFiles } from './utils';
 const root = getHtmlDir();
 const pages = getHtmlFiles(root).filter(({ relativePath }) => relativePath.endsWith('/'));
 
+test('website development is a Russian-only service with a direct breadcrumb from home', () => {
+    const route = '/razrabotka-saytov-pod-klyuch/';
+    const { document } = new JSDOM(readFileSync(join(root, route, 'index.html'), 'utf8')).window;
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+    const data = Array.from(document.querySelectorAll('script[type="application/ld+json"]'), (script) =>
+        JSON.parse(script.textContent ?? ''),
+    );
+    const name = 'Разработка сайтов под ключ';
+
+    expect(document.title).toContain('Заказать сайт под ключ');
+    expect(document.querySelectorAll('h1')).toHaveLength(1);
+    expect(document.querySelector('h1')?.textContent?.trim().replace(/\s+/g, ' ')).toBe(name);
+    expect(document.querySelector('[hreflang="en"]')).toBeNull();
+    expect(data.find((item) => item['@type'] === 'Service')).toMatchObject({
+        name,
+        url: canonical,
+        provider: { '@id': data.find((item) => item['@type'] === 'Person')['@id'] },
+    });
+    expect(data.find((item) => item['@type'] === 'BreadcrumbList').itemListElement).toMatchObject([
+        { name: 'Главная' },
+        { name, item: canonical },
+    ]);
+});
+
 test('indexable pages have unique descriptions, social previews and localized structured data', async () => {
     const descriptions = new Set<string>();
     const robots = readFileSync(join(root, 'robots.txt'), 'utf8');

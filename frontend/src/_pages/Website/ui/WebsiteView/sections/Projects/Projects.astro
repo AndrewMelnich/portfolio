@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { getCaseBySlug, previewUrl } from '@/entities/case';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'section'> & RawProps;
+const { class: className, ...props } = Astro.props;
+const projects = [
+    {
+        project: getCaseBySlug('tnf'),
+        role: 'Разработал интерактивную карту выставки и страницу Live с 3D-графикой.',
+    },
+    { project: getCaseBySlug('artlife'), role: 'Обновил главную страницу, каталог сырья и карточки товаров.' },
+    {
+        project: getCaseBySlug('dvizh'),
+        role: 'Два года поддерживал сайт школы «Движение». Дорабатывал каталог курсов и формы записи.',
+    },
+];
+---
+
+<section
+    class:list={['website__section', className]}
+    {...props}
+    data-key-visual-shape="/static/img/key-visual-windows.jpg"
+>
+    <div class="website__content">
+        <h2 class="website__heading h2">Примеры работ</h2>
+        {projects.map(
+            ({ project, role }) =>
+                project && (
+                    <a class="website__project" href={`/cases/${project.slug}/`} data-press>
+                        <img
+                            class="website__cover"
+                            src={previewUrl(project.image.src, 480)}
+                            alt=""
+                            width={project.image.width}
+                            height={project.image.height}
+                            loading="lazy"
+                        />
+                        <div>
+                            <h3 class="h4">{project.title.ru}</h3>
+                            <p class="website__description">{role}</p>
+                        </div>
+                    </a>
+                ),
+        )}
+        <a class="website__more link link--underlined" href="/cases/">
+            Все кейсы
+        </a>
+    </div>
+</section>

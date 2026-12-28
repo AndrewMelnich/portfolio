@@ -1,5 +1,5 @@
 ---
-import type { BreadcrumbList, CreativeWork, Person, WebSite, WithContext } from 'schema-dts';
+import type { BreadcrumbList, CreativeWork, Person, Service, WebSite, WithContext } from 'schema-dts';
 import type { AppLocale } from '@/shared/config';
 import type { PageMeta } from '@/shared/model';
 import JsonLd from './JsonLd.astro';
@@ -41,9 +41,20 @@ const breadcrumbs: WithContext<BreadcrumbList> = {
     '@type': 'BreadcrumbList',
     itemListElement: [
         { name: en ? 'Home' : 'Главная', item: home },
-        { name: en ? 'Cases' : 'Кейсы', item: new URL('cases/', home).href },
+        meta.serviceTitle
+            ? { name: meta.serviceTitle, item: url }
+            : { name: en ? 'Cases' : 'Кейсы', item: new URL('cases/', home).href },
         ...(meta.caseTitle ? [{ name: meta.caseTitle, item: url }] : []),
     ].map((entry, index) => ({ '@type': 'ListItem' as const, position: index + 1, ...entry })),
+};
+const service: WithContext<Service> = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: meta.serviceTitle,
+    description: meta.description,
+    provider: { '@id': person['@id'] },
+    url,
+    image,
 };
 const work: WithContext<CreativeWork> = {
     '@context': 'https://schema.org',
@@ -60,3 +71,4 @@ const work: WithContext<CreativeWork> = {
 <JsonLd data={person} />
 {url === home ? <JsonLd data={website} /> : <JsonLd data={breadcrumbs} />}
 {meta.caseTitle && <JsonLd data={work} />}
+{meta.serviceTitle && <JsonLd data={service} />}

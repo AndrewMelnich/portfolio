@@ -83,6 +83,11 @@ const copy = {
         <p class="about__text text-m" data-reveal="instant" data-reveal-delay="0.08">
             {tp(copy.text, locale)}
         </p>
+        {locale === 'ru' && (
+            <a class="about__service link link--underlined" href="/razrabotka-saytov-pod-klyuch/" data-press>
+                Разработка сайтов под ключ
+            </a>
+        )}
         <TechStack
             title={copy.techStack.title}
             items={copy.techStack.items}

@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Contact from './sections/Contact';
+import Hero from './sections/Hero';
+import Projects from './sections/Projects';
+import Services from './sections/Services';
+import Steps from './sections/Steps';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'div'> & RawProps;
+const { class: className, ...props } = Astro.props;
+---
+
+<div class:list={['website wrapper', className]} {...props}>
+    <Hero />
+    <Services />
+    <Projects />
+    <Steps />
+    <Contact />
+</div>
+
+<style lang="scss" is:global>
+    @use './WebsiteView';
+</style>

@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'section'> & RawProps;
+const { class: className, ...props } = Astro.props;
+const services = [
+    {
+        title: 'Лендинг',
+        price: '60 000',
+        text: 'Одна страница для конкретной задачи. Например, показать программу курса, познакомить с преподавателями и собрать заявки на обучение.',
+    },
+    {
+        title: 'Корпоративный сайт',
+        price: '120 000',
+        text: 'Разделы для разных посетителей. Покупатель подберёт продукт в каталоге, партнёр скачает документацию, кандидат откликнется на вакансию.',
+    },
+    {
+        title: 'Креативный сайт',
+        price: '200 000',
+        text: 'Для презентации продукта или события. Можно разобрать механизм на детали в 3D или провести посетителя по выставке с помощью прокрутки.',
+    },
+];
+---
+
+<section
+    class:list={['website__section', className]}
+    {...props}
+    id="prices"
+    data-key-visual-shape="/static/img/key-visual-calculator.jpg"
+>
+    <div class="website__content">
+        <h2 class="website__heading h2">Сколько стоит сайт</h2>
+        {services.map(({ title, price, text }) => (
+            <div class="website__item">
+                <div class="website__format">
+                    <h3 class="h4">{title}</h3>
+                    <span class="website__price">от {price} ₽</span>
+                </div>
+                <p class="website__description">{text}</p>
+            </div>
+        ))}
+        <p class="website__description website__note">
+            Сроки обсуждаем индивидуально. На стоимость влияют объём каталога, анимация и подключение внешних сервисов.
+        </p>
+    </div>
+</section>

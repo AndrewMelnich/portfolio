@@ -5,6 +5,7 @@ export type PageMeta = Partial<{
     description: string;
     ogImage: string;
     caseTitle: string;
+    serviceTitle: string;
 }>;
 
 export type AppBreadcrumbs = {

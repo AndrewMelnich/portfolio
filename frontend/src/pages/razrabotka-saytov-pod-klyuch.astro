@@ -1,0 +1,19 @@
+---
+import WebsiteView from '@/_pages/Website';
+import RootLayout from '@/app/layouts/RootLayout';
+import { getCommonPageProps } from '@/shared/api/get-common-page-props';
+
+const commonPageProps = await getCommonPageProps();
+const meta = {
+    ...commonPageProps.meta,
+    title: 'Заказать сайт под ключ от 60 000 ₽ — Андрей Мельниченко',
+    description:
+        'Разрабатываю лендинги, корпоративные сайты и проекты с 3D и анимацией. Беру на себя структуру, дизайн, разработку, SEO и запуск. Обсудить проект можно в Telegram или по почте.',
+    ogImage: '/og/cases.jpg',
+    serviceTitle: 'Разработка сайтов под ключ',
+};
+---
+
+<RootLayout htmlClass="website-page" meta={meta} hasTranslations={false}>
+    <WebsiteView />
+</RootLayout>

@@ -4,9 +4,9 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getNavItems, LOCALES, type AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 
-type Props = HTMLAttributes<'header'>;
+type Props = HTMLAttributes<'header'> & { hasTranslations: boolean };
 
-const { class: className, ...props } = Astro.props;
+const { class: className, hasTranslations, ...props } = Astro.props;
 const locale = Astro.currentLocale as AppLocale;
 const homeHref = getRelativeLocaleUrl(locale, '/');
 const currentPath = Astro.url.pathname;
@@ -107,38 +107,40 @@ const localeLabels: Record<AppLocale, string> = {
                     ))}
                 </ul>
             </nav>
-            <nav class="header__langs" aria-label={locale === 'en' ? 'Language' : 'Язык'}>
-                <ul class="header__langs-list list-unstyled">
-                    {LOCALES.map((item) => (
-                        <li>
-                            {item === locale ? (
-                                <span
-                                    class="header__link header__link--current label-m"
-                                    aria-current="true"
-                                    data-reveal="instant"
-                                    data-reveal-sticky
-                                    data-reveal-delay="0.12"
-                                >
-                                    {localeLabels[item]}
-                                </span>
-                            ) : (
-                                <a
-                                    class="header__link js-header-lang label-m"
-                                    href={localeHref(item)}
-                                    hreflang={item}
-                                    lang={item}
-                                    data-press
-                                    data-reveal="scatter-instant"
-                                    data-reveal-sticky
-                                    data-reveal-delay="0.12"
-                                >
-                                    {localeLabels[item]}
-                                </a>
-                            )}
-                        </li>
-                    ))}
-                </ul>
-            </nav>
+            {hasTranslations && (
+                <nav class="header__langs" aria-label={locale === 'en' ? 'Language' : 'Язык'}>
+                    <ul class="header__langs-list list-unstyled">
+                        {LOCALES.map((item) => (
+                            <li>
+                                {item === locale ? (
+                                    <span
+                                        class="header__link header__link--current label-m"
+                                        aria-current="true"
+                                        data-reveal="instant"
+                                        data-reveal-sticky
+                                        data-reveal-delay="0.12"
+                                    >
+                                        {localeLabels[item]}
+                                    </span>
+                                ) : (
+                                    <a
+                                        class="header__link js-header-lang label-m"
+                                        href={localeHref(item)}
+                                        hreflang={item}
+                                        lang={item}
+                                        data-press
+                                        data-reveal="scatter-instant"
+                                        data-reveal-sticky
+                                        data-reveal-delay="0.12"
+                                    >
+                                        {localeLabels[item]}
+                                    </a>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            )}
             <button
                 type="button"
                 class="header__burger js-header-burger"

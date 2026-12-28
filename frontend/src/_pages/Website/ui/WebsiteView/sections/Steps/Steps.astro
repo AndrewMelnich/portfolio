@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'section'> & RawProps;
+const { class: className, ...props } = Astro.props;
+---
+
+<section
+    class:list={['website__section', className]}
+    {...props}
+    data-key-visual-shape="/static/img/key-visual-roadmap.jpg"
+>
+    <div class="website__content">
+        <h2 class="website__heading h2">Как проходит работа</h2>
+        <ol class="website__steps">
+            <li class="website__step">
+                <h3 class="h4">Обсуждаем задачу</h3>
+                <p class="website__description">
+                    Расскажите, кто приходит к вам и о чём чаще всего спрашивает. Вместе решим, что показать на сайте.
+                    Согласуем стоимость и сроки.
+                </p>
+            </li>
+            <li class="website__step">
+                <h3 class="h4">Собираем страницы</h3>
+                <p class="website__description">
+                    Я покажу схему сайта и подскажу, какие материалы нужны для каждого раздела. По вашим текстам и
+                    фотографиям подготовлю макеты.
+                </p>
+            </li>
+            <li class="website__step">
+                <h3 class="h4">Проверяем и запускаем</h3>
+                <p class="website__description">
+                    Сверстаю страницы, подключу формы, настрою SEO. До публикации дам ссылку на рабочую версию. После
+                    запуска помогу с обновлениями.
+                </p>
+            </li>
+        </ol>
+    </div>
+</section>

@@ -17,10 +17,11 @@ type Props = {
     htmlClass?: string;
     meta: PageMeta;
     withKeyVisual?: boolean;
+    hasTranslations?: boolean;
 };
 
 const locale = Astro.currentLocale as AppLocale;
-const { htmlClass, meta, withKeyVisual = true } = Astro.props;
+const { htmlClass, meta, withKeyVisual = true, hasTranslations = true } = Astro.props;
 const showKeyVisual = withKeyVisual;
 const { pathname } = Astro.url;
 
@@ -38,6 +39,8 @@ const canonical = getLocalizedUrl(locale);
 const home = new URL(locale === DEFAULT_LOCALE ? '/' : `/${locale}/`, PUBLIC_HOST || Astro.url).href;
 const image = new URL(meta.ogImage ?? '/og/home.jpg', PUBLIC_HOST || Astro.url).href;
 const isError = htmlClass === 'error-page';
+const indexable = PUBLIC_HOST && !isError;
+const description = meta.description ?? meta.title;
 
 const noJsScript = "document.documentElement.classList.replace('no-js', 'js');";
 const speculationRules = JSON.stringify({
@@ -83,13 +86,13 @@ const speculationRules = JSON.stringify({
         <meta charset="utf-8" />
         <title>{meta.title}</title>
         <meta name="viewport" content="width=device-width, viewport-fit=cover" />
-        <meta name="description" content={meta.description ?? meta.title} />
+        <meta name="description" content={description} />
 
-        {PUBLIC_HOST && !isError && <meta property="og:url" content={canonical} />}
+        {indexable && <meta property="og:url" content={canonical} />}
         <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'ru_RU'} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={meta.title} />
-        <meta property="og:description" content={meta.description ?? meta.title} />
+        <meta property="og:description" content={description} />
         <meta property="og:image" content={image} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -98,7 +101,7 @@ const speculationRules = JSON.stringify({
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={image} />
         <meta name="twitter:title" content={meta.title} />
-        <meta name="twitter:description" content={meta.description ?? meta.title} />
+        <meta name="twitter:description" content={description} />
 
         <link rel="icon" type="image/png" href={WEBSITE_METADATA.icons.any192} sizes="192x192" />
         <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -108,11 +111,11 @@ const speculationRules = JSON.stringify({
         <meta name="theme-color" content={WEBSITE_METADATA.themeColor} />
 
         {isError && <meta name="robots" content="noindex" />}
-        {PUBLIC_HOST && !isError && (
+        {indexable && (
             <>
                 <link rel="canonical" href={canonical} />
                 <PortfolioSeo locale={locale} home={home} url={canonical} image={image} meta={meta} />
-                {LOCALES.length > 1 && (
+                {hasTranslations && LOCALES.length > 1 && (
                     <>
                         {LOCALES.map((l) => (
                             <link rel="alternate" hreflang={l} href={getLocalizedUrl(l)} />
@@ -142,7 +145,9 @@ const speculationRules = JSON.stringify({
     <body>
         <SkipLink />
         {showKeyVisual && <KeyVisual transition:persist="key-visual" />}
-        {!htmlClass?.includes('error-page') && <Header transition:persist={`site-header-${locale}`} />}
+        {!htmlClass?.includes('error-page') && (
+            <Header hasTranslations={hasTranslations} transition:persist={`site-header-${locale}-${hasTranslations}`} />
+        )}
         <main id="main" class="main" tabindex="-1">
             <slot />
         </main>

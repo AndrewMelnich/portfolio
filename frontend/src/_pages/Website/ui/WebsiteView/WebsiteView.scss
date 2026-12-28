@@ -1,0 +1,214 @@
+@use 'app/css/utils/mixins' as *;
+@use 'app/css/base/variables' as *;
+
+.website-page .key-visual {
+    --kv-fit-frame-inline: 0.5;
+    --kv-fit-bleed: 1;
+}
+
+.website__visual {
+    position: absolute;
+    top: 0;
+    height: 100svh;
+    pointer-events: none;
+}
+
+.website {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+}
+
+.website__hero,
+.website__section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100svh;
+    padding-block: max(100px, 12svh);
+}
+
+.website__hero {
+    justify-content: flex-end;
+    padding-bottom: 14svh;
+}
+
+.website__title {
+    font-size: clamp(48px, 6.3vw, 130px);
+    letter-spacing: -0.055em;
+    line-height: 0.99;
+    font-weight: 400;
+}
+
+.website__intro {
+    max-width: min(44vw, 44ch);
+    margin-top: 28px;
+    font-size: clamp(17px, 1.42vw, 25px);
+    letter-spacing: -0.012em;
+    line-height: 1.42;
+    color: rgb(255 255 255 / 72%);
+}
+
+.website__actions,
+.website__channels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 32px;
+    margin-top: 32px;
+
+    .website__link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}
+
+.website__actions {
+    font-size: clamp(18px, 1.5vw, 26px);
+    letter-spacing: -0.025em;
+}
+
+.website__content {
+    width: min(49%, 680px);
+
+    .website__description {
+        color: rgb(255 255 255 / 68%);
+        margin-top: 10px;
+        max-width: 54ch;
+    }
+
+    .website__heading {
+        margin-bottom: 44px;
+    }
+}
+
+.website__item,
+.website__step {
+    margin-bottom: 36px;
+}
+
+.website__format {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+
+    .website__price {
+        white-space: nowrap;
+        font-size: clamp(18px, 1.45vw, 26px);
+        letter-spacing: -0.03em;
+    }
+}
+
+.website__note {
+    padding-top: 20px;
+    border-top: 1px solid rgb(255 255 255 / 24%);
+}
+
+.website__project {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(16px, 2vw, 36px);
+    margin-bottom: 32px;
+
+    .website__cover {
+        width: 33%;
+        height: auto;
+        flex-shrink: 0;
+    }
+
+    @include hover {
+        color: $neon;
+    }
+}
+
+.website__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.website__steps {
+    list-style: decimal-leading-zero;
+    padding-left: 2.4em;
+
+    .website__step {
+        padding-left: 0.6em;
+
+        &::marker {
+            color: rgb(255 255 255 / 62%);
+            font-variant-numeric: tabular-nums;
+        }
+    }
+}
+
+.website__channels {
+    flex-direction: column;
+    align-items: flex-start;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+    .website-page .key-visual {
+        --kv-fit-frame-block: 0.4;
+        --kv-fit-frame-aspect: 1;
+    }
+
+    .website__visual {
+        height: 52svh;
+    }
+
+    .website__hero {
+        padding-top: 46svh;
+        padding-bottom: 8svh;
+    }
+
+    .website__intro {
+        max-width: 42ch;
+        margin-top: 20px;
+    }
+
+    .website__section {
+        padding-block: 46svh 6svh;
+    }
+
+    .website__opening,
+    .website__content {
+        width: 100%;
+        background: rgb(6 6 6 / 92%);
+        box-shadow: 0 0 32px 22px rgb(6 6 6 / 92%);
+    }
+}
+
+@include mobile {
+    .website__title {
+        font-size: clamp(36px, 11.1vw, 76px);
+    }
+
+    .website__actions {
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .website__content {
+        .website__heading {
+            margin-bottom: 32px;
+        }
+    }
+
+    .website__format {
+        flex-direction: column;
+    }
+
+    .website__project {
+        flex-direction: column;
+        gap: 12px;
+
+        .website__cover {
+            width: 100%;
+        }
+    }
+}

@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { SOCIALS } from '@/shared/config';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'section'> & RawProps;
+const { class: className, ...props } = Astro.props;
+const telegram = SOCIALS.find((item) => item.id === 'telegram');
+---
+
+<section
+    class:list={['website__section', className]}
+    {...props}
+    data-key-visual-shape="/static/img/key-visual-letter.jpg"
+    id="discuss"
+    tabindex="-1"
+>
+    <div class="website__content">
+        <h2 class="h2">Обсудить проект</h2>
+        <p class="website__intro">
+            Чтобы заказать сайт под ключ, напишите, чем вы занимаетесь и когда хотите запуститься. Если сайт уже есть,
+            пришлите ссылку.
+        </p>
+        <div class="website__channels text-xl">
+            {telegram && (
+                <a
+                    class="website__link link link--underlined"
+                    href={telegram.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-press
+                >
+                    Telegram
+                </a>
+            )}
+            <a class="website__link link link--underlined" href="mailto:andrew.melnich@yandex.ru" data-press>
+                andrew.melnich@yandex.ru
+            </a>
+        </div>
+    </div>
+</section>
