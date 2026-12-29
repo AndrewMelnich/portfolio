@@ -158,18 +158,13 @@ export function packLinkKey(i: number, j: number) {
     return i < j ? i * 65536 + j : j * 65536 + i;
 }
 
-function separatedInDepth(a: Particle, b: Particle) {
-    return a.model && Math.abs(a.depth - b.depth) > 0.064;
-}
-
 function linkTargetAlpha(a: Particle, b: Particle, linkDistance: number) {
-    if (separatedInDepth(a, b)) return 0;
     const squared = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
 
     if (squared > linkDistance * linkDistance) return 0;
     const dist = Math.sqrt(squared);
 
-    if (dist < 0.5) {
+    if (dist > linkDistance || dist < 0.5) {
         return 0;
     }
 

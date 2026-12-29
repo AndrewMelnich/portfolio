@@ -135,17 +135,12 @@ export class Flow {
     private goal = { x: 0, y: 0 };
     private clickStart = -Infinity;
     private clickBurst = 0;
-    get hoverPoint() {
-        return this.target === OFFSCREEN ? null : this.cursor;
-    }
     input(pointer: Point | null, tilt: Point) {
         this.target = pointer ?? OFFSCREEN;
         this.goal = tilt;
     }
     tap(point: Point, particles: Particle[], radius: number, now = performance.now()) {
-        for (const p of particles) {
-            if (!p.model) applyClickImpulse(p, point.x, point.y, radius);
-        }
+        for (const p of particles) applyClickImpulse(p, point.x, point.y, radius);
         this.clickStart = now;
     }
     step(now: number, delta: number) {
@@ -166,7 +161,7 @@ export class Flow {
         p.x = x + this.tilt.x * shift;
         p.y = y + this.tilt.y * shift;
 
-        if (!p.model && this.cursor.x > -radius) pushFromPointer(p, x, y, this.cursor, radius);
+        if (this.cursor.x > -radius) pushFromPointer(p, x, y, this.cursor, radius);
 
         p.x += p.burstX * burst + p.impulseX * this.clickBurst;
         p.y += p.burstY * burst + p.impulseY * this.clickBurst;
