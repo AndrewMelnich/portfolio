@@ -34,15 +34,15 @@ const quantityFields = [
         minus: copy('Убрать блок', 'Remove a section'),
         plus: copy('Добавить блок', 'Add a section'),
         hint: copy(
-            `Считайте только содержательные секции. С шестого блока — ещё ${formatPrice(extraBlockPrice)} за вёрстку каждого.`,
-            `Count content sections only. Each section after the first five adds ${formatPrice(extraBlockPrice)}.`,
+            `Считайте только содержательные секции. С шестого блока — ещё ${formatPrice(extraBlockPrice, en)} за вёрстку каждого.`,
+            `Count content sections only. Each section after the first five adds ${formatPrice(extraBlockPrice, en)}.`,
         ),
     },
     ...offers.slice(1, 3).map(({ included }) => ({
         ...pages,
         hint: copy(
             `Страниц в базовой цене — ${included}. За каждую следующую — ${priceFrom(extraPagePrice, false)}.`,
-            `Pages included in the base price: ${included}. Each additional page starts at ${formatPrice(extraPagePrice)}.`,
+            `Pages included in the base price: ${included}. Each additional page starts at ${formatPrice(extraPagePrice, en)}.`,
         ),
     })),
     {
@@ -51,7 +51,7 @@ const quantityFields = [
         plus: copy('Добавить экран', 'Add a screen'),
         hint: copy(
             `Два экрана включены. Каждый следующий — ${priceFrom(extraScreenPrice, false)}.`,
-            `Two screens are included. Each additional screen starts at ${formatPrice(extraScreenPrice)}.`,
+            `Two screens are included. Each additional screen starts at ${formatPrice(extraScreenPrice, en)}.`,
         ),
     },
 ].map((field, index) => ({ ...field, included: offers[index]!.included }));
@@ -205,7 +205,7 @@ const quantityFields = [
                 <p class="quote__text text-s">
                     {copy(
                         `Если нужен новый домен, его подключение стоит ${priceFrom(infrastructure[0]!.price, false)}. Настройка сервера для панели управления стоит ${priceFrom(infrastructure[1]!.price, false)}. Регистрацию домена и хостинг вы оплачиваете отдельно.`,
-                        `Domain setup starts at ${formatPrice(infrastructure[0]!.price)} and server setup for the admin panel starts at ${formatPrice(infrastructure[1]!.price)}. Domain registration and hosting are separate.`,
+                        `Domain setup starts at ${formatPrice(infrastructure[0]!.price, en)} and server setup for the admin panel starts at ${formatPrice(infrastructure[1]!.price, en)}. Domain registration and hosting are separate.`,
                     )}
                 </p>
             </div>

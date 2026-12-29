@@ -237,3 +237,21 @@ test('offers Telegram Mini Apps alongside websites in pricing, services and the 
         await page.keyboard.press('Escape');
     }
 });
+
+test('shows rounded dollar prices in the English estimate and Telegram draft', async ({ page }) => {
+    await openRoute(page, '/en/razrabotka-saytov-pod-klyuch/');
+    await expect(page).toHaveTitle(/from \$730/);
+    await expect(page.locator('body')).not.toContainText('₽');
+    await page.getByRole('button', { name: 'Get an estimate' }).click();
+    const dialog = page.getByRole('dialog');
+
+    await dialog.getByRole('button', { name: 'Next' }).click();
+    await expect(dialog.getByLabel('Estimated cost')).toHaveText('From $730');
+    await dialog.getByRole('button', { name: 'Add a section' }).click();
+    await expect(dialog.getByLabel('Estimated cost')).toHaveText('From $760');
+    await dialog.getByRole('button', { name: 'Show estimate' }).click();
+    const draft = new URL(await openTelegramDraft(page)).searchParams.get('text');
+
+    expect(draft).toContain('Total — From $760');
+    expect(draft).not.toContain('₽');
+});

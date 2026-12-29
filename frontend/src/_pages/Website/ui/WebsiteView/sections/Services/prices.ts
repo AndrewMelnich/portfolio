@@ -1,8 +1,11 @@
 const rubles = new Intl.NumberFormat('ru-RU');
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const rublesPerDollar = 81.9726;
 
-export const formatPrice = (amount: number) => rubles.format(amount) + ' ₽';
+export const formatPrice = (amount: number, en: boolean) =>
+    en ? dollars.format(Math.round(amount / rublesPerDollar / 10) * 10) : rubles.format(amount) + ' ₽';
 
-export const priceFrom = (amount: number, en: boolean) => (en ? 'From ' : 'от ') + formatPrice(amount);
+export const priceFrom = (amount: number, en: boolean) => (en ? 'From ' : 'от ') + formatPrice(amount, en);
 
 type PriceLine = { label: string; price: number };
 type Extra = PriceLine & { perBlock?: number };
