@@ -1,5 +1,9 @@
-import { estimate, examples, infrastructure, offers, priceFrom } from './prices';
+import { track, watchPrices } from '../../analytics';
+import { duration, estimate, examples, infrastructure, offers, priceFrom } from './prices';
 import { translateOffer } from './translations';
+
+const drafts = new Map<string, { step: number; fields: FormData }>();
+let lastDraft = 'default';
 
 function initCalculator(dialog: HTMLDialogElement) {
     const en = document.documentElement.lang === 'en';
@@ -60,9 +64,12 @@ function initCalculator(dialog: HTMLDialogElement) {
     const kinds = [...dialog.querySelectorAll<HTMLInputElement>('[name="kind"]')];
     const back = find('[data-back]');
     const next = find('[data-next]');
-    const telegram = find<HTMLAnchorElement>('[data-telegram]');
-    const email = find<HTMLAnchorElement>('[data-email]');
-    const comment = find<HTMLTextAreaElement>('textarea');
+    const telegram = find<HTMLButtonElement>('[data-telegram]');
+    const email = find<HTMLButtonElement>('[data-email]');
+    const comment = find<HTMLTextAreaElement>('[data-notes]');
+    const manualCopy = find<HTMLTextAreaElement>('[data-manual-copy]');
+    const copyStatus = find('[data-copy-status]');
+    let draft = '';
     const adminInput = find<HTMLInputElement>('[name="admin"]');
     const hosting = infrastructure.map((item) => ({
         ...item,
@@ -73,7 +80,30 @@ function initCalculator(dialog: HTMLDialogElement) {
         no: copy('нет', 'needed'),
         unknown: copy('уточнить', 'to be confirmed'),
     };
+    let current = lastDraft;
     let step = 0;
+
+    function save() {
+        drafts.set(current, { step, fields: new FormData(form) });
+    }
+    function restore(key: string) {
+        current = key;
+        form.reset();
+        const saved = drafts.get(key);
+
+        step = saved?.step ?? 0;
+
+        if (!saved) return;
+        form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]').forEach((input) => {
+            if (input instanceof HTMLInputElement && ['checkbox', 'radio'].includes(input.type)) {
+                input.checked = saved.fields.getAll(input.name).includes(input.value);
+            } else {
+                input.value = String(saved.fields.get(input.name) ?? input.value);
+            }
+        });
+    }
+    restore(current);
+    document.addEventListener('astro:before-swap', save, { once: true });
     const counters = [...dialog.querySelectorAll<HTMLElement>('[data-count]')].map((container) => ({
         container,
         input: container.querySelector<HTMLInputElement>('input')!,
@@ -104,6 +134,7 @@ function initCalculator(dialog: HTMLDialogElement) {
         find('[data-included]').textContent = t(offer.includes);
         updateCounters(kind);
         setText(amount, priceFrom(total, en));
+        setText(find('[data-duration]'), duration(offer, en));
 
         if (step !== 2) return;
 
@@ -122,18 +153,30 @@ function initCalculator(dialog: HTMLDialogElement) {
         const details = (admin ? hosting : hosting.slice(0, 1)).map(
             ({ label, input }) => t(label) + ' — ' + answers[input.value],
         );
-        const message = [
+
+        draft = [
             copy('Здравствуйте! Хочу обсудить проект.', 'Hi Andrew, I’d like to discuss a project.'),
             scope,
+            copy('Ориентировочный срок — ', 'Estimated time — ') + duration(offer, en),
             ...summary,
             ...details,
             copy('Итого — ', 'Total — ') + priceFrom(total, en),
             comment.value.trim(),
         ].join('\n');
-        const text = encodeURIComponent(message);
-
-        telegram.href = telegram.dataset.href + '?text=' + text;
-        email.href = 'mailto:andrew.melnich@yandex.ru?subject=' + encodeURIComponent(t(offer.title)) + '&body=' + text;
+        copyStatus.textContent = '';
+        manualCopy.hidden = true;
+        telegram.onclick = () => {
+            track('contact_telegram', offer.title);
+            window.open(telegram.dataset.href + '?text=' + encodeURIComponent(draft), '_blank', 'noopener,noreferrer');
+        };
+        email.onclick = () => {
+            track('contact_email', offer.title);
+            window.location.href =
+                'mailto:andrew.melnich@yandex.ru?subject=' +
+                encodeURIComponent(t(offer.title)) +
+                '&body=' +
+                encodeURIComponent(draft);
+        };
         const scopeLine = [scope, ...details].join(' · ');
         const summaryKey = JSON.stringify([scopeLine, summary]);
 
@@ -159,11 +202,12 @@ function initCalculator(dialog: HTMLDialogElement) {
 
     function renderStep(index: number) {
         step = index;
+
         stages.forEach((el, i) => {
             el.hidden = i !== step;
         });
-        find('[data-progress]').textContent = en ? `Step ${step + 1} of 3` : 'Шаг ' + (step + 1) + ' из 3';
-        back.hidden = !step;
+        find('[data-progress]').textContent = en ? `Step ${step + 1} of 3` : `Шаг ${step + 1} из 3`;
+        back.hidden = step === 0;
         next.hidden = step === 2;
         setText(next, step ? summaryLabel : nextLabel);
         email.hidden = telegram.hidden = step !== 2;
@@ -186,21 +230,62 @@ function initCalculator(dialog: HTMLDialogElement) {
         if (previousHeight && !reducedMotion.matches) animateStep(previousHeight);
     }
 
-    document.querySelectorAll<HTMLElement>('[data-estimate],[data-example]').forEach((button) => {
+    find('[data-copy]').onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(draft);
+            copyStatus.textContent = copy('Скопировано', 'Copied');
+            track('estimate_copy');
+        } catch {
+            manualCopy.value = draft;
+            manualCopy.hidden = false;
+            manualCopy.select();
+            copyStatus.textContent = copy('Скопируйте выделенный текст', 'Copy the selected text');
+        }
+    };
+
+    function openDraft(key = lastDraft) {
+        lastDraft = key;
+        track('estimate_open');
+
+        if (key === current) return;
+        save();
+        restore(key);
+    }
+
+    document.querySelectorAll<HTMLElement>('[data-estimate]').forEach((button) => {
         button.onclick = () => {
-            form.reset();
-            const example = examples[Number(button.dataset.example)];
+            openDraft();
+            show(step);
+        };
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-example],[data-format]').forEach((button) => {
+        const example = examples[Number(button.dataset.example)];
+        const kind = example?.offer ?? Number(button.dataset.format);
+        const key = (example ? 'example-' : 'format-') + kind;
+
+        button.onclick = () => {
+            openDraft(key);
+
+            if (step > 0 && kinds[kind]!.checked) {
+                show(step);
+
+                return;
+            }
+
+            track('service_selected', offers[kind]!.title);
 
             if (example) {
                 adminInput.checked = example.admin;
-                kinds[example.offer]!.checked = true;
-                groups[example.offer]!.querySelectorAll<HTMLInputElement>('input').forEach((input, index) => {
+                groups[kind]!.querySelectorAll<HTMLInputElement>('input').forEach((input, index) => {
                     input.checked = example.selected.includes(index);
                 });
             }
-            show(example ? 1 : 0);
+            kinds[kind]!.checked = true;
+            show(1);
         };
     });
+
     function quantity(kind: number) {
         return count(counters[kind]?.input.valueAsNumber ?? 1);
     }
@@ -265,7 +350,18 @@ function initCalculator(dialog: HTMLDialogElement) {
 
     form.oninput = update;
     next.onclick = (event) => {
-        if (event.detail < 2) changeStep(step + 1);
+        if (event.detail >= 2 || stepExit) return;
+
+        const kind = kinds.findIndex((input) => input.checked);
+
+        if (!step) {
+            lastDraft = 'default';
+            current = lastDraft;
+            track('service_selected', offers[kind]!.title);
+        } else {
+            track('estimate_ready', offers[kind]!.title);
+        }
+        changeStep(step + 1);
     };
     back.onclick = (event) => {
         if (event.detail < 2) changeStep(step - 1);
@@ -306,6 +402,19 @@ function boot() {
     form.method = 'dialog';
     form.hidden = false;
     initCalculator(dialog);
+    watchPrices(document.querySelector<HTMLElement>('#prices h2')!);
+}
+document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('[data-website] a');
+
+    if (link) trackContact(link);
+});
+
+function trackContact(link: HTMLAnchorElement) {
+    if (link.protocol === 'mailto:') track('contact_email');
+
+    if (link.hostname === 't.me') track('contact_telegram');
 }
 document.addEventListener('astro:page-load', boot);
 boot();

@@ -114,6 +114,17 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
             </p>
         )}
 
+        {!item.tags.includes('Telegram Mini App') && (
+            <p class="case-view__cta-wrap" data-reveal>
+                <a
+                    class="case-view__cta text-m link link--underlined"
+                    href={getRelativeLocaleUrl(locale, '/razrabotka-saytov-pod-klyuch/') + '#prices'}
+                    data-press
+                >
+                    {locale === 'en' ? 'Website pricing' : 'Сколько стоит разработка сайта'}
+                </a>
+            </p>
+        )}
         <p class="case-view__cta-wrap" data-reveal>
             <a
                 class="case-view__cta text-m link link--underlined"

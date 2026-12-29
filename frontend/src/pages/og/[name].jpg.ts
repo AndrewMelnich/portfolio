@@ -11,6 +11,14 @@ export function getStaticPaths() {
     return [
         { params: { name: 'home' }, props: { sources: ['/static/img/key-visual-hero.jpg'] } },
         { params: { name: 'cases' }, props: { sources: covers } },
+        {
+            params: { name: 'website' },
+            props: {
+                sources: ['mooncat', 'composit', 'artlife', 'tnf'].map(
+                    (slug) => CASES.find((item) => item.slug === slug)!.image!.src,
+                ),
+            },
+        },
         ...CASES.flatMap(({ slug, image }) =>
             image ? [{ params: { name: slug }, props: { sources: [image.src] } }] : [],
         ),

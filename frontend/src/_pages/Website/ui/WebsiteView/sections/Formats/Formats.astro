@@ -1,0 +1,81 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { duration, offers, priceFrom } from '../Services/prices';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'section'> & RawProps;
+const { class: className, ...props } = Astro.props;
+const en = Astro.currentLocale === 'en';
+const formats = en
+    ? [
+          [
+              'Landing page',
+              'For a course or a single service, one page can show the work, explain the price and let visitors sign up.',
+          ],
+          [
+              'Company website',
+              'Give each service its own page so you can send clients a direct link. I can add a product catalogue and an admin panel for updating prices.',
+          ],
+          [
+              'Animated and 3D websites',
+              'For a product launch or an event, visitors can rotate a model or explore the venue. The base price includes animation. Interactive 3D is extra.',
+          ],
+          [
+              'Telegram Mini App',
+              'Customers can browse a catalogue, book an appointment or place an order right in Telegram. They don’t need to install another app.',
+          ],
+      ]
+    : [
+          [
+              'Лендинг',
+              'Если вы набираете группу на курс, на одной странице можно показать программу, познакомить с преподавателем и собрать заявки. Добавлю форму записи.',
+          ],
+          [
+              'Корпоративный сайт',
+              'Для каждой услуги сделаю отдельную страницу, чтобы вы могли отправить клиенту ссылку именно на то, что его интересует. При необходимости добавлю каталог и панель управления.',
+          ],
+          [
+              'Сайт с анимацией и 3D',
+              'Посетитель сможет повернуть товар и рассмотреть его со всех сторон или пройтись по будущей квартире. В базовую цену входит анимация. Интерактивная 3D-сцена оплачивается отдельно.',
+          ],
+          [
+              'Мини-приложение в Telegram',
+              'Клиенты смогут выбрать товар, оформить заказ или записаться на услугу прямо в Telegram. Устанавливать отдельное приложение не придётся.',
+          ],
+      ];
+---
+
+<section
+    class:list={['website__section', className]}
+    {...props}
+    data-key-visual-shape="/static/img/key-visual-hero.jpg"
+>
+    <div class="website__content">
+        <h2 class="website__heading h2">{en ? 'What I build' : 'Что я разрабатываю'}</h2>
+        {formats.map(([title, description], index) => (
+            <div class="website__item">
+                <h3 class="h4">{title}</h3>
+                <p class="website__description text-m text-description">{description}</p>
+                <button
+                    type="button"
+                    data-format={index}
+                    class="website__estimate link link--underlined text-m"
+                    data-press
+                >
+                    {en ? 'Estimate' : 'Рассчитать'} · {priceFrom(offers[index]!.price, en)} ·{' '}
+                    {duration(offers[index]!, en)}
+                    <span class="visually-hidden">{title}</span>
+                </button>
+            </div>
+        ))}
+        <h3 class="h4">{en ? 'Already have a Figma design?' : 'Уже есть макет в Figma?'}</h3>
+        <p class="website__description text-m text-description">
+            {en
+                ? 'Send the link and I’ll quote for responsive development and launch.'
+                : 'Пришлите ссылку. Я посмотрю макет и оценю вёрстку, адаптацию под телефоны и запуск.'}
+        </p>
+        <a class="website__estimate link link--underlined text-m" href="#discuss" data-press>
+            {en ? 'Discuss development' : 'Обсудить вёрстку'}
+        </a>
+    </div>
+</section>

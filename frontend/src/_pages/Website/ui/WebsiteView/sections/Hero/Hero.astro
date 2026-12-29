@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { duration, offers, priceFrom } from '../Services/prices';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
@@ -16,18 +17,18 @@ const { class: className, ...props } = Astro.props;
         </h1>
         <p class="website__intro text-lead-l text-intro">
             {en
-                ? 'I’m Andrew Melnichenko. Tell me about your business and send me your content. I’ll plan the site, design the pages, write the code and launch it.'
-                : 'Делаю лендинги и корпоративные сайты. Сам готовлю дизайн и пишу код. Если у вас уже есть макет, соберу сайт по нему. Цену и сроки согласуем до начала работы.'}
+                ? 'I design and build landing pages and company websites. You’ll work directly with me, from the first sketch to launch.'
+                : 'Делаю сайты для бизнеса. Вы общаетесь со мной напрямую. Я сам готовлю дизайн, пишу код и запускаю сайт.'}
         </p>
         <div class="website__actions text-lead">
-            <button type="button" class="action-button" data-estimate data-press>
-                {en ? 'Get an estimate' : 'Рассчитать стоимость'}
-            </button>
             <a class="website__link link link--underlined" href="#discuss" data-press>
                 {en ? 'Discuss a project' : 'Обсудить проект'}
             </a>
             <a class="website__link link text-intro" href="#prices" data-press>
-                {en ? 'From ₽60,000' : 'от 60 000 ₽'}
+                {priceFrom(offers[0]!.price, en)} · {duration(offers[0]!, en)}
+            </a>
+            <a class="website__link link link--underlined" href="#projects" data-press>
+                {en ? 'View work' : 'Посмотреть работы'}
             </a>
         </div>
     </div>

@@ -59,12 +59,12 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 - `$CTRL browser --viewport 1440 goto /cases/` → HTTP 200.
 - `$CTRL browser snapshot --aria` → «Все» selected, groups visible in `main`, Telegram Mini Apps last.
 - Select radio «Mini-app Telegram» → SOMA and Тренлог are visible. Select radio «Все» → the full catalog returns.
-- Select radio «Полная реализация» → three websites followed by a separate Telegram group with SOMA and Тренлог. Open «TNF», then switch gallery slides using «Следующий слайд».
+- Select radio «Полная реализация» → four websites followed by a separate Telegram group with SOMA and Тренлог. Open «TNF», then switch gallery slides using «Следующий слайд».
 - Select radio «Ключевая реализация» → only the five websites in that group are visible.
 - Repeat the Telegram filter on `/en/cases/` at mobile width and open Trenlog.
 
 ### Website development
 
 - `goto /` → `click --role link --name "Разработка сайтов под ключ"` → heading "Разработка сайтов под ключ".
-- `click --role link --name "от 60 000 ₽"` → heading "Сколько стоит сайт". Scroll to "Примеры работ", open TNF and go back.
+- `click --role link --name "от 60 000 ₽"` → heading "Сколько стоит сделать сайт?". Scroll to "Примеры работ", open TNF and go back.
 - `goto /razrabotka-saytov-pod-klyuch/` → `click --role link --name "Обсудить проект"` → Telegram and andrew.melnich@yandex.ru.

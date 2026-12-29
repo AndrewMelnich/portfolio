@@ -2,6 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import { SOCIALS } from '@/shared/config';
 import {
+    duration,
     estimate,
     examples,
     extraBlockPrice,
@@ -74,7 +75,9 @@ const quantityFields = [
             <button type="button" class="quote__example text-l" data-example={index}>
                 <span class="quote__label">
                     {translateOffer(item.title, en)}
-                    <small class="quote__hint text-s">{translateOffer(item.description, en)}</small>
+                    <small class="quote__hint text-s">
+                        {translateOffer(item.description, en)} · {duration(offers[item.offer]!, en)}
+                    </small>
                 </span>
                 <span class="quote__label">
                     {priceFrom(
@@ -84,9 +87,22 @@ const quantityFields = [
                 </span>
             </button>
         ))}
-        <button type="button" class="quote__estimate action-button text-lead" data-estimate data-press>
-            {copy('Рассчитать стоимость', 'Get an estimate')}
-        </button>
+        <div class="website__actions text-lead">
+            <button type="button" class="action-button" data-estimate data-press>
+                {copy('Рассчитать стоимость', 'Get an estimate')}
+            </button>
+            {telegram && (
+                <a
+                    href={telegram.href}
+                    class="link link--underlined"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-press
+                >
+                    {copy('Уточнить цену в Telegram', 'Ask about pricing on Telegram')}
+                </a>
+            )}
+        </div>
     </div>
     <form class="quote__form text-m" id="quote-form" hidden>
         <div class="quote__head text-s">
@@ -100,11 +116,11 @@ const quantityFields = [
                 {copy('Что нужно сделать?', 'What do you need?')}
             </h3>
             <div data-stage>
-                {offers.map(({ title, price }, index) => (
+                {offers.map((offer, index) => (
                     <label class="quote__row">
                         <input class="quote__input" type="radio" name="kind" value={index} checked={index === 0} />
-                        <span class="quote__label">{translateOffer(title, en)}</span>
-                        <small class="quote__hint text-s">{priceFrom(price, en)}</small>
+                        <span class="quote__label">{translateOffer(offer.title, en)}</span>
+                        <small class="quote__hint text-s">{priceFrom(offer.price, en)}</small>
                     </label>
                 ))}
             </div>
@@ -122,6 +138,7 @@ const quantityFields = [
                             <input
                                 class="quote__quantity"
                                 id={'quote-count-' + index}
+                                name={'quantity-' + index}
                                 type="number"
                                 inputmode="numeric"
                                 min="1"
@@ -140,11 +157,11 @@ const quantityFields = [
                     </div>
                 ))}
                 <h4 class="quote__subtitle h5">{copy('Что добавить?', 'What would you like to add?')}</h4>
-                {offers.map(({ extras }) => (
+                {offers.map(({ extras }, kind) => (
                     <div data-options hidden>
                         {extras.map(({ label }, index) => (
                             <label class="quote__row">
-                                <input class="quote__input" type="checkbox" value={index} />
+                                <input class="quote__input" type="checkbox" name={'option-' + kind} value={index} />
                                 <span class="quote__label">{translateOffer(label, en)}</span>
                                 <small class="quote__hint text-s" data-price></small>
                             </label>
@@ -179,13 +196,24 @@ const quantityFields = [
                 })}
                 <p class="quote__text text-s">
                     {copy(
-                        'Добавлю подключение домена и настройку сервера, если они нужны. Регистрация домена и тариф хостинга оплачиваются отдельно.',
-                        'I’ll add domain and server setup if needed. Domain registration and hosting fees are billed separately.',
+                        `Если нужен новый домен, его подключение стоит ${priceFrom(infrastructure[0]!.price, false)}. Настройка сервера для панели управления стоит ${priceFrom(infrastructure[1]!.price, false)}. Регистрацию домена и хостинг вы оплачиваете отдельно.`,
+                        `Domain setup starts at ${formatPrice(infrastructure[0]!.price)} and server setup for the admin panel starts at ${formatPrice(infrastructure[1]!.price)}. Domain registration and hosting are separate.`,
                     )}
                 </p>
             </div>
             <div data-stage hidden>
                 <div class="text-s" data-items></div>
+                <button type="button" class="website__estimate link link--underlined text-m" data-copy>
+                    {copy('Скопировать расчёт', 'Copy estimate')}
+                </button>
+                <output class="text-s" data-copy-status></output>
+                <textarea
+                    class="quote__field"
+                    data-manual-copy
+                    hidden
+                    readonly
+                    aria-label={copy('Текст расчёта', 'Estimate text')}
+                ></textarea>
                 <p class="quote__text text-s">
                     {copy(
                         'Это предварительная оценка. Точную стоимость согласую до начала работы с учётом сложности проекта.',
@@ -195,6 +223,8 @@ const quantityFields = [
                 <label class="quote__comment">
                     {copy('Комментарий к проекту', 'Project notes')}
                     <textarea
+                        name="notes"
+                        data-notes
                         class="quote__field"
                         maxlength="500"
                         rows="2"
@@ -215,6 +245,7 @@ const quantityFields = [
         <div class="quote__footer">
             <div class="quote__status text-s">
                 <span class="quote__label" data-progress></span>
+                <span data-duration></span>
                 <output
                     class="quote__output h4"
                     aria-live="polite"
@@ -229,20 +260,12 @@ const quantityFields = [
                 <button type="button" class="action-button" data-next data-press>
                     {copy('Далее', 'Next')}
                 </button>
-                <a href="mailto:andrew.melnich@yandex.ru" data-email>
+                <button type="button" data-email>
                     {copy('Почта', 'Email')}
-                </a>
-                <a
-                    class="action-button"
-                    data-press
-                    data-telegram
-                    href={telegram?.href}
-                    data-href={telegram?.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
+                </button>
+                <button type="button" class="action-button" data-press data-telegram data-href={telegram?.href}>
                     Telegram
-                </a>
+                </button>
             </div>
         </div>
     </form>

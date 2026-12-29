@@ -1,5 +1,20 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { collectErrors, openRoute } from './app';
+
+async function openTelegramDraft(page: Page) {
+    await page.context().route('https://t.me/**', (route) => route.fulfill({ body: '' }));
+    const popup = page.waitForEvent('popup');
+
+    await page.getByRole('dialog').getByRole('button', { name: 'Telegram' }).click();
+    const tab = await popup;
+
+    await tab.waitForURL('https://t.me/**');
+    const link = tab.url();
+
+    await tab.close();
+
+    return link;
+}
 
 test('returns to the service portfolio after following an in-page price link and a case', async ({ page }) => {
     const errors = collectErrors(page);
@@ -23,7 +38,7 @@ test('returns to the service portfolio after following an in-page price link and
     await expect(project).toBeInViewport();
     await expect(page.locator('canvas')).toHaveCount(1);
 
-    await page.getByRole('link', { name: 'Обсудить проект' }).click();
+    await page.locator('main').getByRole('link', { name: 'Обсудить проект' }).click();
     await expect(page.getByRole('link', { name: 'andrew.melnich@yandex.ru' }).first()).toBeInViewport();
     expect(errors).toEqual([]);
 });
@@ -76,7 +91,7 @@ for (const width of [1440, 375]) {
 
 test('recalculates a landing page and carries the selected options into the draft', async ({ page }) => {
     await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
-    await page.getByRole('button', { name: 'Рассчитать стоимость' }).first().click();
+    await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();
     const dialog = page.getByRole('dialog');
     const total = dialog.getByLabel('Предварительная стоимость');
 
@@ -93,8 +108,8 @@ test('recalculates a landing page and carries the selected options into the draf
     await expect(total).toHaveText('от 74 000 ₽');
     await expect(dialog.locator('[data-items]')).toContainText('от 2 000 ₽');
     await dialog.getByRole('textbox').fill('Курс & практика');
-    const link = await dialog.getByRole('link', { name: /Telegram/ }).getAttribute('href');
-    const draft = new URL(link!).searchParams.get('text')?.replaceAll('\u00a0', ' ');
+    const link = await openTelegramDraft(page);
+    const draft = new URL(link).searchParams.get('text')?.replaceAll('\u00a0', ' ');
 
     expect(draft).toContain('Курс & практика');
     expect(draft).toContain('от 74 000 ₽');
@@ -107,7 +122,7 @@ test('recalculates a landing page and carries the selected options into the draf
 
 test('adds administration and infrastructure to the corporate price', async ({ page }) => {
     await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
-    await page.getByRole('button', { name: 'Рассчитать стоимость' }).first().click();
+    await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();
     const dialog = page.getByRole('dialog');
     const total = dialog.getByLabel('Предварительная стоимость');
 
@@ -123,9 +138,9 @@ test('adds administration and infrastructure to the corporate price', async ({ p
     await expect(total).toHaveText('от 192 000 ₽');
 
     await dialog.getByRole('button', { name: 'Показать расчёт' }).click();
-    const link = await dialog.getByRole('link', { name: /Telegram/ }).getAttribute('href');
+    const link = await openTelegramDraft(page);
 
-    expect(new URL(link!).searchParams.get('text')).toContain('Сервер — нет');
+    expect(new URL(link).searchParams.get('text')).toContain('Сервер — нет');
     await dialog.getByRole('button', { name: 'Назад' }).click();
     await dialog.getByRole('checkbox', { name: /Панель управления/ }).uncheck();
     await expect(total).toHaveText('от 120 000 ₽');
@@ -140,7 +155,7 @@ test('opens the landing page estimate with the keyboard and matches the calculat
     await expect(answer).toBeHidden();
     await question.press('Enter');
     await expect(answer).toBeVisible();
-    await page.getByRole('button', { name: 'Рассчитать стоимость' }).first().click();
+    await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();
     const dialog = page.getByRole('dialog');
 
     await dialog.getByRole('button', { name: 'Далее' }).click();
@@ -152,4 +167,53 @@ test('opens the landing page estimate with the keyboard and matches the calculat
     await page.keyboard.press('Escape');
     await question.press('Space');
     await expect(answer).toBeHidden();
+});
+
+test('keeps the estimate while browsing cases and copies the draft', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
+    const dialog = page.getByRole('dialog');
+
+    await page.getByRole('button', { name: /Рассчитать .*Корпоративный сайт/ }).click();
+    await dialog.getByLabel(/Каталог с фильтрами/).check();
+    await dialog.getByRole('button', { name: 'Показать расчёт' }).click();
+    await dialog.getByLabel('Комментарий к проекту').fill('Сайт мастерской');
+    await page.keyboard.press('Escape');
+    await page.getByRole('link', { name: /Mooncat Apartments/ }).click();
+    await expect(page).toHaveURL('/cases/mooncat/');
+    await page.waitForFunction(() => !document.documentElement.hasAttribute('data-astro-transition'));
+    await page.goBack();
+    await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();
+    await expect(dialog.getByLabel('Предварительная стоимость')).toHaveText('от 160 000 ₽');
+    await dialog.getByRole('button', { name: 'Скопировать расчёт' }).click();
+    await expect(dialog.getByText('Скопировано')).toBeVisible();
+    const draft = await page.evaluate(() => navigator.clipboard.readText());
+
+    expect(draft).toContain('Сайт мастерской');
+    expect(draft).toContain('от 21 дня');
+    expect(draft).toContain('Каталог с фильтрами');
+});
+
+test('offers Telegram Mini Apps alongside websites in pricing, services and the calculator', async ({ page }) => {
+    await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
+    const dialog = page.getByRole('dialog');
+    const total = dialog.getByLabel('Предварительная стоимость');
+
+    await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();
+    await expect(dialog.getByRole('radio')).toHaveCount(4);
+    await dialog.getByRole('radio', { name: /Telegram Mini App/ }).check();
+    await expect(total).toHaveText('от 40 000 ₽');
+    await page.keyboard.press('Escape');
+
+    for (const name of [/^Мини-приложение в Telegram/, /^Рассчитать .*Мини-приложение в Telegram/]) {
+        const button = page.getByRole('button', { name });
+
+        await expect(button).toContainText('от 14 дней');
+        await button.click();
+        await expect(dialog.getByText('Шаг 2 из 3')).toBeVisible();
+        await expect(total).toHaveText('от 40 000 ₽');
+        await dialog.getByRole('button', { name: 'Назад' }).click();
+        await expect(dialog.getByRole('radio', { name: /Telegram Mini App/ })).toBeChecked();
+        await page.keyboard.press('Escape');
+    }
 });

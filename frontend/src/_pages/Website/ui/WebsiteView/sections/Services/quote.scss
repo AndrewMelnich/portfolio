@@ -30,6 +30,7 @@ html:has(.quote[open]) {
         max-height: min(850px, 100dvh - 48px);
     }
 
+    .quote__field[hidden],
     .quote__controls [hidden],
     [hidden] {
         display: none;
@@ -129,10 +130,6 @@ html:has(.quote[open]) {
     }
 }
 
-.quote__estimate {
-    margin-top: 20px;
-}
-
 .quote__head,
 .quote__footer {
     padding: 14px 32px;
@@ -213,6 +210,7 @@ html:has(.quote[open]) {
 }
 
 .quote__status {
+    flex-wrap: wrap;
     font-variant-numeric: tabular-nums;
     color: #aaa;
     margin-bottom: 16px;

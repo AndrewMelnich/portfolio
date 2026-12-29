@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { estimate, offers, priceFrom } from '../Services/prices';
+import { duration, estimate, offers, priceFrom } from '../Services/prices';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
@@ -8,6 +8,7 @@ const { class: className, ...props } = Astro.props;
 const en = Astro.currentLocale === 'en';
 const landing = offers[0]!;
 const fullPrice = priceFrom(estimate(landing, landing.included, [0, 1, 2]).total, en);
+const [landingTime, corporateTime, promoTime] = offers.map((offer) => duration(offer, en));
 const questions = en
     ? [
           [
@@ -29,6 +30,26 @@ const questions = en
           [
               'What will I pay for after launch?',
               'You’ll need to renew your domain and pay for hosting. The cost depends on the provider and plan. If you already have hosting, I’ll check whether it works for the new site.',
+          ],
+          [
+              'How long does it take to build a website?',
+              `Allow ${landingTime} for a landing page, ${corporateTime} for a company website and ${promoTime} for an animated site. I’ll confirm the launch date once we’ve reviewed the content and features.`,
+          ],
+          [
+              'Can I pay in stages? Do you use a contract?',
+              'Tell me if you need a contract or want to split the cost. Before we start, we’ll agree in writing on the work, the price and when each payment is due.',
+          ],
+          [
+              'What if I want to change the design?',
+              'You’ll see the design before I start coding. Tell me what you’d like to change. We’ll agree on the revisions and any extra cost before I make them.',
+          ],
+          [
+              'Who owns the site after launch?',
+              'Before we start, we’ll specify which files, accounts and rights you’ll receive. If you already own the domain, we can use it.',
+          ],
+          [
+              'Can you help with updates later?',
+              'Yes. Send me the link and a short description of what you want to change. I’ll estimate the cost and timing separately.',
           ],
           [
               'Will people find my site on Google or Yandex?',
@@ -57,6 +78,26 @@ const questions = en
               'Нужно будет продлевать домен и оплачивать хостинг. Сумма зависит от тарифа. Если у вас уже есть хостинг, я проверю, подойдёт ли он для нового сайта.',
           ],
           [
+              'Сколько времени займёт разработка?',
+              `На лендинг закладывайте ${landingTime}, на корпоративный сайт — ${corporateTime}, на промосайт с анимацией — ${promoTime}. Точный срок зависит от ваших пожеланий к дизайну и от того, какие функции нужны на сайте.`,
+          ],
+          [
+              'Можно ли платить частями? А заключить договор?',
+              'Если нужен договор или хочется разбить оплату на этапы, скажите об этом сразу. До начала работы письменно договоримся, что я сделаю, сколько это стоит и когда платить.',
+          ],
+          [
+              'Что делать, если мне не понравится дизайн?',
+              'Я покажу макет до начала вёрстки. Расскажите, что хотелось бы изменить. Вместе решим, что поправить. В случае доплаты предупрежу заранее.',
+          ],
+          [
+              'Кому будет принадлежать сайт?',
+              'До начала работы зафиксируем, какие права, исходные файлы и доступы я вам передам. Если домен уже оформлен на вас, можно оставить его и подключить к новому сайту.',
+          ],
+          [
+              'Можно будет обратиться за доработками после запуска?',
+              'Да. Пришлите ссылку и напишите, что хотите поменять. Например, добавить новую услугу или подключить онлайн-запись. Сроки и стоимость доработок обсудим отдельно.',
+          ],
+          [
               'Сайт появится в Google и Яндексе?',
               'Я настрою сайт так, чтобы поисковики могли прочитать его страницы. Когда они появятся в поиске и на каких местах, решают Google и Яндекс.',
           ],
@@ -66,7 +107,7 @@ const questions = en
 <section
     class:list={['website__section', 'faq', className]}
     {...props}
-    data-key-visual-shape="/static/img/key-visual-hands.jpg"
+    data-key-visual-shape="/static/img/key-visual-dialog.jpg"
 >
     <div class="website__content">
         <h2 class="website__heading h2">{en ? 'Frequently asked questions' : 'Частые вопросы'}</h2>

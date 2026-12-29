@@ -11,34 +11,40 @@ const en = locale === 'en';
 const { class: className, ...props } = Astro.props;
 const projects = [
     {
-        project: getCaseBySlug('tnf'),
+        project: getCaseBySlug('mooncat'),
         role: en
-            ? 'I built an interactive exhibition map and the Live page with 3D graphics.'
-            : 'Разработал интерактивную карту выставки и страницу Live с 3D-графикой.',
+            ? 'Guests can explore the building in 3D, choose an apartment and contact the owner.'
+            : 'Сделал сайт апартаментов в Дананге. Гости могут осмотреть дом в 3D, выбрать квартиру и написать владельцу.',
     },
     {
-        project: getCaseBySlug('artlife'),
+        project: getCaseBySlug('composit'),
         role: en
-            ? 'I updated the homepage, raw materials catalogue and product pages.'
-            : 'Обновил главную страницу, каталог сырья и карточки товаров.',
-    },
-    {
-        project: getCaseBySlug('dvizh'),
-        role: en
-            ? 'I maintained the Dvizh Online School website for two years, improving the course catalogue and enrolment forms.'
-            : 'Два года поддерживал сайт школы «Движение». Дорабатывал каталог курсов и формы записи.',
-    },
-    {
-        project: getCaseBySlug('soma'),
-        role: en
-            ? 'Telegram Mini App with private and shared calendars for couples.'
-            : 'Telegram Mini App с личным и общим календарём для пары.',
+            ? 'I helped grow a one-page site into a B2B shop with a catalogue, filters and checkout.'
+            : 'Начал с карты на одностраничном сайте. Когда компания запустила интернет-магазин, я добавил каталог, фильтры и оформление заказа.',
     },
     {
         project: getCaseBySlug('trenlog'),
         role: en
-            ? 'Telegram workout journal with a calendar, templates and progress stats.'
-            : 'Дневник тренировок в Telegram с календарём, шаблонами и статистикой.',
+            ? 'I built a Telegram Mini App for logging sets, saving workout templates and tracking progress.'
+            : 'Сделал мини-приложение в Telegram, где можно записывать подходы, сохранять тренировки как шаблоны и следить за прогрессом.',
+    },
+    {
+        project: getCaseBySlug('artlife'),
+        role: en
+            ? 'I updated the homepage, ingredients catalogue and product pages for manufacturers.'
+            : 'На сайте Artlife производители выбирают сырьё для своей продукции. Я обновил главную страницу, каталог и карточки товаров.',
+    },
+    {
+        project: getCaseBySlug('tnf'),
+        role: en
+            ? 'I built an interactive exhibition map and a live event page with 3D graphics.'
+            : 'Для посетителей выставки сделал интерактивную карту. Для тех, кто следил за форумом онлайн, разработал страницу Live с 3D-графикой.',
+    },
+    {
+        project: getCaseBySlug('dvizh'),
+        role: en
+            ? 'I supported the school for two years, improving course listings and enrolment forms.'
+            : 'Два года поддерживал сайт школы «Движение». Дорабатывал каталог курсов и формы записи.',
     },
 ];
 ---
@@ -46,6 +52,7 @@ const projects = [
 <section
     class:list={['website__section', className]}
     {...props}
+    id="projects"
     data-key-visual-shape="/static/img/key-visual-windows.jpg"
 >
     <div class="website__content">
@@ -74,8 +81,13 @@ const projects = [
                     </a>
                 ),
         )}
-        <a class="website__more text-lead link link--underlined" href={getRelativeLocaleUrl(locale, '/cases/')}>
-            {en ? 'All case studies' : 'Все кейсы'}
-        </a>
+        <div class="website__actions text-lead">
+            <a class="action-button" href="#discuss" data-press>
+                {en ? 'Discuss a similar project' : 'Обсудить похожий проект'}
+            </a>
+            <a class="website__more text-lead link link--underlined" href={getRelativeLocaleUrl(locale, '/cases/')}>
+                {en ? 'All case studies' : 'Все кейсы'}
+            </a>
+        </div>
     </div>
 </section>

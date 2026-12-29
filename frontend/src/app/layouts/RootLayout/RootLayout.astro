@@ -2,7 +2,8 @@
 import '@/app/css/app.scss';
 import { PUBLIC_FIGMA_FILE_ID, PUBLIC_FIGMA_TOKEN, PUBLIC_HOST } from 'astro:env/client';
 import { ClientRouter } from 'astro:transitions';
-import { DEFAULT_LOCALE, LOCALES, WEBSITE_METADATA, type AppLocale } from '@/shared/config';
+import { DEFAULT_LOCALE, GA_ID, LOCALES, WEBSITE_METADATA, YM_ID, type AppLocale } from '@/shared/config';
+import { GoogleAnalytics, YandexMetrika } from '@/shared/lib/analytics';
 import { getPathWithoutFilter } from '@/shared/lib/chpu';
 import PortfolioSeo from '@/shared/lib/seo/PortfolioSeo.astro';
 import type { PageMeta } from '@/shared/model';
@@ -143,10 +144,15 @@ const speculationRules = JSON.stringify({
         <slot name="head" />
     </head>
     <body>
+        {YM_ID > 0 && <YandexMetrika id={YM_ID} webvisor={false} trackLinks={false} clickmap={false} />}
+        {GA_ID && <GoogleAnalytics id={GA_ID} />}
         <SkipLink />
         {showKeyVisual && <KeyVisual transition:persist="key-visual" />}
         {!htmlClass?.includes('error-page') && (
-            <Header hasTranslations={hasTranslations} transition:persist={`site-header-${locale}-${hasTranslations}`} />
+            <Header
+                hasTranslations={hasTranslations}
+                transition:persist={`site-header-${locale}-${hasTranslations}-${Boolean(meta.serviceTitle)}`}
+            />
         )}
         <main id="main" class="main" tabindex="-1">
             <slot />

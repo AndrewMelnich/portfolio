@@ -1,7 +1,9 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import Author from './sections/Author';
 import Contact from './sections/Contact';
 import Faq from './sections/Faq';
+import Formats from './sections/Formats';
 import Hero from './sections/Hero';
 import Projects from './sections/Projects';
 import Services from './sections/Services';
@@ -10,12 +12,30 @@ import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'div'> & RawProps;
 const { class: className, ...props } = Astro.props;
+const en = Astro.currentLocale === 'en';
+const reviews: { author: string; quote: string; locale: string }[] = [];
+const published = reviews.filter((review) => review.locale === Astro.currentLocale);
 ---
 
-<div class:list={['website wrapper', className]} {...props}>
+<div data-website class:list={['website wrapper', className]} {...props}>
     <Hero />
     <Services />
     <Projects />
+    <Formats />
+    <Author />
+    {published.length > 0 && (
+        <section class="website__section" data-key-visual-shape="/static/img/key-visual-hands.jpg">
+            <div class="website__content">
+                <h2 class="website__heading h2">{en ? 'Client reviews' : 'Отзывы клиентов'}</h2>
+                {published.map(({ author, quote }) => (
+                    <figure class="website__item">
+                        <blockquote class="text-lead">{quote}</blockquote>
+                        <figcaption class="website__description text-m text-description">{author}</figcaption>
+                    </figure>
+                ))}
+            </div>
+        </section>
+    )}
     <Steps />
     <Faq id="faq" />
     <Contact />

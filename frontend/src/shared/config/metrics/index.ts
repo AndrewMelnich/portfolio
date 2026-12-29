@@ -1,1 +1,1 @@
-export { YM_ID } from './const';
+export { GA_ID, YM_ID } from './const';

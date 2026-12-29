@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'section'> & RawProps;
+const { class: className, ...props } = Astro.props;
+const en = Astro.currentLocale === 'en';
+---
+
+<section
+    class:list={['website__section', className]}
+    {...props}
+    data-key-visual-shape="/static/img/key-visual-about.jpg"
+>
+    <div class="website__content">
+        <h2 class="website__heading h2">{en ? 'Who you’ll work with' : 'Кто будет делать ваш сайт'}</h2>
+        <p class="text-lead-l">
+            {en
+                ? 'I’m Andrew Melnichenko. I’ve worked in web development since 2021.'
+                : 'Я Андрей Мельниченко. Занимаюсь веб-разработкой с 2021 года.'}
+        </p>
+        <p class="website__description text-m text-description">
+            {en
+                ? 'I’m a frontend developer at Chipsa. I built the exhibition map for TNF and supported the Dvizh online school for two years.'
+                : 'Работаю фронтенд-разработчиком в дизайн-студии Chipsa. Для форума TNF сделал карту выставки, а для школы «Движение» два года дорабатывал сайт.'}
+        </p>
+        <p class="website__description text-m text-description">
+            {en
+                ? 'I also take on projects directly. I’ll answer your first message, show you the design and launch the site myself.'
+                : 'Беру проекты и напрямую. Если напишете мне, я сам отвечу, покажу макеты и запущу сайт.'}
+        </p>
+        <a
+            class="website__estimate link link--underlined text-m"
+            href={getRelativeLocaleUrl(en ? 'en' : 'ru', '/') + '#about'}
+            data-press
+        >
+            {en ? 'More about me' : 'Подробнее обо мне'}
+        </a>
+    </div>
+</section>

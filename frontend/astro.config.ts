@@ -10,15 +10,11 @@ import { generateAssetsFilesPlugin } from './plugins/vite/generate-assets-files'
 import { scssLoadPathsPlugin } from './plugins/vite/scss-load-paths-plugin';
 import { serverOnlyPlugin } from './plugins/vite/server-only';
 import { trailingSlashRedirectPlugin } from './plugins/vite/trailing-slash-redirect';
-import { CSP_ENABLED_INTEGRATIONS, DEFAULT_LOCALE, LOCALES } from './src/shared/config';
+import { DEFAULT_LOCALE, enabledIntegrations, LOCALES } from './src/shared/config';
 import { buildCspConfig, CDN_DOMAIN, cdnCondition } from './src/shared/lib/utils';
 
-const {
-    PUBLIC_ENV,
-    PUBLIC_HOST,
-    PUBLIC_API_HOST,
-    PORT = 3000,
-} = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
+const env = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
+const { PUBLIC_ENV, PUBLIC_HOST, PUBLIC_API_HOST, PORT = 3000 } = env;
 
 // Vite Baseline = Safari/iOS 16.4 → LightningCSS emits `width<=` MQ. Safari 16.3 drops them.
 const CSS_TARGET = ['safari16.3', 'ios16.3'];
@@ -124,7 +120,7 @@ export default defineConfig({
             publicHost: PUBLIC_HOST,
             apiHost: PUBLIC_API_HOST,
             publicEnv: PUBLIC_ENV,
-            integrations: CSP_ENABLED_INTEGRATIONS,
+            integrations: enabledIntegrations(env),
         }),
     },
 

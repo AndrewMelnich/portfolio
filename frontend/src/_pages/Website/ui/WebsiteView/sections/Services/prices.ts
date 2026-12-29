@@ -9,15 +9,22 @@ type Extra = PriceLine & { perBlock?: number };
 type Offer = {
     title: string;
     price: number;
+    days: number;
     includes: string;
     included: number;
     admin: number;
     extras: Extra[];
 };
 
+const dayUnits = new Intl.NumberFormat('ru-RU', { style: 'unit', unit: 'day', unitDisplay: 'long' });
+
+export const duration = ({ days }: Offer, en: boolean) =>
+    en ? 'from ' + days + ' days' : 'от ' + dayUnits.format(days).replace(/день$/, 'дня');
+
 export const offers: Offer[] = [
     {
         title: 'Лендинг',
+        days: 7,
         price: 60000,
         includes: 'Одна страница до 5 блоков по вашему макету. Адаптивная вёрстка, форма заявки и запуск.',
         included: 5,
@@ -30,6 +37,7 @@ export const offers: Offer[] = [
     },
     {
         title: 'Корпоративный сайт',
+        days: 21,
         price: 120000,
         includes: 'До 5 страниц с дизайном, адаптивной вёрсткой, формой заявки и запуском.',
         included: 5,
@@ -41,6 +49,7 @@ export const offers: Offer[] = [
     },
     {
         title: 'Креативный сайт',
+        days: 28,
         price: 160000,
         includes: 'Промостраница с индивидуальным дизайном, адаптивной вёрсткой, сценарной анимацией и запуском.',
         included: 1,
@@ -49,6 +58,7 @@ export const offers: Offer[] = [
     },
     {
         title: 'Telegram Mini App',
+        days: 14,
         price: 40000,
         includes: 'До 2 экранов, вход через Telegram, один основной сценарий, простое хранение данных и запуск в боте.',
         included: 2,

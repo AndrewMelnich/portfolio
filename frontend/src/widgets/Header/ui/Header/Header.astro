@@ -14,7 +14,9 @@ const currentHash = Astro.url.hash.replace(/^#/, '');
 const pricesHref = `${getRelativeLocaleUrl(locale, '/razrabotka-saytov-pod-klyuch/')}#prices`;
 const pricesLabel = locale === 'en' ? 'Pricing' : 'Цены';
 const navItems = [
-    ...getNavItems(locale, homeHref),
+    ...getNavItems(locale, homeHref).map((item) =>
+        item.id === 'contact' && pricesHref === currentPath + '#prices' ? { ...item, href: '#discuss' } : item,
+    ),
     {
         href: pricesHref,
         label: pricesLabel,
