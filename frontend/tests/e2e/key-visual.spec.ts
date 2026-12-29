@@ -10,9 +10,10 @@ test('static shape respects motion preferences and both sides of 1024px', async 
 
     for (const width of [1440, 390, 1025, 1024, 1440]) {
         await page.setViewportSize({ width, height: 844 });
+        const containerWidth = await root.evaluate((element) => element.clientWidth);
         await expect(root.locator('canvas')).toHaveAttribute(
             'width',
-            String(Math.round(width * (width > 1024 ? 1.5 : 1))),
+            String(Math.round(containerWidth * (width > 1024 ? 1.5 : 1))),
         );
     }
     expect(page.workers()).toHaveLength(0);
