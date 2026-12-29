@@ -34,7 +34,7 @@ export type Source = { url: string | null; fallback: string; revision: number };
 export type Command =
     | { type: 'resize'; view: View }
     | { type: 'shape'; source: Source }
-    | { type: 'input'; pointer: Point | null; tilt: Point }
+    | { type: 'input'; pointer: Point | null; tilt: Point; scroll: number }
     | { type: 'tap'; point: Point }
     | { type: 'visibility'; hidden: boolean };
 export type Options = { view: View; animate: boolean; hidden: boolean };

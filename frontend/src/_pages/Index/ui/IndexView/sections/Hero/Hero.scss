@@ -13,6 +13,19 @@
     padding-top: 120px;
     padding-bottom: var(--section-pad-bottom);
 
+    @media (max-width: 767px), (max-width: 1024px) and (orientation: portrait) {
+        --laptop-size: min(85vw, 40lvh);
+
+        padding-top: calc(104px + var(--laptop-size));
+        background: linear-gradient(
+            to bottom,
+            transparent calc(var(--laptop-size) + 74px),
+            rgba($body-bg, 0.85) calc(var(--laptop-size) + 106px),
+            rgba($body-bg, 0.85) calc(100% - 92px),
+            transparent
+        );
+    }
+
     @include mobile() {
         --section-pad-bottom: var(--section-pad-bottom-mobile);
     }

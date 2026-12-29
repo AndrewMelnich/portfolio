@@ -10,7 +10,9 @@ Single map of user-facing frontend behavior. The agent proves a behavior by driv
 | Feature             | User paths covered                                                                                          | Recipe                 |
 | ------------------- | ----------------------------------------------------------------------------------------------------------- | ---------------------- |
 | Every route renders | direct URL `/`, `/cases/`, `/en/`, `/en/cases/`: HTTP 200, no console or page errors                        | [recipe](#route-smoke) |
+| Particle models     | Laptop and portrait react to hover and clicks on the home page | [recipe](#particle-models) |
 | Home route          | `/` shows name heading, intro landmark, Cases/Contact CTAs                                                  | [recipe](#home-route)  |
+| Section navigation  | Open the bottom panel, drag it down, reopen it and switch sections                                         | [recipe](#section-navigation) |
 | Site header         | logo home, primary nav (Обо мне / Кейсы / Контакт), language switch                                         | [recipe](#site-header) |
 | Skip link           | Tab/Enter to `#main`                                                                                        | [recipe](#skip-link)   |
 | Cases catalog       | `/cases/` and `/en/cases/` list case groups and filter them by category                                        | [recipe](#cases-catalog) |
@@ -39,6 +41,20 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 - `$CTRL browser --viewport 1440 goto /` → HTTP 200.
 - `$CTRL browser snapshot --aria` → heading `--name "Andrew Melnichenko"` in `main` and navigation `Primary` in `banner`.
 - `$CTRL browser --viewport 1440 flow`: `goto /` → `click --role link --name "Смотреть работы"` → address includes `#work`.
+
+### Section navigation
+
+- Open `/` and click the bottom button `--name "Показать навигацию по разделам"`. Drag the section label down past the bottom edge in one quick movement and release. The button returns and stays in place when the pointer moves back.
+- Reopen the panel. Drag from the next arrow to the previous arrow. The section stays unchanged. Click `--name "Следующий раздел"` to reach `#about`. Press Escape to return focus to the bottom button.
+- A slow drag alone misses the case where the pointer leaves the panel on the first movement. Run `pnpm test:e2e page-navigation.spec.ts` from `frontend/` for the single-movement drag.
+
+### Particle models
+
+- Open `/` with motion enabled at 1440 × 900. Move the pointer from the top left to the bottom right. The laptop follows and rests when the pointer stops.
+- Move across the hinge and hands. Particles slide along the surface under the pointer. Hovering the glasses leaves the face behind them in place.
+- Click the laptop bezel or tap the glasses. A pulse travels along the rim and fades. The face behind the glasses stays still. Clicking empty space starts no pulse.
+- Scroll down slowly. The laptop tilts, then the portrait appears. Move the pointer left and right and check the face follows. Scroll back up to return to the laptop.
+- Repeat on `/en/` with reduced motion. The shapes switch without rotation.
 
 ### Site header
 
