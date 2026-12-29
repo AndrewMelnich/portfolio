@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { BUILT_CASES, CaseCard, KEY_CASES, SUPPORT_CASES } from '@/entities/case';
+import { BUILT_CASES, CaseCard, KEY_CASES, SUPPORT_CASES, TELEGRAM_CASES } from '@/entities/case';
 import type { AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
@@ -13,29 +13,47 @@ const locale = Astro.currentLocale as AppLocale;
 const title = locale === 'en' ? 'Cases' : 'Кейсы';
 const intro =
     locale === 'en'
-        ? 'Full builds, key features, and technical support for live products.'
-        : 'Полная реализация, ключевые блоки и техническое сопровождение живых продуктов.';
+        ? 'Web development, Telegram Mini Apps, and technical support.'
+        : 'Разработка сайтов и мини-приложений для Telegram, техническое сопровождение.';
 
 const groups = [
     {
-        id: 'cases-built-title',
+        id: 'built',
         title: locale === 'en' ? 'Full implementation' : 'Полная реализация',
         cases: BUILT_CASES,
     },
     {
-        id: 'cases-key-title',
+        id: 'key',
         title: locale === 'en' ? 'Key implementation' : 'Ключевая реализация',
         cases: KEY_CASES,
     },
     {
-        id: 'cases-support-title',
+        id: 'support',
         title: locale === 'en' ? 'Technical support' : 'Техническое сопровождение',
         cases: SUPPORT_CASES,
     },
+    {
+        id: 'telegram',
+        alsoIn: ['built'],
+        title: locale === 'en' ? 'Telegram Mini Apps' : 'Мини-приложения для Telegram',
+        filterTitle: locale === 'en' ? 'Telegram Mini Apps' : 'Mini-app Telegram',
+        cases: TELEGRAM_CASES,
+    },
+];
+
+const filterLabel = locale === 'en' ? 'Filter cases by category' : 'Фильтр кейсов по категориям';
+const filters = [
+    { value: '', label: locale === 'en' ? 'All' : 'Все' },
+    ...groups.map(({ id, title, filterTitle }) => ({ value: id, label: filterTitle ?? title })),
 ];
 ---
 
-<div class:list={['cases-view', className]} {...props}>
+<div
+    class:list={['cases-view', className]}
+    {...props}
+    data-case-catalog
+    data-key-visual-shape="/static/img/key-visual-cases.jpg"
+>
     <header class="cases-view__intro wrapper">
         <h1 class="cases-view__title h1" data-reveal="scatter-instant">
             {tp(title, locale)}
@@ -45,9 +63,33 @@ const groups = [
         </p>
     </header>
 
+    <div class="wrapper" data-case-filters hidden>
+        <fieldset>
+            <legend class="visually-hidden">{tp(filterLabel, locale)}</legend>
+            <div class="cases-view__filter-track">
+                {filters.map(({ value, label }) => (
+                    <label class="cases-view__filter">
+                        <input
+                            class="visually-hidden"
+                            type="radio"
+                            name="case-category"
+                            value={value}
+                            checked={value === ''}
+                        />
+                        <span class="case-tag text-tag">{tp(label, locale)}</span>
+                    </label>
+                ))}
+            </div>
+        </fieldset>
+    </div>
+
     {groups.map((group) => (
-        <section class="cases-view__group wrapper" aria-labelledby={group.id}>
-            <h2 id={group.id} class="cases-view__group-title h3" data-reveal="scatter">
+        <section
+            class="cases-view__group wrapper"
+            aria-labelledby={`cases-${group.id}-title`}
+            data-case-group={[group.id, ...(group.alsoIn ?? [])].join(' ')}
+        >
+            <h2 id={`cases-${group.id}-title`} class="cases-view__group-title h3" data-reveal="scatter">
                 {tp(group.title, locale)}
             </h2>
             <ul class="cases-view__grid js-case-card-mid-grid list-unstyled">
@@ -64,3 +106,82 @@ const groups = [
 <style lang="scss" is:global>
     @use './styles';
 </style>
+
+<script>
+    import { switchCards } from './switchCards';
+
+    const storageKey = 'cases-list-category';
+
+    function readCategory() {
+        try {
+            return sessionStorage.getItem(storageKey);
+        } catch {
+            return null;
+        }
+    }
+
+    function initCaseFilters() {
+        const catalog = document.querySelector<HTMLElement>('[data-case-catalog]');
+        const filters = catalog?.querySelector<HTMLElement>('[data-case-filters]');
+
+        if (!catalog || !filters) return;
+
+        const options = Array.from(filters.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+        const groups = catalog.querySelectorAll<HTMLElement>('[data-case-group]');
+        const saved = readCategory();
+        const selected = options.find((option) => option.value === saved) ?? options[0];
+
+        const showCategory = (category: string) => {
+            for (const group of groups) {
+                group.hidden = category !== '' && !group.dataset.caseGroup?.split(' ').includes(category);
+            }
+
+            const shape = `/static/img/key-visual-cases${category ? `-${category}` : ''}.jpg`;
+
+            if (catalog.dataset.keyVisualShape === shape) return;
+
+            catalog.dataset.keyVisualShape = shape;
+            document.dispatchEvent(new Event('key-visual:sync'));
+        };
+
+        selected.checked = true;
+        showCategory(selected.value);
+        filters.hidden = false;
+
+        let cancel: (() => void) | undefined;
+
+        filters.onchange = (event) => {
+            const input = event.target;
+
+            if (!(input instanceof HTMLInputElement)) return;
+
+            cancel?.();
+            cancel = switchCards(catalog, () => showCategory(input.value));
+
+            try {
+                sessionStorage.setItem(storageKey, input.value);
+            } catch {
+                return;
+            }
+        };
+    }
+
+    initCaseFilters();
+    document.addEventListener('astro:after-swap', initCaseFilters, { capture: true });
+    document.addEventListener('astro:page-load', () => {
+        const filters = document.querySelector('[data-case-filters]');
+        const header = document.querySelector('.js-header');
+
+        if (!filters || !header) return;
+
+        const { top, bottom } = filters.getBoundingClientRect();
+        const inset = header.getBoundingClientRect().bottom;
+
+        if (bottom > 0 && top < inset) {
+            window.scrollBy({ top: top - inset, behavior: 'instant' });
+        }
+    });
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) initCaseFilters();
+    });
+</script>

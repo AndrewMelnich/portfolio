@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import Contact from './sections/Contact';
+import Faq from './sections/Faq';
 import Hero from './sections/Hero';
 import Projects from './sections/Projects';
 import Services from './sections/Services';
@@ -16,6 +17,7 @@ const { class: className, ...props } = Astro.props;
     <Services />
     <Projects />
     <Steps />
+    <Faq id="faq" />
     <Contact />
 </div>
 

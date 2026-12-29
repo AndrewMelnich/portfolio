@@ -11,7 +11,15 @@ const locale = Astro.currentLocale as AppLocale;
 const homeHref = getRelativeLocaleUrl(locale, '/');
 const currentPath = Astro.url.pathname;
 const currentHash = Astro.url.hash.replace(/^#/, '');
-const navItems = getNavItems(locale, homeHref);
+const pricesHref = `${getRelativeLocaleUrl(locale, '/razrabotka-saytov-pod-klyuch/')}#prices`;
+const pricesLabel = locale === 'en' ? 'Pricing' : 'Цены';
+const navItems = [
+    ...getNavItems(locale, homeHref),
+    {
+        href: pricesHref,
+        label: pricesLabel,
+    },
+];
 const homeLabel = navItems[0]?.label ?? (locale === 'en' ? 'Home' : 'Главная');
 const isHomeCurrent = homeHref === currentPath;
 const menuLabel = locale === 'en' ? 'Menu' : 'Меню';
@@ -22,7 +30,7 @@ const isNavCurrent = (href: string) => {
     const hashIndex = href.indexOf('#');
 
     if (hashIndex !== -1) {
-        return Boolean(currentHash) && href.slice(hashIndex + 1) === currentHash;
+        return href.slice(0, hashIndex) === currentPath && href.slice(hashIndex + 1) === currentHash;
     }
 
     if (currentHash) return false;
@@ -107,6 +115,9 @@ const localeLabels: Record<AppLocale, string> = {
                     ))}
                 </ul>
             </nav>
+            <a class="header__link header__prices label-m" href={pricesHref} data-press>
+                {pricesLabel}
+            </a>
             {hasTranslations && (
                 <nav class="header__langs" aria-label={locale === 'en' ? 'Language' : 'Язык'}>
                     <ul class="header__langs-list list-unstyled">
@@ -197,7 +208,7 @@ const localeLabels: Record<AppLocale, string> = {
         for (const link of navLinks()) {
             const url = new URL(link.href, window.location.href);
             const hash = url.hash.slice(1);
-            const on = sectionId ? hash === sectionId : !hash && url.pathname === path;
+            const on = url.pathname === path && hash === (sectionId ?? '');
 
             if (link.classList.contains(LINK_CURRENT) === on) continue;
 

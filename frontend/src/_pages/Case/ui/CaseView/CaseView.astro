@@ -22,7 +22,9 @@ const roleLabels = {
     support: { ru: 'Техническое сопровождение', en: 'Technical support' },
 } as const;
 const roleLabel = roleLabels[item.role][locale];
-const liveLabel = locale === 'en' ? 'Visit site' : 'Смотреть сайт';
+const liveLabels = item.liveUrl?.startsWith('https://t.me/')
+    ? { ru: 'Открыть в Telegram', en: 'Open in Telegram' }
+    : { ru: 'Смотреть сайт', en: 'Visit site' };
 const ctaLabel = locale === 'en' ? 'Discuss a project like this' : 'Обсудить похожий проект';
 const galleryLabel = locale === 'en' ? 'Screenshots' : 'Скриншоты';
 const prevSlideLabel = locale === 'en' ? 'Previous slide' : 'Предыдущий слайд';
@@ -70,7 +72,7 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
             )
         )}
 
-        <span class="case-view__role text-tag" data-reveal data-reveal-delay={0.04}>
+        <span class="case-view__role case-tag text-tag" data-reveal data-reveal-delay={0.04}>
             {tp(roleLabel, locale)}
         </span>
         <h1 class="case-view__title h1" data-reveal="scatter">
@@ -91,7 +93,7 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
         {item.tags.length > 0 && (
             <ul class="case-view__tags list-unstyled">
                 {item.tags.map((tag, index) => (
-                    <li class="case-view__tag text-tag" data-reveal data-reveal-delay={index * 0.04}>
+                    <li class="case-view__tag case-tag text-tag" data-reveal data-reveal-delay={index * 0.04}>
                         {tp(tag, locale)}
                     </li>
                 ))}
@@ -107,7 +109,7 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
                     rel="noopener noreferrer"
                     data-press
                 >
-                    {tp(liveLabel, locale)}
+                    {tp(liveLabels[locale], locale)}
                 </a>
             </p>
         )}

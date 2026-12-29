@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import type { AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
@@ -16,6 +17,7 @@ const copy = {
             'Сайты и интерфейсы с продуманной структурой, визуальной подачей и логикой взаимодействия. От лендингов и многостраничных сайтов до сложных веб-приложений.',
         cases: 'Смотреть работы',
         contact: 'Обсудить задачу',
+        services: 'Разработка сайтов под ключ',
     },
     en: {
         lead: 'Web development with a focus on details.',
@@ -23,6 +25,7 @@ const copy = {
             'Sites and interfaces with a well-thought-out structure, visual presentation, and logical interaction. From landing pages and multi-page sites to complex web applications.',
         cases: 'See the work',
         contact: 'Discuss a project',
+        services: 'Website design and development',
     },
 }[locale];
 ---
@@ -51,6 +54,13 @@ const copy = {
         </a>
         <a class="hero__cta label-m link" href="#contact" data-press>
             {tp(copy.contact, locale)}
+        </a>
+        <a
+            class="hero__cta label-m link"
+            href={getRelativeLocaleUrl(locale, '/razrabotka-saytov-pod-klyuch/')}
+            data-press
+        >
+            {tp(copy.services, locale)}
         </a>
     </div>
 </section>

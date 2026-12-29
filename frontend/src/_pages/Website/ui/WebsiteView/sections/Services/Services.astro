@@ -20,6 +20,8 @@ const { class: className, ...props } = Astro.props;
 const en = Astro.currentLocale === 'en';
 const copy = (ru: string, english: string) => (en ? english : ru);
 const telegram = SOCIALS.find((item) => item.id === 'telegram');
+const landing = offers[0]!;
+const withDesign = estimate(landing, landing.included, [0]).total;
 const pages = {
     label: copy('Количество страниц', 'Number of pages'),
     minus: copy('Убрать страницу', 'Remove a page'),
@@ -61,10 +63,10 @@ const quantityFields = [
     data-key-visual-shape="/static/img/key-visual-calculator.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">{copy('Сколько стоит сайт', 'Website pricing')}</h2>
+        <h2 class="website__heading h2">{copy('Сколько стоит сделать сайт?', 'Website pricing')}</h2>
         <p class="quote__intro text-m">
             {copy(
-                'Выберите пример, чтобы изменить его под свою задачу, или начните расчёт с нуля.',
+                `Лендинг по вашему макету стоит ${priceFrom(landing.price, false)}, с моим дизайном — ${priceFrom(withDesign, false)}. Корпоративный сайт до ${offers[1]!.included} страниц стоит ${priceFrom(offers[1]!.price, false)} вместе с дизайном. Нажмите на пример, чтобы пересчитать цену.`,
                 'Choose an example to customise or start a new estimate.',
             )}
         </p>

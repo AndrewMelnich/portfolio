@@ -3,6 +3,7 @@ import type { HTMLAttributes } from 'astro/types';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
+const en = Astro.currentLocale === 'en';
 const { class: className, ...props } = Astro.props;
 ---
 
@@ -12,27 +13,30 @@ const { class: className, ...props } = Astro.props;
     data-key-visual-shape="/static/img/key-visual-roadmap.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">Как проходит работа</h2>
+        <h2 class="website__heading h2">{en ? 'How it works' : 'Что входит в создание сайта под ключ?'}</h2>
         <ol class="website__steps">
             <li class="website__step">
-                <h3 class="h4">Обсуждаем задачу</h3>
-                <p class="website__description">
-                    Расскажите, кто приходит к вам и о чём чаще всего спрашивает. Вместе решим, что показать на сайте.
-                    Согласуем стоимость и сроки.
+                <h3 class="h4">{en ? 'We set the goals' : 'Выбор страниц'}</h3>
+                <p class="website__description text-m text-description">
+                    {en
+                        ? 'Tell me who your customers are and what they ask most often. We’ll decide what to put on the site and agree on a price and timeline.'
+                        : 'Расскажите, что вы предлагаете клиентам. Для записи на один курс обычно хватает лендинга. Если курсов много, я предложу каталог с фильтрами по темам и датам.'}
                 </p>
             </li>
             <li class="website__step">
-                <h3 class="h4">Собираем страницы</h3>
-                <p class="website__description">
-                    Я покажу схему сайта и подскажу, какие материалы нужны для каждого раздела. По вашим текстам и
-                    фотографиям подготовлю макеты.
+                <h3 class="h4">{en ? 'I design the pages' : 'Дизайн и вёрстка'}</h3>
+                <p class="website__description text-m text-description">
+                    {en
+                        ? 'I’ll share a site map and suggest what to include in each section. Then I’ll use your copy and photos to design the pages.'
+                        : 'Покажу, как будут выглядеть страницы на телефоне и компьютере. Когда утвердим дизайн, сверстаю их и подключу форму заявки. Если есть готовый макет в Figma, начну сразу с вёрстки.'}
                 </p>
             </li>
             <li class="website__step">
-                <h3 class="h4">Проверяем и запускаем</h3>
-                <p class="website__description">
-                    Сверстаю страницы, подключу формы, настрою SEO. До публикации дам ссылку на рабочую версию. После
-                    запуска помогу с обновлениями.
+                <h3 class="h4">{en ? 'We review and launch' : 'Проверка и запуск'}</h3>
+                <p class="website__description text-m text-description">
+                    {en
+                        ? 'I’ll build the pages, connect the forms and set up SEO. You’ll get a preview link before we go live. After launch, I can help with updates.'
+                        : 'Пришлю ссылку, чтобы вы посмотрели сайт и отправили пробную заявку. После проверки опубликую сайт и настрою его для поиска в Google и Яндексе. Домен и хостинг оплачиваются отдельно.'}
                 </p>
             </li>
         </ol>

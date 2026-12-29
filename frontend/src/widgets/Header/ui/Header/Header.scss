@@ -365,3 +365,11 @@
         transition: none;
     }
 }
+
+.header__link.header__prices {
+    display: none;
+
+    @include mobile {
+        display: inline-block;
+    }
+}

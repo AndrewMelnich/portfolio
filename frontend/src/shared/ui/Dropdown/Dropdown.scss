@@ -37,6 +37,7 @@
         transform var(--dropdown-transition-duration) $app-default-easing;
     max-height: min(var(--dropdown-max-height), calc(100vh - var(--header-height)));
     overflow-y: auto;
+    scrollbar-gutter: stable;
 
     &.bottom-left {
         top: 100%;

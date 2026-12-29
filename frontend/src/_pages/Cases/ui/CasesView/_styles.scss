@@ -1,6 +1,7 @@
 @use 'app/css/utils/mixins' as *;
 
 .cases-view {
+    display: block;
     position: relative;
     z-index: 1;
     padding-bottom: 96px;
@@ -15,11 +16,11 @@
     flex-direction: column;
     gap: 16px;
     padding-top: 120px;
-    padding-bottom: 64px;
+    padding-bottom: 32px;
 
     @include tablet {
         margin-top: vh(40, 1lvh);
-        padding-bottom: 40px;
+        padding-bottom: 30px;
     }
 
     @include mobile() {
@@ -35,6 +36,43 @@
 
 .cases-view__lead {
     max-width: 42ch;
+}
+
+.cases-view__filter-track {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+}
+
+.cases-view__filter {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+
+    &:not(:has(:checked)) {
+        @include hover {
+            .case-tag {
+                color: #fff;
+                background-color: rgb(255 255 255 / 12%);
+            }
+        }
+    }
+
+    &:has(:checked) .case-tag {
+        border-color: rgb(255 255 255 / 56%);
+        color: #fff;
+        background-color: rgb(255 255 255 / 18%);
+    }
+
+    &:has(:focus-visible) .case-tag {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
 }
 
 .cases-view__group {
@@ -76,4 +114,18 @@
     display: flex;
     min-width: 0;
     width: 100%;
+}
+
+.cases-view__particles {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    width: 100%;
+    overflow: clip;
+    pointer-events: none;
+}
+
+.cases-view__canvas {
+    position: relative;
+    display: block;
 }

@@ -23,13 +23,59 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
-        tags: ['Telegram Mini App', 'Node.js', 'PostgreSQL'],
+        tags: ['Telegram Mini App', 'Frontend', 'Backend', 'SCSS', 'JavaScript', 'Node.js', 'PostgreSQL'],
+        liveUrl: 'https://t.me/soma_calendar_bot?startapp',
         image: {
             src: '/static/img/cases/soma/cover.jpg',
             width: 1024,
             height: 612,
-            alt: { ru: 'Логотип SOMA', en: 'SOMA logo' },
+            alt: { ru: 'Логотип, календарь и статистика SOMA', en: 'SOMA logo, calendar and analytics' },
         },
+        gallery: [
+            {
+                src: '/static/img/cases/soma/cover.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Логотип, календарь и статистика SOMA', en: 'SOMA logo, calendar and analytics' },
+            },
+            {
+                src: '/static/img/cases/soma/gallery-01.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Общий календарь SOMA', en: 'SOMA shared calendar' },
+            },
+            {
+                src: '/static/img/cases/soma/gallery-02.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Статистика активности в SOMA', en: 'SOMA activity analytics' },
+            },
+            {
+                src: '/static/img/cases/soma/gallery-03.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Серии в общем календаре SOMA', en: 'Streaks in the SOMA shared calendar' },
+            },
+            {
+                src: '/static/img/cases/soma/gallery-04.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Статистика за месяц по видам активности', en: 'Monthly breakdown by activity type' },
+            },
+            {
+                src: '/static/img/cases/soma/gallery-05.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Коллекция наград для двоих', en: 'Shared rewards collection' },
+            },
+            {
+                src: '/static/img/cases/soma/gallery-06.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Настройки приватности, PIN-код и биометрия', en: 'Privacy settings, PIN and biometrics' },
+            },
+        ],
+        icon: { src: '/static/img/cases/soma/icon.png', width: 128, height: 128, alt: 'SOMA' },
     },
     {
         slug: 'trenlog',
@@ -53,19 +99,71 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
-        tags: ['Telegram Mini App', 'Python', 'SQLite'],
+        tags: ['Telegram Mini App', 'Frontend', 'Backend', 'SCSS', 'Python', 'SQLite'],
+        liveUrl: 'https://t.me/TrenLogTrackBot?startapp',
         image: {
             src: '/static/img/cases/trenlog/cover.jpg',
             width: 1024,
             height: 612,
-            alt: { ru: 'Иллюстрация гантели из Тренлога', en: 'A dumbbell illustration from Trenlog' },
+            alt: { ru: 'Логотип, календарь и тренировка в Тренлоге', en: 'Trenlog logo, calendar and workout screen' },
         },
+        gallery: [
+            {
+                src: '/static/img/cases/trenlog/cover.jpg',
+                width: 1024,
+                height: 612,
+                alt: {
+                    ru: 'Логотип, календарь и тренировка в Тренлоге',
+                    en: 'Trenlog logo, calendar and workout screen',
+                },
+            },
+            {
+                src: '/static/img/cases/trenlog/gallery-01.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Календарь тренировок в Тренлоге', en: 'Trenlog workout calendar' },
+            },
+            {
+                src: '/static/img/cases/trenlog/gallery-02.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Список упражнений текущей тренировки', en: 'Exercise list for the current workout' },
+            },
+            {
+                src: '/static/img/cases/trenlog/gallery-03.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Раздел тренировок и планы занятий', en: 'Workouts and training plans' },
+            },
+            {
+                src: '/static/img/cases/trenlog/gallery-04.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Библиотека упражнений по группам мышц', en: 'Exercise library by muscle group' },
+            },
+            {
+                src: '/static/img/cases/trenlog/gallery-05.jpg',
+                width: 1024,
+                height: 612,
+                alt: {
+                    ru: 'История занятий с возможностью повторить тренировку',
+                    en: 'Past sessions with the option to repeat a workout',
+                },
+            },
+            {
+                src: '/static/img/cases/trenlog/gallery-06.jpg',
+                width: 1024,
+                height: 612,
+                alt: { ru: 'Сводка прогресса и объём нагрузки', en: 'Progress overview and training volume' },
+            },
+        ],
+        icon: { src: '/static/img/cases/trenlog/icon.png', width: 128, height: 128, alt: 'Trenlog' },
     },
     {
         slug: 'ren',
         metaDescription: {
-            ru: 'Как я разработал внутренние страницы сайта Российской энергетической недели, настроил генерацию PDF и работал над доступностью и локализацией.',
-            en: 'How I built the exhibition and participant pages for Russian Energy Week and worked on PDF generation, accessibility and localization.',
+            ru: 'Как я сверстал внутренние страницы сайта Российской энергетической недели, адаптировал интерфейс для разных языков и улучшил доступность.',
+            en: 'How I built the inner pages for Russian Energy Week, adapted the interface for multiple languages and improved accessibility.',
         },
         title: {
             ru: 'РЭН - Российская энергетическая неделя',
@@ -78,15 +176,15 @@ export const CASES: ICase[] = [
         description: {
             ru: [
                 'Реализация внутренних страниц и разделов сайта: выставка, варианты участия, СМИ, новости, сервисы, документы и контакты. Все страницы — с учётом адаптивности и особенностей взаимодействия на разных устройствах.',
-                'Совместно с backend — генерация PDF-документов и локализация сайта. Отдельный этап — оптимизация производительности, доступности и доработка интерфейсов.',
+                'Доработал интерфейс для работы с PDF-документами и адаптировал страницы для разных языков. Улучшил доступность интерфейса и скорость загрузки страниц.',
             ],
             en: [
                 'Built internal pages and sections: exhibition, participation options, media, news, services, documents and contacts. Every page adapted for different devices and interaction patterns.',
-                'With backend — PDF generation and site localization. A separate phase covered performance, accessibility and UI polish.',
+                'I updated the interface for working with PDF documents, adapted page layouts for different languages and improved accessibility and page load times.',
             ],
         },
         role: 'built',
-        tags: ['PHP', 'bitrix', 'javascript', 'scss', 'a11y'],
+        tags: ['Frontend', 'SCSS', 'JavaScript', 'a11y', 'Microdata'],
         featured: true,
         liveUrl: 'https://rusenergyweek.com/',
         image: {
@@ -162,16 +260,16 @@ export const CASES: ICase[] = [
         },
         description: {
             ru: [
-                'Подключился к проекту после готовой главной страницы и продолжил разработку сайта. Среди наиболее сложных задач — интерактивная карта выставки и реализация страницы Live с использованием Three.js.',
-                'Отдельно — динамический фон на Canvas, генерация PDF и масштабная оптимизация проекта на Next.js. Почти два года сопровождения и развития: доработки функциональности, технические задачи и подготовка сайта к очередным форумам.',
+                'Подключился к проекту после готовой главной страницы и продолжил разработку интерфейса. Среди наиболее сложных задач — интерактивная карта выставки и реализация страницы Live с использованием Three.js.',
+                'Сделал анимированный фон на Canvas, доработал интерфейс для работы с PDF и оптимизировал фронтенд на Next.js. Почти два года сопровождал сайт и готовил его к каждому новому форуму.',
             ],
             en: [
-                'Joined after the homepage was already in place and continued building the site. The hardest parts — an interactive exhibition map and the Live page with Three.js.',
-                'Also delivered a dynamic Canvas background, PDF generation and a major Next.js performance pass. Nearly two years of support and growth: feature work, technical tasks and getting the site ready for each new forum.',
+                'Joined after the homepage was already in place and continued building the frontend. The hardest parts — an interactive exhibition map and the Live page with Three.js.',
+                'I built an animated Canvas background, refined the interface for working with PDFs and optimised frontend performance in Next.js. For nearly two years I maintained the UI and prepared it for each new forum.',
             ],
         },
         role: 'built',
-        tags: ['Next.js', 'Three.js', 'Support'],
+        tags: ['Frontend', 'SCSS', 'Next.js', 'Three.js', 'Microdata', 'Support'],
         featured: true,
         liveUrl: 'https://oilgasforum.ru/',
         image: {
@@ -240,8 +338,8 @@ export const CASES: ICase[] = [
     {
         slug: 'vileda',
         metaDescription: {
-            ru: 'Как я переработал вёрстку Vileda Professional, интегрировал сайт на PHP и добавил управление анимацией на главной странице.',
-            en: 'How I rebuilt the Vileda Professional website, integrated its templates with PHP and added a slider to control the homepage animation.',
+            ru: 'Как я переработал вёрстку Vileda Professional на Pug и добавил ползунок для управления анимацией на главной странице.',
+            en: 'How I reworked the Pug templates for Vileda Professional and added a slider to control the homepage animation.',
         },
         title: { ru: 'Vileda Professional', en: 'Vileda Professional' },
         teaser: {
@@ -250,16 +348,16 @@ export const CASES: ICase[] = [
         },
         description: {
             ru: [
-                'Получил проект с нестабильной вёрсткой на Pug. Сайт пришлось полностью переработать и интегрировать на PHP, сохранив исходное дизайн-направление. В дальнейшем проект неоднократно проходил через редизайны, которые также реализовывал я.',
+                'Когда я подключился к проекту, вёрстка на Pug работала нестабильно. Я переработал шаблоны страниц, сохранив исходный дизайн. Позже несколько раз обновлял интерфейс по новым макетам.',
                 'Главный экран с анимированной секвенцией — одна из наиболее трудоёмких частей: реализацию неоднократно пересматривали и оптимизировали, в последней итерации добавлен интерактивный ползунок управления. Также — новое меню (три итерации), интерактивный переключатель на контактах, плавные анимации, работа над производительностью и микроразметкой.',
             ],
             en: [
-                'Took over a project with unstable Pug markup. Had to fully rework the site and integrate it into PHP while keeping the original design direction. Later redesigns — also shipped by me — came more than once.',
+                'When I joined the project, the page layouts were unstable. I rebuilt the Pug templates to match the original design and later implemented several rounds of redesigns.',
                 'The hero with an animated sequence was one of the heaviest parts: rebuilt and optimised several times, with an interactive scrub slider in the latest iteration. Also a new menu (three iterations), an interactive contacts switcher, smooth motion, plus performance and structured data work.',
             ],
         },
         role: 'built',
-        tags: ['PHP', 'Pug', 'Microdata', 'Support', 'Redesign'],
+        tags: ['Frontend', 'SCSS', 'JavaScript', 'Pug', 'B2B', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://vileda-prof.ru',
         featured: true,
         image: {
@@ -348,7 +446,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
-        tags: ['product', 'Support'],
+        tags: ['Frontend', 'SCSS', 'product', 'Support'],
         liveUrl: 'https://chillbase.net/',
         image: {
             src: '/static/img/cases/chillbase/cover.jpg',
@@ -426,18 +524,16 @@ export const CASES: ICase[] = [
         },
         description: {
             ru: [
-                'В рамках работы над корпоративным сайтом дизайн-студии Chipsa я занимаюсь его техническим сопровождением и постепенным развитием. Работа включает редизайн отдельных блоков интерфейса, доработку существующего функционала и адаптацию сайта под новые задачи студии.',
+                'Я поддерживаю фронтенд сайта дизайн-студии Chipsa. По мере появления новых задач внедряю обновлённый дизайн отдельных блоков и дорабатываю поведение компонентов.',
                 'Также вношу изменения в структуру и визуальные элементы страниц, улучшаю уже реализованные компоненты и поддерживаю корректную работу существующих решений.',
-                'Поскольку сайт является частью собственной цифровой инфраструктуры студии, работа над ним ведётся непрерывно, по мере появления новых задач и потребностей.',
             ],
             en: [
-                "I provide ongoing technical support and gradual growth for Chipsa design studio's corporate site. The work covers redesigning selected UI blocks, refining existing features and adapting the site to new studio needs.",
+                'I maintain the frontend of the Chipsa design studio website, implementing redesigned sections and refining how components behave.',
                 'I also update page structure and visuals, improve components already in place and keep existing solutions working correctly.',
-                "Because the site is part of the studio's own digital infrastructure, work on it is continuous as new tasks and needs appear.",
             ],
         },
         role: 'support',
-        tags: ['Support'],
+        tags: ['Frontend', 'SCSS', 'Microdata', 'Support'],
         liveUrl: 'https://chipsa.ru/',
         image: {
             src: '/static/img/cases/chipsa/cover.jpg',
@@ -506,7 +602,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
-        tags: ['Support', 'Redesign'],
+        tags: ['Frontend', 'SCSS', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://vk-ing.ru/',
         image: {
             src: '/static/img/cases/vki/cover.jpg',
@@ -569,30 +665,30 @@ export const CASES: ICase[] = [
     {
         slug: 'composit',
         metaDescription: {
-            ru: 'Как одностраничный сайт Composit вырос в P2P-магазин. Разработка интерактивной карты на Яндекс Картах и новых разделов сайта.',
-            en: 'How Composit grew from a single page with an interactive Yandex map into a P2P store, with new sections for packaging and contacts.',
+            ru: 'Как одностраничный сайт Composit вырос в B2B-магазин. Разработка интерактивной карты на Яндекс Картах и новых разделов сайта.',
+            en: 'How Composit grew from a single page with an interactive Yandex map into a B2B store, with new sections for packaging and contacts.',
         },
         title: { ru: 'Composit', en: 'Composit' },
         teaser: {
-            ru: 'Развитие сайта от интерактивной карты до полноценного P2P-магазина.',
-            en: 'Grew the site from an interactive map into a full P2P store.',
+            ru: 'Развитие сайта от интерактивной карты до полноценного B2B-магазина.',
+            en: 'The evolution of a single page with an interactive map into a B2B store.',
         },
         description: {
             ru: [
                 'Работа над Composit началась с разработки сложной интерактивной карты на Яндекс.Картах. Изначально проект представлял собой одностраничный сайт, полностью реализованный на вёрстке. Основной задачей стала разработка карты с большим количеством данных и интерактивных элементов, которые заполнялись вручную.',
-                'По мере развития проекта я расширял его структуру, добавляя новые страницы и разделы: упаковку, контакты и другие направления компании. Постепенно сайт трансформировался в полноценный P2P-магазин.',
-                'В рамках дальнейшей работы я занимался развитием каталога, реализацией карточек товаров, сложной структуры категорий и фильтрации, а также функциональности создания и оформления заказов.',
+                'По мере развития проекта я расширял его структуру, добавляя новые страницы и разделы: упаковку, контакты и другие направления компании. Постепенно сайт трансформировался в полноценный B2B-магазин.',
+                'Для каталога я сверстал карточки товаров, реализовал навигацию по вложенным категориям и интерфейс фильтров. Для покупателей разработал формы создания и оформления заказа.',
                 'В результате первоначальный одностраничный сайт превратился в масштабный проект с развитой структурой и функциональностью интернет-магазина.',
             ],
             en: [
                 'Work on Composit started with a complex interactive Yandex Maps build. At first it was a single-page site built entirely in markup. The main task was a map with a large volume of data and interactive elements, filled in by hand.',
-                'As the project grew, I expanded its structure with new pages and sections: packaging, contacts and other company areas. Gradually the site became a full P2P store.',
-                'Later work covered the catalogue, product cards, a deep category and filter structure, plus order creation and checkout.',
+                'As the project grew, I expanded its structure with new pages and sections: packaging, contacts and other company areas. Gradually the site became a full B2B store.',
+                'I built product cards, navigation for nested categories and filter controls for the catalogue. I also built the order and checkout forms.',
                 'In the end the original one-pager became a large project with a mature e-commerce structure and feature set.',
             ],
         },
         role: 'key',
-        tags: ['Yandex Maps', 'P2P', 'Support', 'PHP', 'Laravel', 'Redesign'],
+        tags: ['Frontend', 'SCSS', 'JavaScript', 'Yandex Maps', 'B2B', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://kompozit.online',
         image: {
             src: '/static/img/cases/composit/cover.jpg',
@@ -669,7 +765,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
-        tags: ['media', 'content', 'Support'],
+        tags: ['Frontend', 'SCSS', 'media', 'content', 'Microdata', 'Support'],
         liveUrl: 'https://zagranitsa.pro/',
         image: {
             src: '/static/img/cases/zagranitsa/cover.jpg',
@@ -720,7 +816,7 @@ export const CASES: ICase[] = [
         slug: 'artlife',
         metaDescription: {
             ru: 'Полный редизайн сайта Artlife. Как я обновил главную страницу, каталог сырья и карточки, сохранив единый стиль во всех разделах.',
-            en: 'Redesigning the Artlife biotechnology website, from the homepage and raw materials catalogue to detail pages and editorial layouts.',
+            en: 'Implementing the redesign of the Artlife biotechnology website, from the homepage and raw materials catalogue to detail pages and editorial layouts.',
         },
         title: { ru: 'Artlife', en: 'Artlife' },
         teaser: {
@@ -729,18 +825,16 @@ export const CASES: ICase[] = [
         },
         description: {
             ru: [
-                'В рамках проекта я выполнил полный редизайн корпоративного сайта биотехнологического направления Artlife. Работа охватила все основные разделы и типы страниц: главную страницу, каталог, детальные страницы и текстовые разделы.',
-                'Основное внимание уделялось обновлению визуальной концепции, проработке структуры страниц и пользовательских интерфейсов. При редизайне важно было сохранить целостность сайта, обеспечить единый подход к оформлению разных разделов и сделать взаимодействие с контентом более последовательным и удобным.',
-                'В результате все страницы проекта получили обновлённый дизайн, объединённый общей визуальной системой.',
+                'Я реализовал новый дизайн корпоративного сайта Artlife. Обновил вёрстку главной страницы, каталога сырья, карточек и текстовых разделов.',
+                'В каталоге доработал интерфейс фильтров и оформление карточек сырья. Следил за тем, чтобы общие элементы выглядели и работали одинаково во всех разделах.',
             ],
             en: [
-                'I delivered a full redesign of the Artlife biotech corporate site. The work covered every major section and page type: homepage, catalogue, detail pages and text sections.',
-                'Focus was on refreshing the visual concept, page structure and UI. The redesign had to keep the site coherent, apply one look across sections and make content interaction more consistent and usable.',
-                'In the end every page shipped with an updated design under a shared visual system.',
+                'I implemented the new design for the Artlife corporate website, updating the homepage, raw materials catalogue, detail pages and editorial layouts.',
+                'I refined the catalogue filters and raw material cards, keeping shared components consistent across sections.',
             ],
         },
         role: 'key',
-        tags: ['Support', 'Redesign'],
+        tags: ['Frontend', 'SCSS', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://biotech.artlife.ru/',
         image: {
             src: '/static/img/cases/artlife/cover.jpg',
@@ -815,7 +909,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
-        tags: ['Support'],
+        tags: ['Frontend', 'SCSS', 'JavaScript', 'Support'],
         liveUrl: 'https://kdc-hm.ru/',
         image: {
             src: '/static/img/cases/october/cover.jpg',
@@ -884,7 +978,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
-        tags: ['education', 'forms', 'Support'],
+        tags: ['Frontend', 'SCSS', 'education', 'forms', 'Microdata', 'Support'],
         liveUrl: 'https://dvizhenie.school',
         image: {
             src: '/static/img/cases/dvizh/cover.jpg',
@@ -940,8 +1034,8 @@ export const CASES: ICase[] = [
     {
         slug: 'eldis',
         metaDescription: {
-            ru: 'Редизайн главной страницы и раздела «Решения» сайта Eldis. Интеграция Яндекс SmartCaptcha и настройка составных целей в Метрике.',
-            en: 'Redesigning the Eldis homepage and solutions section, integrating Yandex SmartCaptcha and setting up multi-step goals in Yandex Metrica.',
+            ru: 'Как я обновил вёрстку главной страницы и раздела «Решения» сайта Eldis, подключил виджет Яндекс SmartCaptcha и настроил составные цели в Метрике.',
+            en: 'Implementing new layouts for the Eldis homepage and Solutions section, adding the Yandex SmartCaptcha widget and setting up multi-step goals in Yandex Metrica.',
         },
         title: { ru: 'Eldis', en: 'Eldis' },
         teaser: {
@@ -950,16 +1044,16 @@ export const CASES: ICase[] = [
         },
         description: {
             ru: [
-                'В рамках работы над корпоративным сайтом Eldis я выполнил редизайн главной страницы и страницы «Решения», обновив их визуальную подачу и структуру интерфейса.',
-                'Помимо работы с дизайном, занимался техническими доработками проекта: интегрировал Яндекс SmartCaptcha и подключил Яндекс Метрику непосредственно в код сайта. Также настроил составные цели для отслеживания ключевых действий пользователей и более точного анализа взаимодействия с сайтом.',
+                'На сайте Eldis я реализовал новый дизайн главной страницы и раздела «Решения». Обновил структуру страниц и вёрстку блоков.',
+                'Подключил виджет Яндекс SmartCaptcha и добавил на страницы счётчик Яндекс Метрики. Настроил составные цели, чтобы отслеживать последовательность действий пользователей.',
             ],
             en: [
-                'On the Eldis corporate site I redesigned the homepage and the Solutions page, refreshing their look and interface structure.',
-                'Beyond design, I handled technical work: integrated Yandex SmartCaptcha and wired Yandex Metrica into the site code. I also set up composite goals to track key user actions and get a clearer picture of how people use the site.',
+                'I implemented the new designs for the Eldis homepage and Solutions section, updating the page structure and individual components.',
+                'I added the Yandex SmartCaptcha widget and the Yandex Metrica tracking script to the pages. I configured multi-step goals to track sequences of user actions.',
             ],
         },
         role: 'key',
-        tags: ['Support', 'Redesign'],
+        tags: ['Frontend', 'SCSS', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://eldis24.ru',
         image: {
             src: '/static/img/cases/eldis/cover.jpg',
@@ -1028,7 +1122,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
-        tags: ['Support'],
+        tags: ['Frontend', 'SCSS', 'JavaScript', 'Microdata', 'Support'],
         liveUrl: 'https://www.gtenergo.ru',
         image: {
             src: '/static/img/cases/gtenergo/cover.jpg',
@@ -1076,8 +1170,8 @@ export const CASES: ICase[] = [
     {
         slug: 'daigo',
         metaDescription: {
-            ru: 'Развитие сайта Daigo после запуска. Как я доработал создание и оформление заказов, обновил компоненты и реализовал тёмную тему.',
-            en: 'Improving the Daigo website after launch, from order creation and checkout to updating interface components and implementing dark mode.',
+            ru: 'Поддержка интерфейса Daigo после запуска. Как я доработал формы заказа, обновил компоненты и реализовал тёмную тему.',
+            en: 'Frontend support for Daigo after launch, including updates to order forms, checkout screens and UI components, plus a new dark theme.',
         },
         title: { ru: 'Daigo', en: 'Daigo' },
         teaser: {
@@ -1086,18 +1180,18 @@ export const CASES: ICase[] = [
         },
         description: {
             ru: [
-                'После запуска проекта я занимался его техническим сопровождением и дальнейшей доработкой. Основное внимание уделял развитию пользовательских сценариев, в частности функциональности создания и оформления заказов.',
+                'После запуска Daigo я поддерживал фронтенд сайта. Основной задачей была доработка форм, которые покупатели заполняют при создании и оформлении заказа.',
                 'Также в рамках работы реализовал тёмную тему интерфейса и вносил изменения в существующие компоненты сайта.',
                 'Позднее заказчик принял решение прекратить дальнейшее развитие проекта. В текущей версии Daigo сохранился в формате сайта-визитки, размещённого на тестовом домене.',
             ],
             en: [
-                'After launch I handled technical support and further development. Focus was on user flows — especially creating and placing orders.',
+                'After launch I maintained the Daigo frontend. Most of my work focused on the forms customers use to create orders and complete checkout.',
                 'I also shipped a dark theme and updated existing site components.',
                 'Later the client stopped further development. Daigo now remains as a brochure site on a staging domain.',
             ],
         },
         role: 'support',
-        tags: ['Support'],
+        tags: ['Frontend', 'SCSS', 'Microdata', 'Support'],
         liveUrl: 'https://daigo.chipsa.design',
         image: {
             src: '/static/img/cases/daigo/cover.jpg',
@@ -1156,7 +1250,11 @@ export const getCaseBySlug = (slug: string): ICase | undefined => CASES.find((it
 
 export const FEATURED_CASES = CASES.filter((item) => item.featured);
 
-export const BUILT_CASES = CASES.filter((item) => item.role === 'built');
+const isTelegramMiniApp = (item: ICase): boolean => item.tags.includes('Telegram Mini App');
+
+export const BUILT_CASES = CASES.filter((item) => item.role === 'built' && !isTelegramMiniApp(item));
+
+export const TELEGRAM_CASES = CASES.filter(isTelegramMiniApp);
 
 const KEY_CASE_SLUGS = ['composit', 'vki', 'eldis', 'artlife', 'dvizh'] as const;
 

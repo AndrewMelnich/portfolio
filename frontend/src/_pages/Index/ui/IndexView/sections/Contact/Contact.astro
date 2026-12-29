@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { SOCIALS } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
@@ -18,14 +19,18 @@ const telegram = SOCIALS.find((item) => item.id === 'telegram');
 
 const channels = [
     {
-        id: 'email',
+        label: locale === 'en' ? 'Services' : 'Услуги',
+        href: getRelativeLocaleUrl(locale, '/razrabotka-saytov-pod-klyuch/'),
+        value: locale === 'en' ? 'Website design and development' : 'Разработка сайтов под ключ',
+        external: false,
+    },
+    {
         label: 'Email',
         href: 'mailto:andrew.melnich@yandex.ru',
         value: 'andrew.melnich@yandex.ru',
         external: false,
     },
     {
-        id: 'telegram',
         label: 'Telegram',
         href: telegram?.href ?? 'https://t.me/andrew_melnich',
         value: '@andrew_melnich',

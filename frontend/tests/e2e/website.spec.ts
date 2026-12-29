@@ -6,9 +6,11 @@ test('returns to the service portfolio after following an in-page price link and
     const route = '/razrabotka-saytov-pod-klyuch/';
 
     await openRoute(page, '/');
-    await page.getByRole('link', { name: 'Разработка сайтов под ключ' }).click();
+    await page.locator('.hero').getByRole('link', { name: 'Разработка сайтов под ключ' }).click();
     await page.getByRole('link', { name: 'от 60 000 ₽' }).click();
-    await expect(page.getByRole('heading', { name: 'Сколько стоит сайт' })).toBeInViewport();
+    await expect(page.getByRole('heading', { name: 'Сколько стоит сделать сайт?' })).toBeInViewport();
+    await expect(page.locator('.quote__intro')).toContainText('от 65 000 ₽');
+    await expect(page.locator('.quote__intro')).toContainText('от 120 000 ₽');
     await expect(page).toHaveURL(route);
 
     const project = page.getByRole('link', { name: /TNF/ });
@@ -26,6 +28,51 @@ test('returns to the service portfolio after following an in-page price link and
     expect(errors).toEqual([]);
 });
 
+test.describe('service portfolio transitions', () => {
+    test.use({ reducedMotion: 'no-preference' });
+
+    test('animates the cover from the project card into the case', async ({ page }) => {
+        await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
+        const project = page.getByRole('link', { name: /TNF/ });
+
+        await project.scrollIntoViewIfNeeded();
+        const animations = await page.evaluateHandle(() => {
+            const started: string[] = [];
+
+            document.addEventListener('animationstart', (event) => started.push(event.pseudoElement));
+
+            return started;
+        });
+
+        await project.click();
+        await expect(page).toHaveURL('/cases/tnf/');
+        await expect.poll(() => animations.jsonValue()).toContain('::view-transition-group(case-active-image)');
+    });
+});
+
+for (const width of [1440, 375]) {
+    test(`switches languages on the service page at ${width}px`, async ({ page }) => {
+        const route = '/razrabotka-saytov-pod-klyuch/';
+
+        await page.setViewportSize({ width, height: 812 });
+        await openRoute(page, route);
+        const switchTo = async (lang: string) => {
+            const menu = page.locator('.js-header-burger');
+
+            if (await menu.isVisible()) await menu.click();
+            await page.locator(`a[hreflang="${lang}"]`).click();
+            await expect(page.locator('html')).toHaveAttribute('lang', lang);
+        };
+
+        await switchTo('en');
+        await expect(page).toHaveURL(`/en${route}`);
+        await expect(page.locator('h1')).toHaveText('Website design and development');
+        await expect(page.getByRole('link', { name: /TNF/ })).toHaveAttribute('href', '/en/cases/tnf/');
+        await switchTo('ru');
+        await expect(page).toHaveURL(route);
+        await expect(page.locator('h1')).toHaveText('Разработка сайтов под ключ');
+    });
+}
 
 test('recalculates a landing page and carries the selected options into the draft', async ({ page }) => {
     await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
@@ -83,4 +130,26 @@ test('adds administration and infrastructure to the corporate price', async ({ p
     await dialog.getByRole('checkbox', { name: /Панель управления/ }).uncheck();
     await expect(total).toHaveText('от 120 000 ₽');
     await expect(dialog.getByLabel('Есть сервер или хостинг?')).toBeHidden();
+});
+
+test('opens the landing page estimate with the keyboard and matches the calculator', async ({ page }) => {
+    await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
+    const question = page.getByText('Сколько стоит лендинг, если у меня нет ни дизайна, ни текстов?');
+    const answer = page.getByText(/Лендинг из 5 блоков стоит/);
+
+    await expect(answer).toBeHidden();
+    await question.press('Enter');
+    await expect(answer).toBeVisible();
+    await page.getByRole('button', { name: 'Рассчитать стоимость' }).first().click();
+    const dialog = page.getByRole('dialog');
+
+    await dialog.getByRole('button', { name: 'Далее' }).click();
+
+    for (const name of [/Разработать макет/, /Написать тексты/, /Подобрать или создать/]) {
+        await dialog.getByLabel(name).check();
+    }
+    await expect(answer).toContainText(await dialog.getByLabel('Предварительная стоимость').innerText());
+    await page.keyboard.press('Escape');
+    await question.press('Space');
+    await expect(answer).toBeHidden();
 });

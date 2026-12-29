@@ -11,6 +11,11 @@
         scrollbar-gutter: stable;
     }
 
+    ::selection {
+        background-color: transparent;
+        color: $neon;
+    }
+
     :root {
         interpolate-size: allow-keywords;
         color-scheme: dark;

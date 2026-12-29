@@ -1,0 +1,92 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { estimate, offers, priceFrom } from '../Services/prices';
+import type { RawProps } from './types';
+
+type Props = HTMLAttributes<'section'> & RawProps;
+const { class: className, ...props } = Astro.props;
+const en = Astro.currentLocale === 'en';
+const landing = offers[0]!;
+const fullPrice = priceFrom(estimate(landing, landing.included, [0, 1, 2]).total, en);
+const questions = en
+    ? [
+          [
+              'How much does a landing page cost if I have no design or copy?',
+              `${fullPrice} for up to ${landing.included} sections. I’ll design the page, write the copy, choose images, set up an enquiry form and publish the site. Domain registration and hosting are separate.`,
+          ],
+          [
+              'Do I need a full website or will one page do?',
+              'If you offer one service, a single page can show your work, explain your prices and let people get in touch. If customers need to compare products or browse a catalogue, I’d give each product its own page.',
+          ],
+          [
+              'What do you need from me to get started?',
+              'Tell me what you sell and how customers usually order. If you already have a price list, photos or a link to your current site, send them along. A short message is enough to start.',
+          ],
+          [
+              'Why does a site with a catalogue cost more?',
+              'The example above includes filters and an admin panel. Customers can narrow down their choices, and you can add products and update prices yourself. For a small range, a simple page with photos and prices may be enough.',
+          ],
+          [
+              'What will I pay for after launch?',
+              'You’ll need to renew your domain and pay for hosting. The cost depends on the provider and plan. If you already have hosting, I’ll check whether it works for the new site.',
+          ],
+          [
+              'Will people find my site on Google or Yandex?',
+              'I’ll set up the pages so search engines can read them. Google and Yandex decide when to list them and where they rank.',
+          ],
+      ]
+    : [
+          [
+              'Сколько стоит лендинг, если у меня нет ни дизайна, ни текстов?',
+              `Лендинг из ${landing.included} блоков стоит ${fullPrice}. Я подготовлю макет, напишу тексты, подберу изображения, подключу форму заявки и опубликую сайт. Домен и хостинг оплачиваются отдельно.`,
+          ],
+          [
+              'Как понять, хватит ли мне лендинга?',
+              'Если вы делаете кухни на заказ, на одной странице можно показать работы, объяснить, от чего зависит цена, и предложить вызвать замерщика. А если вы продаёте готовые кухни, удобнее сделать каталог с размерами и ценой каждой модели.',
+          ],
+          [
+              'Что нужно подготовить, чтобы заказать сайт?',
+              'Для начала расскажите, чем занимаетесь и как клиенты обычно делают заказ. Если есть прайс, фотографии работ или ссылка на старый сайт, присылайте. Если пока ничего нет, начнём с разговора.',
+          ],
+          [
+              'Почему сайт с каталогом стоит дороже?',
+              'В примере выше в цену входят фильтры и панель управления. Покупатель сможет, например, выбрать кухни по ширине. А вы сможете сами добавлять товары и менять цены. Если товаров всего пять, возможно, хватит страницы с фото и ценами.',
+          ],
+          [
+              'За что придётся платить после запуска?',
+              'Нужно будет продлевать домен и оплачивать хостинг. Сумма зависит от тарифа. Если у вас уже есть хостинг, я проверю, подойдёт ли он для нового сайта.',
+          ],
+          [
+              'Сайт появится в Google и Яндексе?',
+              'Я настрою сайт так, чтобы поисковики могли прочитать его страницы. Когда они появятся в поиске и на каких местах, решают Google и Яндекс.',
+          ],
+      ];
+---
+
+<section
+    class:list={['website__section', 'faq', className]}
+    {...props}
+    data-key-visual-shape="/static/img/key-visual-hands.jpg"
+>
+    <div class="website__content">
+        <h2 class="website__heading h2">{en ? 'Frequently asked questions' : 'Частые вопросы'}</h2>
+        {questions.map(([question, answer], index) => (
+            <details class="faq__item">
+                <summary class="faq__question text-l">
+                    <span class="faq__number text-s" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {question}
+                    <span class="faq__toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="faq__answer">
+                    <p class="faq__text text-m text-description">{answer}</p>
+                </div>
+            </details>
+        ))}
+    </div>
+</section>
+
+<style lang="scss" is:global>
+    @use './Faq';
+</style>

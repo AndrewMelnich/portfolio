@@ -29,6 +29,7 @@ const { class: className, ...props } = Astro.props;
     };
 
     void boot();
+    document.addEventListener('key-visual:sync', () => syncFromPage());
     document.addEventListener('astro:page-load', () => {
         void boot();
     });

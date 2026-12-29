@@ -1,27 +1,44 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getCaseBySlug, previewUrl } from '@/entities/case';
+import type { AppLocale } from '@/shared/config';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
+const locale = Astro.currentLocale as AppLocale;
+const en = locale === 'en';
 const { class: className, ...props } = Astro.props;
 const projects = [
     {
         project: getCaseBySlug('tnf'),
-        role: 'Разработал интерактивную карту выставки и страницу Live с 3D-графикой.',
+        role: en
+            ? 'I built an interactive exhibition map and the Live page with 3D graphics.'
+            : 'Разработал интерактивную карту выставки и страницу Live с 3D-графикой.',
     },
-    { project: getCaseBySlug('artlife'), role: 'Обновил главную страницу, каталог сырья и карточки товаров.' },
+    {
+        project: getCaseBySlug('artlife'),
+        role: en
+            ? 'I updated the homepage, raw materials catalogue and product pages.'
+            : 'Обновил главную страницу, каталог сырья и карточки товаров.',
+    },
     {
         project: getCaseBySlug('dvizh'),
-        role: 'Два года поддерживал сайт школы «Движение». Дорабатывал каталог курсов и формы записи.',
+        role: en
+            ? 'I maintained the Dvizh Online School website for two years, improving the course catalogue and enrolment forms.'
+            : 'Два года поддерживал сайт школы «Движение». Дорабатывал каталог курсов и формы записи.',
     },
     {
         project: getCaseBySlug('soma'),
-        role: 'Telegram Mini App с личным и общим календарём для пары.',
+        role: en
+            ? 'Telegram Mini App with private and shared calendars for couples.'
+            : 'Telegram Mini App с личным и общим календарём для пары.',
     },
     {
         project: getCaseBySlug('trenlog'),
-        role: 'Дневник тренировок в Telegram с календарём, шаблонами и статистикой.',
+        role: en
+            ? 'Telegram workout journal with a calendar, templates and progress stats.'
+            : 'Дневник тренировок в Telegram с календарём, шаблонами и статистикой.',
     },
 ];
 ---
@@ -32,13 +49,18 @@ const projects = [
     data-key-visual-shape="/static/img/key-visual-windows.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">Примеры работ</h2>
+        <h2 class="website__heading h2">{en ? 'Selected work' : 'Примеры работ'}</h2>
         {projects.map(
             ({ project, role }) =>
                 project && (
-                    <a class="website__project" href={`/cases/${project.slug}/`} data-press>
+                    <a
+                        class="website__project js-case-card"
+                        href={getRelativeLocaleUrl(locale, `/cases/${project.slug}/`)}
+                        data-case-slug={project.slug}
+                        data-press
+                    >
                         <img
-                            class="website__cover"
+                            class="website__cover js-case-card__image"
                             src={previewUrl(project.image.src, 480)}
                             alt=""
                             width={project.image.width}
@@ -46,14 +68,14 @@ const projects = [
                             loading="lazy"
                         />
                         <div>
-                            <h3 class="h4">{project.title.ru}</h3>
-                            <p class="website__description">{role}</p>
+                            <h3 class="h4">{project.title[locale]}</h3>
+                            <p class="website__description text-m text-description">{role}</p>
                         </div>
                     </a>
                 ),
         )}
-        <a class="website__more link link--underlined" href="/cases/">
-            Все кейсы
+        <a class="website__more text-lead link link--underlined" href={getRelativeLocaleUrl(locale, '/cases/')}>
+            {en ? 'All case studies' : 'Все кейсы'}
         </a>
     </div>
 </section>

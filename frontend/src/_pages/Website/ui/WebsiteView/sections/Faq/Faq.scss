@@ -1,0 +1,137 @@
+@use 'app/css/base/variables' as *;
+@use 'app/css/utils/mixins' as *;
+
+.website__section.faq {
+    justify-content: flex-start;
+}
+
+.faq__item {
+    --indent: clamp(34px, 2.6vw, 48px);
+
+    border-bottom: 1px solid rgb(255 255 255 / 20%);
+
+    &:first-of-type {
+        border-top: 1px solid rgb(255 255 255 / 20%);
+    }
+
+    &[open] {
+        border-bottom-color: $neon;
+    }
+
+    &::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        content-visibility: visible;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    &[open]::details-content {
+        grid-template-rows: 1fr;
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+.faq__question {
+    display: grid;
+    grid-template-columns: var(--indent) 1fr auto;
+    align-items: center;
+    padding-block: 20px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $neon;
+        outline-offset: 3px;
+    }
+
+    @include hover {
+        :where(.faq__toggle) {
+            border-color: $neon;
+            background-color: rgba($neon, 0.18);
+        }
+    }
+
+    @include mobile {
+        padding-block: 16px;
+    }
+}
+
+.faq__number {
+    color: rgb(255 255 255 / 55%);
+    font-variant-numeric: tabular-nums;
+
+    [open] & {
+        color: $neon;
+    }
+}
+
+.faq__toggle {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-left: 16px;
+    border: 1px solid rgb(255 255 255 / 32%);
+    border-radius: 50%;
+
+    &::before,
+    &::after {
+        content: '';
+        grid-area: 1 / 1;
+        width: 14px;
+        height: 1px;
+        background: currentColor;
+    }
+
+    &::after {
+        transform: rotate(90deg);
+    }
+
+    .faq__item[open] & {
+        border-color: $neon;
+        background-color: $neon;
+        color: $body-bg;
+
+        &::after {
+            transform: rotate(0);
+        }
+    }
+}
+
+.faq__answer {
+    overflow: hidden;
+}
+
+.faq__text {
+    max-width: 54ch;
+    margin-inline: var(--indent);
+    padding-bottom: 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .faq__item::details-content {
+        transition:
+            grid-template-rows 420ms $app-default-easing,
+            opacity 300ms ease,
+            visibility 420ms;
+    }
+
+    .faq__item,
+    .faq__number,
+    .faq__toggle {
+        transition:
+            color $app-default-duration,
+            border-color $app-default-duration,
+            background-color $app-default-duration;
+    }
+
+    .faq__toggle::after {
+        transition: transform 360ms $app-default-easing;
+    }
+}

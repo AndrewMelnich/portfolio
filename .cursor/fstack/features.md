@@ -13,7 +13,7 @@ Single map of user-facing frontend behavior. The agent proves a behavior by driv
 | Home route          | `/` shows name heading, intro landmark, Cases/Contact CTAs                                                  | [recipe](#home-route)  |
 | Site header         | logo home, primary nav (Обо мне / Кейсы / Контакт), language switch                                         | [recipe](#site-header) |
 | Skip link           | Tab/Enter to `#main`                                                                                        | [recipe](#skip-link)   |
-| Cases catalog       | `/cases/` lists built and support groups                                                                    | [recipe](#cases-catalog) |
+| Cases catalog       | `/cases/` and `/en/cases/` list case groups and filter them by category                                        | [recipe](#cases-catalog) |
 | Website development | Russian home → website formats, case studies and contacts | [recipe](#website-development) |
 
 ## Handles
@@ -57,7 +57,11 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 ### Cases catalog
 
 - `$CTRL browser --viewport 1440 goto /cases/` → HTTP 200.
-- `$CTRL browser snapshot --aria` → headings for built and support case groups visible in `main`.
+- `$CTRL browser snapshot --aria` → «Все» selected, groups visible in `main`, Telegram Mini Apps last.
+- Select radio «Mini-app Telegram» → SOMA and Тренлог are visible. Select radio «Все» → the full catalog returns.
+- Select radio «Полная реализация» → three websites followed by a separate Telegram group with SOMA and Тренлог. Open «TNF», then switch gallery slides using «Следующий слайд».
+- Select radio «Ключевая реализация» → only the five websites in that group are visible.
+- Repeat the Telegram filter on `/en/cases/` at mobile width and open Trenlog.
 
 ### Website development
 
