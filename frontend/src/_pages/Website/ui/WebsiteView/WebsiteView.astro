@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import PageNavigation from '@/shared/ui/PageNavigation';
 import Author from './sections/Author';
 import Contact from './sections/Contact';
 import Faq from './sections/Faq';
@@ -21,8 +22,8 @@ const published = reviews.filter((review) => review.locale === Astro.currentLoca
     <Hero />
     <Services />
     <Projects />
-    <Formats />
-    <Author />
+    <Formats id="formats" />
+    <Author id="author" />
     {published.length > 0 && (
         <section class="website__section" data-key-visual-shape="/static/img/key-visual-hands.jpg">
             <div class="website__content">
@@ -36,9 +37,21 @@ const published = reviews.filter((review) => review.locale === Astro.currentLoca
             </div>
         </section>
     )}
-    <Steps />
+    <Steps id="steps" />
     <Faq id="faq" />
     <Contact />
+    <PageNavigation
+        items={[
+            { id: 'intro', label: en ? 'Overview' : 'Начало' },
+            { id: 'prices', label: en ? 'Pricing' : 'Стоимость' },
+            { id: 'projects', label: en ? 'Work' : 'Работы' },
+            { id: 'formats', label: en ? 'Services' : 'Услуги' },
+            { id: 'author', label: en ? 'About me' : 'Обо мне' },
+            { id: 'steps', label: en ? 'Process' : 'Этапы' },
+            { id: 'faq', label: en ? 'FAQ' : 'Вопросы' },
+            { id: 'discuss', label: en ? 'Contact' : 'Контакты' },
+        ]}
+    />
 </div>
 
 <style lang="scss" is:global>

@@ -8,8 +8,6 @@ export type NavItem = {
     label: string;
 };
 
-export const NAV_HASH_IDS = ['about', 'work', 'contact'] as const;
-
 export const SECTION_SPY_ORDER = ['about', 'work', 'contact'] as const;
 
 const LABELS: Record<NavItemId, Record<AppLocale, string>> = {

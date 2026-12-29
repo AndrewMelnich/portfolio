@@ -14,7 +14,7 @@ Single map of user-facing frontend behavior. The agent proves a behavior by driv
 | Site header         | logo home, primary nav (Обо мне / Кейсы / Контакт), language switch                                         | [recipe](#site-header) |
 | Skip link           | Tab/Enter to `#main`                                                                                        | [recipe](#skip-link)   |
 | Cases catalog       | `/cases/` and `/en/cases/` list case groups and filter them by category                                        | [recipe](#cases-catalog) |
-| Website development | Russian home → website formats, case studies and contacts | [recipe](#website-development) |
+| Website development | Russian home → section navigation, website formats, case studies and contacts | [recipe](#website-development) |
 
 ## Handles
 
@@ -66,5 +66,6 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 ### Website development
 
 - `goto /` → `click --role link --name "Разработка сайтов под ключ"` → heading "Разработка сайтов под ключ".
-- `click --role link --name "от 60 000 ₽"` → heading "Сколько стоит сделать сайт?". Scroll to "Примеры работ", open TNF and go back.
+- `click --role link --name "от 60 000 ₽"` → heading "Сколько стоит сделать сайт?". Scroll to "Примеры работ", open РЭН and go back.
 - `goto /razrabotka-saytov-pod-klyuch/` → `click --role link --name "Обсудить проект"` → Telegram and andrew.melnich@yandex.ru.
+- On the home and pricing pages, click «Показать навигацию по разделам» → the bottom panel shows the current section. Use «Следующий раздел» and «Предыдущий раздел» → the heading and panel label change together. Press Escape → the panel collapses.

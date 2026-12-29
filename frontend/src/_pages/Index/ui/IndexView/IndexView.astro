@@ -1,11 +1,12 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import type { AppLocale } from '@/shared/config';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getNavItems, type AppLocale } from '@/shared/config';
+import PageNavigation from '@/shared/ui/PageNavigation';
 import About from './sections/About';
 import Contact from './sections/Contact';
 import FeaturedCases from './sections/FeaturedCases';
 import Hero from './sections/Hero';
-import PageNavigation from './sections/PageNavigation';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'div'> & RawProps;
@@ -19,7 +20,7 @@ const locale = Astro.currentLocale as AppLocale;
     <About />
     <FeaturedCases />
     <Contact locale={locale} />
-    <PageNavigation />
+    <PageNavigation items={getNavItems(locale, getRelativeLocaleUrl(locale, '/'))} />
 </div>
 
 <style lang="scss" is:global>

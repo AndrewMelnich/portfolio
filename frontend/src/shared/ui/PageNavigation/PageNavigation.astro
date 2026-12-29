@@ -1,16 +1,13 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { getRelativeLocaleUrl } from 'astro:i18n';
-import { getNavItems, type AppLocale } from '@/shared/config';
+import type { AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'nav'> & RawProps;
 
-const { class: className, ...props } = Astro.props;
+const { class: className, items: navItems, ...props } = Astro.props;
 const locale = Astro.currentLocale as AppLocale;
-const homeHref = getRelativeLocaleUrl(locale, '/');
-const navItems = getNavItems(locale, homeHref);
 const sectionsLabel = locale === 'en' ? 'On this page' : 'На странице';
 const prevLabel = locale === 'en' ? 'Previous section' : 'Предыдущий раздел';
 const nextLabel = locale === 'en' ? 'Next section' : 'Следующий раздел';
@@ -18,12 +15,7 @@ const expandLabel = locale === 'en' ? 'Show section navigation' : 'Показа�
 const initialLabel = navItems[0]?.label ?? '';
 ---
 
-<nav
-    class:list={['page-nav', 'js-page-nav', className]}
-    aria-label={sectionsLabel}
-    data-home-href={homeHref}
-    {...props}
->
+<nav class:list={['page-nav', 'js-page-nav', className]} aria-label={sectionsLabel} {...props}>
     <button
         type="button"
         class="page-nav__reveal js-page-nav-reveal"
@@ -86,7 +78,6 @@ const initialLabel = navItems[0]?.label ?? '';
                     type="button"
                     class="page-nav__link js-page-nav-link label-m"
                     data-nav-id={item.id}
-                    data-nav-href={item.href}
                     data-nav-label={item.label}
                     tabindex="-1"
                 >
@@ -102,13 +93,10 @@ const initialLabel = navItems[0]?.label ?? '';
 </style>
 
 <script>
-    import { NAV_HASH_IDS, SECTION_SPY_ORDER } from '@/shared/config';
-
     const EXPANDED_CLASS = 'is-expanded';
     const SELECTED_CLASS = 'page-nav__link--selected';
     const LABEL_EXIT = 'is-exit';
     const LABEL_ENTER = 'is-enter-start';
-    const ITEM_IDS = ['home', ...NAV_HASH_IDS] as const;
     const LABEL_SWAP_MS = 180;
 
     let bootAbort: AbortController | null = null;
@@ -131,7 +119,12 @@ const initialLabel = navItems[0]?.label ?? '';
 
         if (!reveal || !pill || !labelEl || !prevBtn || !nextBtn || !links.length) return;
 
-        let currentId: string = links[0]?.dataset.navId || 'home';
+        const itemIds = links.map((link) => link.dataset.navId ?? '');
+        const [firstId, ...sectionIds] = itemIds;
+
+        if (!firstId) return;
+
+        let currentId = firstId;
         let expanded = false;
         let visibleSections = new Set<string>();
         let programmaticLock: string | null = null;
@@ -263,11 +256,12 @@ const initialLabel = navItems[0]?.label ?? '';
         const scrollToId = (id: string) => {
             beginProgrammaticNav(id);
 
-            if (id === 'home') {
-                const homeHref = root.dataset.homeHref || window.location.pathname;
+            const path = window.location.pathname + window.location.search;
+            const behavior = prefersReducedMotion() ? 'instant' : 'smooth';
 
-                window.history.replaceState(null, '', homeHref);
-                window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+            if (id === firstId) {
+                window.history.replaceState(history.state, '', path);
+                window.scrollTo({ top: 0, left: 0, behavior });
 
                 return;
             }
@@ -280,14 +274,14 @@ const initialLabel = navItems[0]?.label ?? '';
                 return;
             }
 
-            window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${id}`);
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            window.history.replaceState(history.state, '', `${path}#${id}`);
+            section.scrollIntoView({ behavior, block: 'start' });
         };
 
         const step = (delta: number) => {
-            const index = ITEM_IDS.indexOf(currentId as (typeof ITEM_IDS)[number]);
+            const index = itemIds.indexOf(currentId);
             const from = index === -1 ? 0 : index;
-            const next = ITEM_IDS[(from + delta + ITEM_IDS.length) % ITEM_IDS.length];
+            const next = itemIds[(from + delta + itemIds.length) % itemIds.length];
 
             if (next) scrollToId(next);
         };
@@ -297,16 +291,16 @@ const initialLabel = navItems[0]?.label ?? '';
 
             let next: string | null = null;
 
-            for (const id of SECTION_SPY_ORDER) {
+            for (const id of sectionIds) {
                 if (visibleSections.has(id)) next = id;
             }
 
-            setLabel(next ?? 'home');
+            setLabel(next ?? firstId);
         };
 
-        const sections = SECTION_SPY_ORDER.map((id) => document.getElementById(id)).filter(
-            (node): node is HTMLElement => Boolean(node),
-        );
+        const sections = sectionIds
+            .map((id) => document.getElementById(id))
+            .filter((node): node is HTMLElement => Boolean(node));
 
         if (!sections.length) {
             root.hidden = true;
@@ -344,10 +338,10 @@ const initialLabel = navItems[0]?.label ?? '';
 
         const hash = window.location.hash.slice(1);
 
-        if (hash && (SECTION_SPY_ORDER as readonly string[]).includes(hash)) {
+        if (hash && sectionIds.includes(hash)) {
             setLabel(hash);
         } else {
-            setLabel('home');
+            setLabel(firstId);
         }
 
         const SWIPE_DISMISS_PX = 56;
@@ -418,6 +412,7 @@ const initialLabel = navItems[0]?.label ?? '';
             'click',
             () => {
                 setExpanded(true);
+                nextBtn.focus({ preventScroll: true });
             },
             { signal },
         );
