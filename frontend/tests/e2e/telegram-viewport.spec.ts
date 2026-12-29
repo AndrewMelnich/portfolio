@@ -36,3 +36,25 @@ test('keeps Telegram section heights stable through resizing and navigation', as
     await expect(hero).toHaveCSS('min-height', '844px');
     await expect(visual).toHaveCSS('height', '844px');
 });
+
+test('keeps the service page layout stable when Telegram hides its toolbar', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(window, 'TelegramWebview', { value: {} }));
+    await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
+
+    const layout = () =>
+        page.locator('.website__hero, .website__visual, .website__section').evaluateAll((elements) =>
+            elements.map((element) => {
+                const { height, paddingTop, paddingBottom } = getComputedStyle(element);
+
+                return { height, paddingTop, paddingBottom };
+            }),
+        );
+
+    await expect(page.locator('html')).toHaveCSS('--mobile-vh', '8.44px');
+    const before = await layout();
+
+    await page.setViewportSize({ width: 390, height: 780 });
+    await expect(page.locator('html')).toHaveCSS('--vh', '7.8px');
+    expect(await layout()).toEqual(before);
+    await expect(page.locator('.website__hero')).toHaveCSS('min-height', '844px');
+});

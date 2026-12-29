@@ -9,7 +9,7 @@
 .website__visual {
     position: absolute;
     top: 0;
-    height: 100svh;
+    height: vh(100, 1svh);
     pointer-events: none;
 }
 
@@ -26,13 +26,13 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    min-height: 100svh;
-    padding-block: max(100px, 12svh);
+    min-height: vh(100, 1svh);
+    padding-block: max(100px, vh(12, 1svh));
 }
 
 .website__hero {
     justify-content: flex-end;
-    padding-bottom: 14svh;
+    padding-bottom: vh(14, 1svh);
 }
 
 .website__intro {
@@ -133,12 +133,12 @@
     }
 
     .website__visual {
-        height: 52svh;
+        height: vh(52, 1svh);
     }
 
     .website__hero {
-        padding-top: 46svh;
-        padding-bottom: 8svh;
+        padding-top: vh(46, 1svh);
+        padding-bottom: vh(8, 1svh);
     }
 
     .website__intro {
@@ -147,7 +147,7 @@
     }
 
     .website__section {
-        padding-block: 46svh 6svh;
+        padding-block: vh(46, 1svh) vh(6, 1svh);
     }
 
     .website__opening,
