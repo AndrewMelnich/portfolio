@@ -209,6 +209,22 @@ function onCaptureNavClick(event: MouseEvent) {
         return;
     }
 
+    if (
+        link.hasAttribute('data-history-back') &&
+        history.state?.index > 0 &&
+        !event.defaultPrevented &&
+        event.button === 0 &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.shiftKey &&
+        !event.altKey
+    ) {
+        event.preventDefault();
+        history.back();
+
+        return;
+    }
+
     if (isSamePageHomeLink(link)) {
         event.preventDefault();
 

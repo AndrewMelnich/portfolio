@@ -14,7 +14,7 @@ export function getStaticPaths() {
         {
             params: { name: 'website' },
             props: {
-                sources: ['mooncat', 'composit', 'artlife', 'tnf'].map(
+                sources: ['composit', 'artlife', 'ren', 'dvizh'].map(
                     (slug) => CASES.find((item) => item.slug === slug)!.image!.src,
                 ),
             },

@@ -28,11 +28,11 @@ test('returns to the service portfolio after following an in-page price link and
     await expect(page.locator('.quote__intro')).toContainText('от 120 000 ₽');
     await expect(page).toHaveURL(route);
 
-    const project = page.getByRole('link', { name: /TNF/ });
+    const project = page.getByRole('link', { name: /РЭН/ });
 
     await project.scrollIntoViewIfNeeded();
     await project.click();
-    await expect(page).toHaveURL('/cases/tnf/');
+    await expect(page).toHaveURL('/cases/ren/');
     await page.waitForFunction(() => !document.documentElement.hasAttribute('data-astro-transition'));
     await page.goBack();
     await expect(project).toBeInViewport();
@@ -43,12 +43,32 @@ test('returns to the service portfolio after following an in-page price link and
     expect(errors).toEqual([]);
 });
 
+test('case back link returns to pricing at the selected project', async ({ page }) => {
+    const route = '/razrabotka-saytov-pod-klyuch/';
+
+    await openRoute(page, route);
+    const project = page.getByRole('link', { name: /РЭН/ });
+
+    await project.scrollIntoViewIfNeeded();
+    await project.click();
+    await expect(page).toHaveURL('/cases/ren/');
+    await page.getByRole('link', { name: /Назад/ }).click();
+    await expect(page).toHaveURL(route);
+    await expect(project).toBeInViewport();
+});
+
+test('case back link opens the catalog on direct entry', async ({ page }) => {
+    await openRoute(page, '/cases/ren/');
+    await page.getByRole('link', { name: /Назад/ }).click();
+    await expect(page).toHaveURL('/cases/');
+});
+
 test.describe('service portfolio transitions', () => {
     test.use({ reducedMotion: 'no-preference' });
 
     test('animates the cover from the project card into the case', async ({ page }) => {
         await openRoute(page, '/razrabotka-saytov-pod-klyuch/');
-        const project = page.getByRole('link', { name: /TNF/ });
+        const project = page.getByRole('link', { name: /РЭН/ });
 
         await project.scrollIntoViewIfNeeded();
         const animations = await page.evaluateHandle(() => {
@@ -60,7 +80,7 @@ test.describe('service portfolio transitions', () => {
         });
 
         await project.click();
-        await expect(page).toHaveURL('/cases/tnf/');
+        await expect(page).toHaveURL('/cases/ren/');
         await expect.poll(() => animations.jsonValue()).toContain('::view-transition-group(case-active-image)');
     });
 });
@@ -82,7 +102,7 @@ for (const width of [1440, 375]) {
         await switchTo('en');
         await expect(page).toHaveURL(`/en${route}`);
         await expect(page.locator('h1')).toHaveText('Website design and development');
-        await expect(page.getByRole('link', { name: /TNF/ })).toHaveAttribute('href', '/en/cases/tnf/');
+        await expect(page.getByRole('link', { name: /Russian Energy Week/ })).toHaveAttribute('href', '/en/cases/ren/');
         await switchTo('ru');
         await expect(page).toHaveURL(route);
         await expect(page.locator('h1')).toHaveText('Разработка сайтов под ключ');
@@ -179,8 +199,8 @@ test('keeps the estimate while browsing cases and copies the draft', async ({ pa
     await dialog.getByRole('button', { name: 'Показать расчёт' }).click();
     await dialog.getByLabel('Комментарий к проекту').fill('Сайт мастерской');
     await page.keyboard.press('Escape');
-    await page.getByRole('link', { name: /Mooncat Apartments/ }).click();
-    await expect(page).toHaveURL('/cases/mooncat/');
+    await page.getByRole('link', { name: /Composit/ }).click();
+    await expect(page).toHaveURL('/cases/composit/');
     await page.waitForFunction(() => !document.documentElement.hasAttribute('data-astro-transition'));
     await page.goBack();
     await page.getByRole('button', { name: 'Рассчитать стоимость' }).click();

@@ -1,0 +1,44 @@
+import type { ICase } from '../../src/entities/case/model/types';
+
+const mooncatCover = {
+    src: '/static/img/cases/mooncat/cover.jpg',
+    width: 1440,
+    height: 900,
+    alt: { ru: 'Каталог апартаментов Mooncat', en: 'Mooncat apartment listings' },
+};
+
+export const mooncat: ICase = {
+    slug: 'mooncat',
+    title: { ru: 'Mooncat Apartments', en: 'Mooncat Apartments' },
+    metaDescription: {
+        ru: 'Как я разработал сайт апартаментов в Дананге с интерактивным 3D-туром, каталогом и выбором квартиры.',
+        en: 'How I built an apartment rental website in Da Nang with an interactive 3D tour and a searchable catalogue.',
+    },
+    teaser: {
+        ru: 'Сайт апартаментов в Дананге с 3D-туром и каталогом квартир.',
+        en: 'An apartment rental website in Da Nang with a 3D tour and listings.',
+    },
+    description: {
+        ru: [
+            'Для Mooncat Apartments я сделал сайт, где будущие гости могут осмотреть дом до поездки. На главной странице собрал интерактивный 3D-тур. Если гость уже знает, что ищет, он может сразу перейти к списку квартир.',
+            'В каталоге можно сравнить площадь квартир, этажи и виды из окон. У каждой квартиры есть своя страница с фотографиями и удобствами. Ссылку на неё можно отправить попутчику или написать владельцу в Telegram по поводу конкретной квартиры.',
+        ],
+        en: [
+            'I built a website for Mooncat Apartments where guests can explore the building before they travel. They can take an interactive 3D tour or go straight to the listings.',
+            'Guests can compare floor areas, levels and views. Each apartment has a page with photos and amenities that visitors can share or use to ask the owner about that apartment on Telegram.',
+        ],
+    },
+    role: 'built',
+    tags: ['Astro', 'TypeScript', 'Three.js', '3D'],
+    liveUrl: 'https://mooncat.andrewmelnichenko.com/',
+    image: mooncatCover,
+    gallery: [
+        mooncatCover,
+        {
+            src: '/static/img/cases/mooncat/gallery-01.jpg',
+            width: 1440,
+            height: 900,
+            alt: { ru: 'Страница квартиры № 201', en: 'Apartment 201 details' },
+        },
+    ],
+};

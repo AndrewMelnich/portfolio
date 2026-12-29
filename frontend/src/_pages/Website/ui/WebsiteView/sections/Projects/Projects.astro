@@ -11,12 +11,6 @@ const en = locale === 'en';
 const { class: className, ...props } = Astro.props;
 const projects = [
     {
-        project: getCaseBySlug('mooncat'),
-        role: en
-            ? 'Guests can explore the building in 3D, choose an apartment and contact the owner.'
-            : 'Сделал сайт апартаментов в Дананге. Гости могут осмотреть дом в 3D, выбрать квартиру и написать владельцу.',
-    },
-    {
         project: getCaseBySlug('composit'),
         role: en
             ? 'I helped grow a one-page site into a B2B shop with a catalogue, filters and checkout.'
@@ -35,10 +29,10 @@ const projects = [
             : 'На сайте Artlife производители выбирают сырьё для своей продукции. Я обновил главную страницу, каталог и карточки товаров.',
     },
     {
-        project: getCaseBySlug('tnf'),
+        project: getCaseBySlug('ren'),
         role: en
-            ? 'I built an interactive exhibition map and a live event page with 3D graphics.'
-            : 'Для посетителей выставки сделал интерактивную карту. Для тех, кто следил за форумом онлайн, разработал страницу Live с 3D-графикой.',
+            ? 'I built the exhibition and participation pages, adapted them for multiple languages and improved accessibility.'
+            : 'Сверстал страницы о выставке и вариантах участия в форуме. Адаптировал их для разных языков и улучшил доступность.',
     },
     {
         project: getCaseBySlug('dvizh'),
