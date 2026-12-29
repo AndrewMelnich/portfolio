@@ -64,15 +64,23 @@ const quantityFields = [
     data-key-visual-shape="/static/img/key-visual-calculator.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">{copy('Сколько стоит сделать сайт?', 'Website pricing')}</h2>
-        <p class="quote__intro text-m">
+        <h2 class="website__heading h2" data-reveal="scatter">
+            {copy('Сколько стоит сделать сайт?', 'Website pricing')}
+        </h2>
+        <p class="quote__intro text-m" data-reveal data-reveal-delay="0.08">
             {copy(
                 `Лендинг по вашему макету стоит ${priceFrom(landing.price, false)}, с моим дизайном — ${priceFrom(withDesign, false)}. Корпоративный сайт до ${offers[1]!.included} страниц стоит ${priceFrom(offers[1]!.price, false)} вместе с дизайном. Нажмите на пример, чтобы пересчитать цену.`,
                 'Choose an example to customise or start a new estimate.',
             )}
         </p>
         {examples.map((item, index) => (
-            <button type="button" class="quote__example text-l" data-example={index}>
+            <button
+                type="button"
+                class="quote__example text-l"
+                data-example={index}
+                data-reveal
+                data-reveal-delay={0.12 + index * 0.04}
+            >
                 <span class="quote__label">
                     {translateOffer(item.title, en)}
                     <small class="quote__hint text-s">
@@ -87,7 +95,7 @@ const quantityFields = [
                 </span>
             </button>
         ))}
-        <div class="website__actions text-lead">
+        <div class="website__actions text-lead" data-reveal="instant" data-reveal-delay="0.24">
             <button type="button" class="action-button" data-estimate data-press>
                 {copy('Рассчитать стоимость', 'Get an estimate')}
             </button>

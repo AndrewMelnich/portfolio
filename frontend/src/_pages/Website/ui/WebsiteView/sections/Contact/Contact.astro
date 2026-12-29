@@ -17,13 +17,15 @@ const telegram = SOCIALS.find((item) => item.id === 'telegram');
     tabindex="-1"
 >
     <div class="website__content">
-        <h2 class="h2">{en ? 'Discuss a project' : 'Обсудить проект'}</h2>
-        <p class="website__intro text-m text-description">
+        <h2 class="h2" data-reveal="scatter">
+            {en ? 'Discuss a project' : 'Обсудить проект'}
+        </h2>
+        <p class="website__intro text-m text-description" data-reveal data-reveal-delay="0.08">
             {en
                 ? 'Tell me what your business does and when you’d like to launch. If you already have a website, send me a link.'
                 : '«У нас столярная мастерская. Хотим показать работы и принимать заказы на мебель». Для начала хватит такого сообщения. Я уточню детали и скажу, сколько будет стоить сайт и когда он будет готов.'}
         </p>
-        <div class="website__channels text-xl">
+        <div class="website__channels text-xl" data-reveal data-reveal-delay="0.16">
             {telegram && (
                 <a
                     class="website__link link link--underlined"

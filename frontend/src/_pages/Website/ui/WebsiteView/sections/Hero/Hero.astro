@@ -5,22 +5,29 @@ import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
 const en = Astro.currentLocale === 'en';
+const title = en ? 'Website design' : 'Разработка';
+const subtitle = en ? 'and development' : 'сайтов под ключ';
 const { class: className, ...props } = Astro.props;
 ---
 
 <section class:list={['website__hero', className]} {...props} data-key-visual-shape="/static/img/key-visual-plane.jpg">
     <div class="website__visual js-key-visual-anchor" aria-hidden="true"></div>
     <div class="website__opening">
-        <h1 class="h1">
-            {en ? 'Website design' : 'Разработка'}
-            <br /> {en ? 'and development' : 'сайтов под ключ'}
+        <h1 class="h1" aria-label={title + ' ' + subtitle}>
+            <span aria-hidden="true" data-reveal="scatter-instant">
+                {title}
+            </span>
+            <br />
+            <span aria-hidden="true" data-reveal="scatter-instant" data-reveal-delay="0.12">
+                {subtitle}
+            </span>
         </h1>
-        <p class="website__intro text-lead-l text-intro">
+        <p class="website__intro text-lead-l text-intro" data-reveal="instant" data-reveal-delay="0.08">
             {en
                 ? 'I design and build landing pages and company websites. You’ll work directly with me, from the first sketch to launch.'
                 : 'Делаю сайты для бизнеса. Вы общаетесь со мной напрямую. Я сам готовлю дизайн, пишу код и запускаю сайт.'}
         </p>
-        <div class="website__actions text-lead">
+        <div class="website__actions text-lead" data-reveal="instant" data-reveal-delay="0.24">
             <a class="website__link link link--underlined" href="#discuss" data-press>
                 {en ? 'Discuss a project' : 'Обсудить проект'}
             </a>

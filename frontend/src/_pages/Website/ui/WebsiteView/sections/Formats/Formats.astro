@@ -51,9 +51,11 @@ const formats = en
     data-key-visual-shape="/static/img/key-visual-hero.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">{en ? 'What I build' : 'Что я разрабатываю'}</h2>
+        <h2 class="website__heading h2" data-reveal="scatter">
+            {en ? 'What I build' : 'Что я разрабатываю'}
+        </h2>
         {formats.map(([title, description], index) => (
-            <div class="website__item">
+            <div class="website__item" data-reveal data-reveal-delay={index * 0.08}>
                 <h3 class="h4">{title}</h3>
                 <p class="website__description text-m text-description">{description}</p>
                 <button
@@ -68,14 +70,16 @@ const formats = en
                 </button>
             </div>
         ))}
-        <h3 class="website__figma h4">{en ? 'Already have a Figma design?' : 'Уже есть макет в Figma?'}</h3>
-        <p class="website__description text-m text-description">
-            {en
-                ? 'Send the link and I’ll quote for responsive development and launch.'
-                : 'Пришлите ссылку. Я посмотрю макет и оценю вёрстку, адаптацию под телефоны и запуск.'}
-        </p>
-        <a class="website__estimate link link--underlined text-m" href="#discuss" data-press>
-            {en ? 'Discuss development' : 'Обсудить вёрстку'}
-        </a>
+        <div class="website__figma" data-reveal>
+            <h3 class="h4">{en ? 'Already have a Figma design?' : 'Уже есть макет в Figma?'}</h3>
+            <p class="website__description text-m text-description">
+                {en
+                    ? 'Send the link and I’ll quote for responsive development and launch.'
+                    : 'Пришлите ссылку. Я посмотрю макет и оценю вёрстку, адаптацию под телефоны и запуск.'}
+            </p>
+            <a class="website__estimate link link--underlined text-m" href="#discuss" data-press>
+                {en ? 'Discuss development' : 'Обсудить вёрстку'}
+            </a>
+        </div>
     </div>
 </section>

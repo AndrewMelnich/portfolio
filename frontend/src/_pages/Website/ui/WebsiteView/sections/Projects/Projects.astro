@@ -50,14 +50,18 @@ const projects = [
     data-key-visual-shape="/static/img/key-visual-windows.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">{en ? 'Selected work' : 'Примеры работ'}</h2>
+        <h2 class="website__heading h2" data-reveal="scatter">
+            {en ? 'Selected work' : 'Примеры работ'}
+        </h2>
         {projects.map(
-            ({ project, role }) =>
+            ({ project, role }, index) =>
                 project && (
                     <a
                         class="website__project js-case-card"
                         href={getRelativeLocaleUrl(locale, `/cases/${project.slug}/`)}
                         data-case-slug={project.slug}
+                        data-reveal="card"
+                        data-reveal-delay={index * 0.08}
                         data-press
                     >
                         <img
@@ -75,7 +79,7 @@ const projects = [
                     </a>
                 ),
         )}
-        <div class="website__actions text-lead">
+        <div class="website__actions text-lead" data-reveal="instant" data-reveal-delay="0.24">
             <a class="action-button" href="#discuss" data-press>
                 {en ? 'Discuss a similar project' : 'Обсудить похожий проект'}
             </a>

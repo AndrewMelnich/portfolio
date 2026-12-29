@@ -27,9 +27,11 @@ const published = reviews.filter((review) => review.locale === Astro.currentLoca
     {published.length > 0 && (
         <section class="website__section" data-key-visual-shape="/static/img/key-visual-hands.jpg">
             <div class="website__content">
-                <h2 class="website__heading h2">{en ? 'Client reviews' : 'Отзывы клиентов'}</h2>
+                <h2 class="website__heading h2" data-reveal="scatter">
+                    {en ? 'Client reviews' : 'Отзывы клиентов'}
+                </h2>
                 {published.map(({ author, quote }) => (
-                    <figure class="website__item">
+                    <figure class="website__item" data-reveal="card">
                         <blockquote class="text-lead">{quote}</blockquote>
                         <figcaption class="website__description text-m text-description">{author}</figcaption>
                     </figure>

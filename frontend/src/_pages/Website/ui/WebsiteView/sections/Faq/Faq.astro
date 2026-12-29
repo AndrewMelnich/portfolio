@@ -110,20 +110,24 @@ const questions = en
     data-key-visual-shape="/static/img/key-visual-dialog.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">{en ? 'Frequently asked questions' : 'Частые вопросы'}</h2>
+        <h2 class="website__heading h2" data-reveal="scatter">
+            {en ? 'Frequently asked questions' : 'Частые вопросы'}
+        </h2>
         {questions.map(([question, answer], index) => (
-            <details class="faq__item">
-                <summary class="faq__question text-l">
-                    <span class="faq__number text-s" aria-hidden="true">
-                        {String(index + 1).padStart(2, '0')}
-                    </span>
-                    {question}
-                    <span class="faq__toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="faq__answer">
-                    <p class="faq__text text-m text-description">{answer}</p>
-                </div>
-            </details>
+            <div class="faq__row" data-reveal data-reveal-delay={index * 0.04}>
+                <details class="faq__item">
+                    <summary class="faq__question text-l">
+                        <span class="faq__number text-s" aria-hidden="true">
+                            {String(index + 1).padStart(2, '0')}
+                        </span>
+                        {question}
+                        <span class="faq__toggle" aria-hidden="true"></span>
+                    </summary>
+                    <div class="faq__answer">
+                        <p class="faq__text text-m text-description">{answer}</p>
+                    </div>
+                </details>
+            </div>
         ))}
     </div>
 </section>

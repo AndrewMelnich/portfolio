@@ -69,3 +69,4 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 - `click --role link --name "от 60 000 ₽"` → heading "Сколько стоит сделать сайт?". Scroll to "Примеры работ", open РЭН and go back.
 - `goto /razrabotka-saytov-pod-klyuch/` → `click --role link --name "Обсудить проект"` → Telegram and andrew.melnich@yandex.ru.
 - On the home and pricing pages, click «Показать навигацию по разделам» → the bottom panel shows the current section. Use «Следующий раздел» and «Предыдущий раздел» → the heading and panel label change together. Press Escape → the panel collapses.
+- With motion enabled, scroll from the pricing page title to the contacts. Headings assemble letter by letter, text and rows rise into view, and project cards scale in. With reduced motion the content is visible immediately.

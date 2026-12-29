@@ -13,9 +13,11 @@ const { class: className, ...props } = Astro.props;
     data-key-visual-shape="/static/img/key-visual-roadmap.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">{en ? 'How it works' : 'Что входит в создание сайта под ключ?'}</h2>
+        <h2 class="website__heading h2" data-reveal="scatter">
+            {en ? 'How it works' : 'Что входит в создание сайта под ключ?'}
+        </h2>
         <ol class="website__steps">
-            <li class="website__step">
+            <li class="website__step" data-reveal data-reveal-delay="0.08">
                 <h3 class="h4">{en ? 'We set the goals' : 'Выбор страниц'}</h3>
                 <p class="website__description text-m text-description">
                     {en
@@ -23,7 +25,7 @@ const { class: className, ...props } = Astro.props;
                         : 'Расскажите, что вы предлагаете клиентам. Для записи на один курс обычно хватает лендинга. Если курсов много, я предложу каталог с фильтрами по темам и датам.'}
                 </p>
             </li>
-            <li class="website__step">
+            <li class="website__step" data-reveal data-reveal-delay="0.16">
                 <h3 class="h4">{en ? 'I design the pages' : 'Дизайн и вёрстка'}</h3>
                 <p class="website__description text-m text-description">
                     {en
@@ -31,7 +33,7 @@ const { class: className, ...props } = Astro.props;
                         : 'Покажу, как будут выглядеть страницы на телефоне и компьютере. Когда утвердим дизайн, сверстаю их и подключу форму заявки. Если есть готовый макет в Figma, начну сразу с вёрстки.'}
                 </p>
             </li>
-            <li class="website__step">
+            <li class="website__step" data-reveal data-reveal-delay="0.24">
                 <h3 class="h4">{en ? 'We review and launch' : 'Проверка и запуск'}</h3>
                 <p class="website__description text-m text-description">
                     {en

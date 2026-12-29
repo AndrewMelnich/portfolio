@@ -10,7 +10,7 @@
 
     border-bottom: 1px solid rgb(255 255 255 / 20%);
 
-    &:first-of-type {
+    .faq__row:first-of-type & {
         border-top: 1px solid rgb(255 255 255 / 20%);
     }
 

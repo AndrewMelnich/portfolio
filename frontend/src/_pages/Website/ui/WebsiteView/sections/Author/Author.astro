@@ -14,28 +14,32 @@ const en = Astro.currentLocale === 'en';
     data-key-visual-shape="/static/img/key-visual-about.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2">{en ? 'Who you’ll work with' : 'Кто будет делать ваш сайт'}</h2>
-        <p class="text-lead-l">
+        <h2 class="website__heading h2" data-reveal="scatter">
+            {en ? 'Who you’ll work with' : 'Кто будет делать ваш сайт'}
+        </h2>
+        <p class="text-lead-l" data-reveal data-reveal-delay="0.08">
             {en
                 ? 'I’m Andrew Melnichenko. I’ve worked in web development since 2021.'
                 : 'Я Андрей Мельниченко. Занимаюсь веб-разработкой с 2021 года.'}
         </p>
-        <p class="website__description text-m text-description">
+        <p class="website__description text-m text-description" data-reveal data-reveal-delay="0.16">
             {en
                 ? 'I’m a frontend developer at Chipsa. I built pages for Russian Energy Week and supported the Dvizh online school for two years.'
                 : 'Работаю фронтенд-разработчиком в дизайн-студии Chipsa. Для Российской энергетической недели сверстал внутренние страницы сайта, а для школы «Движение» два года дорабатывал сайт.'}
         </p>
-        <p class="website__description text-m text-description">
+        <p class="website__description text-m text-description" data-reveal data-reveal-delay="0.24">
             {en
                 ? 'I also take on projects directly. I’ll answer your first message, show you the design and launch the site myself.'
                 : 'Беру проекты и напрямую. Если напишете мне, я сам отвечу, покажу макеты и запущу сайт.'}
         </p>
-        <a
-            class="website__estimate link link--underlined text-m"
-            href={getRelativeLocaleUrl(en ? 'en' : 'ru', '/') + '#about'}
-            data-press
-        >
-            {en ? 'More about me' : 'Подробнее обо мне'}
-        </a>
+        <div data-reveal data-reveal-delay="0.32">
+            <a
+                class="website__estimate link link--underlined text-m"
+                href={getRelativeLocaleUrl(en ? 'en' : 'ru', '/') + '#about'}
+                data-press
+            >
+                {en ? 'More about me' : 'Подробнее обо мне'}
+            </a>
+        </div>
     </div>
 </section>
