@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import type { AppLocale } from '@/shared/config';
+import { getProfile, type AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import SoftSkills from '../SoftSkills';
 import TechStack from '../TechStack';
@@ -11,56 +11,21 @@ type Props = HTMLAttributes<'section'> & RawProps;
 const { ...props } = Astro.props;
 const locale = Astro.currentLocale as AppLocale;
 
+const profile = getProfile(locale);
 const copy = {
     ru: {
         title: 'О себе',
-        text: 'Frontend developer в дизайн-студии Chipsa. В индустрии с 2021 года. Реализую web-интерфейсы, адаптивную верстку, интерактивность и функциональность проектов.',
-        techStack: {
-            title: 'Стек технологий:',
-            items: [
-                'HTML',
-                'CSS',
-                'JavaScript',
-                'TypeScript',
-                'React',
-                'Vue',
-                'Astro',
-                'Laravel',
-                'BEM',
-                'i18n',
-                'CSS/JS-анимации',
-                'Canvas',
-                'Адаптивная вёрстка',
-            ],
-        },
+        stackTitle: 'Стек технологий',
         learningStack: {
-            title: 'Дополнительные направления:',
+            title: 'Дополнительные направления',
             items: ['Мобильные приложения', 'Telegram-боты'],
         },
     },
     en: {
         title: 'About',
-        text: 'Frontend developer at Chipsa design studio. In the industry since 2021. Implements web interfaces, responsive layout, interactivity, and functionality of projects.',
-        techStack: {
-            title: 'Tech stack:',
-            items: [
-                'HTML',
-                'CSS',
-                'JavaScript',
-                'TypeScript',
-                'React',
-                'Vue',
-                'Astro',
-                'Laravel',
-                'BEM',
-                'i18n',
-                'CSS/JS animation',
-                'Canvas',
-                'Responsive layout',
-            ],
-        },
+        stackTitle: 'Tech stack',
         learningStack: {
-            title: 'Additional directions:',
+            title: 'Other interests',
             items: ['Mobile apps', 'Telegram bots'],
         },
     },
@@ -81,14 +46,9 @@ const copy = {
             {tp(copy.title, locale)}
         </h2>
         <p class="about__text text-m" data-reveal="instant" data-reveal-delay="0.08">
-            {tp(copy.text, locale)}
+            {tp(profile.description, locale)}
         </p>
-        <TechStack
-            title={copy.techStack.title}
-            items={copy.techStack.items}
-            data-reveal="instant"
-            data-reveal-delay="0.16"
-        />
+        <TechStack title={copy.stackTitle} items={profile.skills} data-reveal="instant" data-reveal-delay="0.16" />
         <TechStack
             title={copy.learningStack.title}
             items={copy.learningStack.items}

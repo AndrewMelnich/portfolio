@@ -269,7 +269,7 @@ export const englishCopy: Record<ServicePage['offer'], ServiceCopy> = {
         intro: 'I’ll showcase your product with scroll animations or a 3D model visitors can rotate.',
         pricing: [
             'How much does an animated website cost?',
-            `A promotional page starts at ${usd(creative.price)}, including custom design, responsive development, scroll animation and launch. An interactive 3D scene adds at least ${usd(creative.extras[0]!.price)}.`,
+            `A complete promotional page starts at ${usd(creative.price)}. That includes custom design, responsive development, launch and an original animation sequence tailored to your product. An interactive 3D scene adds at least ${usd(creative.extras[0]!.price)}.`,
         ],
         projectsTitle: 'An interactive page example',
         structureTitle: 'A website for a jewellery collection',
@@ -377,7 +377,7 @@ export const englishCopy: Record<ServicePage['offer'], ServiceCopy> = {
         ],
         author: [
             'Who will build your Mini App?',
-            'I built both the frontend and backend for SOMA and Trenlog. In SOMA, I added invitations to a shared calendar. In Trenlog, I built workout templates and progress tracking.',
+            'I was the full-stack developer for SOMA and Trenlog. In SOMA, I added invitations to a shared calendar. In Trenlog, I built workout templates and progress tracking.',
             'You’ll work directly with me. I’ll show you a prototype, write the code and connect the app to your bot.',
         ],
         stepsTitle: 'How I build your Telegram Mini App',

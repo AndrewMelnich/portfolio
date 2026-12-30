@@ -5,39 +5,45 @@ export const CASES: ICase[] = [
         slug: 'soma',
         title: { ru: 'SOMA', en: 'SOMA' },
         metaDescription: {
-            ru: 'SOMA — Telegram Mini App с личным и общим календарём, доступом для пары и аналитикой.',
-            en: 'SOMA is a Telegram Mini App with private and shared calendars, partner access and analytics.',
+            ru: 'Fullstack-разработка SOMA, мини-приложения для Telegram с личным и общим календарём. Интерфейс на JavaScript, сервер на Node.js, данные в PostgreSQL.',
+            en: 'Full-stack development of SOMA, a Telegram Mini App with private and shared calendars. I built the interface in JavaScript and the backend with Node.js and PostgreSQL.',
         },
         teaser: {
-            ru: 'Приватный календарь близости для одного человека или пары.',
-            en: 'A private intimacy calendar for individuals and couples.',
+            ru: 'Приватный календарь близости.',
+            en: 'A private intimacy calendar.',
         },
         description: {
             ru: [
-                'Разработал мини-приложение с личным календарём, отметками и аналитикой. Записи открываются в Telegram и могут быть защищены PIN-кодом.',
+                'Для SOMA я разработал интерфейс на JavaScript и серверную часть на Node.js с базой данных PostgreSQL. В личном календаре можно делать отметки, смотреть статистику и защищать записи PIN-кодом.',
                 'Для пары реализовал приглашения и общий календарь. Пользователи сами выбирают, какими записями делиться.',
             ],
             en: [
-                'Built a Telegram Mini App with a private calendar, activity logging and analytics. Users can protect access to their entries with a PIN.',
+                'I built the SOMA interface in JavaScript and the backend with Node.js and PostgreSQL. Users can log activity in a private calendar, review their stats and protect entries with a PIN.',
                 'Added partner invitations and a shared calendar. Each person can choose which entries to share.',
             ],
         },
         role: 'built',
         formats: ['telegram'],
-        tags: ['Frontend', 'Backend', 'SCSS', 'JavaScript', 'Node.js', 'PostgreSQL', 'Built with my wife'],
+        tags: ['Fullstack', 'SCSS', 'JavaScript', 'Node.js', 'PostgreSQL', 'Built with my wife'],
         liveUrl: 'https://t.me/soma_calendar_bot?startapp',
         image: {
             src: '/static/img/cases/soma/cover.jpg',
             width: 1024,
             height: 612,
-            alt: { ru: 'Логотип, календарь и статистика SOMA', en: 'SOMA logo, calendar and analytics' },
+            alt: {
+                ru: 'Логотип, календарь и статистика SOMA',
+                en: 'SOMA logo, calendar and analytics',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/soma/cover.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Логотип, календарь и статистика SOMA', en: 'SOMA logo, calendar and analytics' },
+                alt: {
+                    ru: 'Логотип, календарь и статистика SOMA',
+                    en: 'SOMA logo, calendar and analytics',
+                },
             },
             {
                 src: '/static/img/cases/soma/gallery-01.jpg',
@@ -49,41 +55,61 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/soma/gallery-02.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Статистика активности в SOMA', en: 'SOMA activity analytics' },
+                alt: {
+                    ru: 'Статистика активности в SOMA',
+                    en: 'SOMA activity analytics',
+                },
             },
             {
                 src: '/static/img/cases/soma/gallery-03.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Серии в общем календаре SOMA', en: 'Streaks in the SOMA shared calendar' },
+                alt: {
+                    ru: 'Серии в общем календаре SOMA',
+                    en: 'Streaks in the SOMA shared calendar',
+                },
             },
             {
                 src: '/static/img/cases/soma/gallery-04.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Статистика за месяц по видам активности', en: 'Monthly breakdown by activity type' },
+                alt: {
+                    ru: 'Статистика за месяц по видам активности',
+                    en: 'Monthly breakdown by activity type',
+                },
             },
             {
                 src: '/static/img/cases/soma/gallery-05.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Коллекция наград для двоих', en: 'Shared rewards collection' },
+                alt: {
+                    ru: 'Коллекция наград для двоих',
+                    en: 'Shared rewards collection',
+                },
             },
             {
                 src: '/static/img/cases/soma/gallery-06.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Настройки приватности, PIN-код и биометрия', en: 'Privacy settings, PIN and biometrics' },
+                alt: {
+                    ru: 'Настройки приватности, PIN-код и биометрия',
+                    en: 'Privacy settings, PIN and biometrics',
+                },
             },
         ],
-        icon: { src: '/static/img/cases/soma/icon.png', width: 128, height: 128, alt: 'SOMA' },
+        icon: {
+            src: '/static/img/cases/soma/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'SOMA',
+        },
     },
     {
         slug: 'trenlog',
         title: { ru: 'Тренлог', en: 'Trenlog' },
         metaDescription: {
-            ru: 'Тренлог — дневник тренировок в Telegram с календарём, шаблонами занятий и статистикой.',
-            en: 'Trenlog is a Telegram workout journal with a calendar, workout templates and statistics.',
+            ru: 'Fullstack-разработка Тренлога, дневника тренировок в Telegram. Как я создал интерфейс, календарь, шаблоны тренировок и бэкенд на Python с SQLite.',
+            en: 'Full-stack development of Trenlog, a Telegram workout journal. I built the workout calendar, reusable templates and a Python backend with SQLite.',
         },
         teaser: {
             ru: 'Дневник тренировок в Telegram. Планирование занятий, записи упражнений и отслеживание прогресса.',
@@ -91,23 +117,26 @@ export const CASES: ICase[] = [
         },
         description: {
             ru: [
-                'Сделал дневник, в котором можно запланировать тренировку на дату, сохранить подходы и повторить занятие из шаблона.',
+                'Для Тренлога я разработал интерфейс и серверную часть на Python с базой данных SQLite. В дневнике можно запланировать тренировку на дату, сохранить подходы и повторить занятие из шаблона.',
                 'Добавил календарь, историю и статистику прогресса. У каждого пользователя свой дневник, который открывается через Telegram.',
             ],
             en: [
-                'Built a journal for scheduling workouts, logging sets and repeating sessions from a template.',
+                'I built the Trenlog interface and its Python backend with SQLite. Users can schedule workouts, log sets and repeat sessions from a template.',
                 'Added a calendar, workout history and progress stats. Each user opens their own journal through Telegram.',
             ],
         },
         role: 'built',
         formats: ['telegram'],
-        tags: ['Frontend', 'Backend', 'SCSS', 'Python', 'SQLite', 'Built with my wife'],
+        tags: ['Fullstack', 'SCSS', 'Python', 'SQLite', 'Built with my wife'],
         liveUrl: 'https://t.me/TrenLogTrackBot?startapp',
         image: {
             src: '/static/img/cases/trenlog/cover.jpg',
             width: 1024,
             height: 612,
-            alt: { ru: 'Логотип, календарь и тренировка в Тренлоге', en: 'Trenlog logo, calendar and workout screen' },
+            alt: {
+                ru: 'Логотип, календарь и тренировка в Тренлоге',
+                en: 'Trenlog logo, calendar and workout screen',
+            },
         },
         gallery: [
             {
@@ -123,25 +152,37 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/trenlog/gallery-01.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Календарь тренировок в Тренлоге', en: 'Trenlog workout calendar' },
+                alt: {
+                    ru: 'Календарь тренировок в Тренлоге',
+                    en: 'Trenlog workout calendar',
+                },
             },
             {
                 src: '/static/img/cases/trenlog/gallery-02.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Список упражнений текущей тренировки', en: 'Exercise list for the current workout' },
+                alt: {
+                    ru: 'Список упражнений текущей тренировки',
+                    en: 'Exercise list for the current workout',
+                },
             },
             {
                 src: '/static/img/cases/trenlog/gallery-03.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Раздел тренировок и планы занятий', en: 'Workouts and training plans' },
+                alt: {
+                    ru: 'Раздел тренировок и планы занятий',
+                    en: 'Workouts and training plans',
+                },
             },
             {
                 src: '/static/img/cases/trenlog/gallery-04.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Библиотека упражнений по группам мышц', en: 'Exercise library by muscle group' },
+                alt: {
+                    ru: 'Библиотека упражнений по группам мышц',
+                    en: 'Exercise library by muscle group',
+                },
             },
             {
                 src: '/static/img/cases/trenlog/gallery-05.jpg',
@@ -156,33 +197,41 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/trenlog/gallery-06.jpg',
                 width: 1024,
                 height: 612,
-                alt: { ru: 'Сводка прогресса и объём нагрузки', en: 'Progress overview and training volume' },
+                alt: {
+                    ru: 'Сводка прогресса и объём нагрузки',
+                    en: 'Progress overview and training volume',
+                },
             },
         ],
-        icon: { src: '/static/img/cases/trenlog/icon.png', width: 128, height: 128, alt: 'Trenlog' },
+        icon: {
+            src: '/static/img/cases/trenlog/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Trenlog',
+        },
     },
     {
         slug: 'ren',
         metaDescription: {
-            ru: 'Как я сверстал внутренние страницы сайта Российской энергетической недели, адаптировал интерфейс для разных языков и улучшил доступность.',
-            en: 'How I built the inner pages for Russian Energy Week, adapted the interface for multiple languages and improved accessibility.',
+            ru: 'Для Российской энергетической недели я разработал весь интерфейс сайта, кроме главной страницы. Адаптировал его для разных языков и улучшил доступность.',
+            en: 'I built the frontend for every page of the Russian Energy Week website except the homepage, adapted layouts for multiple languages and improved accessibility.',
         },
         title: {
             ru: 'РЭН - Российская энергетическая неделя',
             en: 'Russian Energy Week',
         },
         teaser: {
-            ru: 'Сайт международного энергетического форума: деловая программа, выставка, сервисы для участников и информационные разделы.',
-            en: 'International energy forum site: business programme, exhibition, participant services and information sections.',
+            ru: 'Разработал весь интерфейс сайта форума, кроме главной страницы.',
+            en: 'I built the frontend for every page except the homepage.',
         },
         description: {
             ru: [
-                'Реализация внутренних страниц и разделов сайта: выставка, варианты участия, СМИ, новости, сервисы, документы и контакты. Все страницы — с учётом адаптивности и особенностей взаимодействия на разных устройствах.',
-                'Доработал интерфейс для работы с PDF-документами и адаптировал страницы для разных языков. Улучшил доступность интерфейса и скорость загрузки страниц.',
+                'Одна из сложных задач — адаптация сайта под разные языки и размеры экранов. Я проработал все разделы, от деловой программы и выставки до новостей, материалов для СМИ и сервисов для участников.',
+                'Доработал интерфейс для работы с PDF-документами, улучшил доступность сайта и ускорил загрузку страниц.',
             ],
             en: [
-                'Built internal pages and sections: exhibition, participation options, media, news, services, documents and contacts. Every page adapted for different devices and interaction patterns.',
-                'I updated the interface for working with PDF documents, adapted page layouts for different languages and improved accessibility and page load times.',
+                'One challenge was adapting every section to different languages and screen sizes, from the forum programme and exhibition to news, press materials and participant services.',
+                'I also refined the interface for working with PDFs, improved accessibility and reduced page load times.',
             ],
         },
         role: 'built',
@@ -194,7 +243,10 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/ren/cover.jpg',
             width: 1024,
             height: 612,
-            alt: { ru: 'Российская энергетическая неделя — главная страница', en: 'Russian Energy Week — homepage' },
+            alt: {
+                ru: 'Российская энергетическая неделя — главная страница',
+                en: 'Russian Energy Week — homepage',
+            },
         },
         gallery: [
             {
@@ -210,37 +262,55 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/ren/gallery-01.jpg',
                 width: 1024,
                 height: 614,
-                alt: { ru: 'РЭН — история форума, таймлайн', en: 'Russian Energy Week — forum history timeline' },
+                alt: {
+                    ru: 'РЭН — история форума, таймлайн',
+                    en: 'Russian Energy Week — forum history timeline',
+                },
             },
             {
                 src: '/static/img/cases/ren/gallery-02.jpg',
                 width: 1024,
                 height: 614,
-                alt: { ru: 'РЭН — постоянные участники', en: 'Russian Energy Week — regular participants' },
+                alt: {
+                    ru: 'РЭН — постоянные участники',
+                    en: 'Russian Energy Week — regular participants',
+                },
             },
             {
                 src: '/static/img/cases/ren/gallery-03.jpg',
                 width: 1024,
                 height: 614,
-                alt: { ru: 'РЭН — форум и выставка', en: 'Russian Energy Week — forum and exhibition' },
+                alt: {
+                    ru: 'РЭН — форум и выставка',
+                    en: 'Russian Energy Week — forum and exhibition',
+                },
             },
             {
                 src: '/static/img/cases/ren/gallery-04.jpg',
                 width: 1024,
                 height: 614,
-                alt: { ru: 'РЭН — фотобанк мероприятия', en: 'Russian Energy Week — event photo library' },
+                alt: {
+                    ru: 'РЭН — фотобанк мероприятия',
+                    en: 'Russian Energy Week — event photo library',
+                },
             },
             {
                 src: '/static/img/cases/ren/gallery-05.jpg',
                 width: 1024,
                 height: 614,
-                alt: { ru: 'РЭН — цифры форума', en: 'Russian Energy Week — forum statistics' },
+                alt: {
+                    ru: 'РЭН — цифры форума',
+                    en: 'Russian Energy Week — forum statistics',
+                },
             },
             {
                 src: '/static/img/cases/ren/gallery-06.jpg',
                 width: 1024,
                 height: 614,
-                alt: { ru: 'РЭН — раздел новостей', en: 'Russian Energy Week — news section' },
+                alt: {
+                    ru: 'РЭН — раздел новостей',
+                    en: 'Russian Energy Week — news section',
+                },
             },
         ],
         icon: {
@@ -253,22 +323,22 @@ export const CASES: ICase[] = [
     {
         slug: 'tnf',
         metaDescription: {
-            ru: 'Разработка сайта форума TNF на Next.js. Интерактивная карта выставки, страница Live на Three.js и анимированный фон на Canvas.',
-            en: 'Building the TNF forum website with Next.js, including an interactive exhibition map, a Three.js Live page and animated Canvas backgrounds.',
+            ru: 'Для форума TNF я разработал большую часть страниц сайта и выполнил интеграцию. Самой трудоёмкой задачей стала интерактивная карта выставки.',
+            en: 'I built most of the pages on the TNF forum website and handled integration. The interactive exhibition map took the most time.',
         },
         title: { ru: 'TNF', en: 'TNF' },
         teaser: {
-            ru: 'Сайт международного промышленно-энергетического форума: выставка, программа, сервисы участников и интерактивные разделы.',
-            en: 'International industrial energy forum site: exhibition, programme, participant services and interactive sections.',
+            ru: 'Разработал большую часть страниц сайта TNF и выполнил интеграцию.',
+            en: 'I built most of the pages on the TNF site and handled integration.',
         },
         description: {
             ru: [
-                'Подключился к проекту после готовой главной страницы и продолжил разработку интерфейса. Среди наиболее сложных задач — интерактивная карта выставки и реализация страницы Live с использованием Three.js.',
-                'Сделал анимированный фон на Canvas, доработал интерфейс для работы с PDF и оптимизировал фронтенд на Next.js. Почти два года сопровождал сайт и готовил его к каждому новому форуму.',
+                'Больше всего времени заняла интерактивная карта выставки. Для культурной программы форума я сделал страницу TNF Live на Three.js.',
+                'Доработал интерфейс для работы с PDF и оптимизировал фронтенд на Next.js. Почти два года сопровождал сайт и готовил его к каждому новому форуму.',
             ],
             en: [
-                'Joined after the homepage was already in place and continued building the frontend. The hardest parts — an interactive exhibition map and the Live page with Three.js.',
-                'I built an animated Canvas background, refined the interface for working with PDFs and optimised frontend performance in Next.js. For nearly two years I maintained the UI and prepared it for each new forum.',
+                'The interactive exhibition map took the most time. I also used Three.js to build TNF Live, the page for the forum’s cultural programme.',
+                'I refined the interface for working with PDFs and optimised frontend performance in Next.js. For nearly two years I maintained the UI and prepared it for each new forum.',
             ],
         },
         role: 'built',
@@ -299,13 +369,19 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/tnf/gallery-01.jpg',
                 width: 1024,
                 height: 614,
-                alt: { ru: 'TNF LIVE — культурная программа', en: 'TNF LIVE — cultural programme' },
+                alt: {
+                    ru: 'TNF LIVE — культурная программа',
+                    en: 'TNF LIVE — cultural programme',
+                },
             },
             {
                 src: '/static/img/cases/tnf/gallery-02.jpg',
                 width: 1024,
                 height: 614,
-                alt: { ru: 'TNF — ключевые партнеры форума', en: 'TNF — key forum partners' },
+                alt: {
+                    ru: 'TNF — ключевые партнеры форума',
+                    en: 'TNF — key forum partners',
+                },
             },
             {
                 src: '/static/img/cases/tnf/gallery-03.jpg',
@@ -369,27 +445,39 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/vileda/cover.jpg',
             width: 1024,
             height: 611,
-            alt: { ru: 'Vileda Professional — главная страница сайта', en: 'Vileda Professional — homepage' },
+            alt: {
+                ru: 'Vileda Professional — главная страница сайта',
+                en: 'Vileda Professional — homepage',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/vileda/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Vileda Professional — главная страница сайта', en: 'Vileda Professional — homepage' },
+                alt: {
+                    ru: 'Vileda Professional — главная страница сайта',
+                    en: 'Vileda Professional — homepage',
+                },
             },
 
             {
                 src: '/static/img/cases/vileda/gallery-01.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Анонс салфетки МикроГрид', en: 'MicroGrid cloth announcement' },
+                alt: {
+                    ru: 'Анонс салфетки МикроГрид',
+                    en: 'MicroGrid cloth announcement',
+                },
             },
             {
                 src: '/static/img/cases/vileda/gallery-02.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Главный экран с ползунком управления анимацией', en: 'Homepage with an animation slider' },
+                alt: {
+                    ru: 'Главный экран с ползунком управления анимацией',
+                    en: 'Homepage with an animation slider',
+                },
             },
             {
                 src: '/static/img/cases/vileda/gallery-03.jpg',
@@ -401,25 +489,37 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/vileda/gallery-04.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Система уборки пола Свеп Про', en: 'Swep Pro floor cleaning system' },
+                alt: {
+                    ru: 'Система уборки пола Свеп Про',
+                    en: 'Swep Pro floor cleaning system',
+                },
             },
             {
                 src: '/static/img/cases/vileda/gallery-05.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Преимущества системы Свеп Про', en: 'Benefits of the Swep Pro system' },
+                alt: {
+                    ru: 'Преимущества системы Свеп Про',
+                    en: 'Benefits of the Swep Pro system',
+                },
             },
             {
                 src: '/static/img/cases/vileda/gallery-06.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Каталог медицинских изделий с фильтрами', en: 'Medical equipment catalogue with filters' },
+                alt: {
+                    ru: 'Каталог медицинских изделий с фильтрами',
+                    en: 'Medical equipment catalogue with filters',
+                },
             },
             {
                 src: '/static/img/cases/vileda/gallery-07.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Страница «О нас» со зданием Vileda', en: 'About page featuring the Vileda building' },
+                alt: {
+                    ru: 'Страница «О нас» со зданием Vileda',
+                    en: 'About page featuring the Vileda building',
+                },
             },
         ],
         icon: {
@@ -460,20 +560,29 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/sibfarm/cover.jpg',
             width: 1024,
             height: 613,
-            alt: { ru: 'Первый экран лендинга «Сибфармконтракт»', en: 'Sibpharmcontract landing page' },
+            alt: {
+                ru: 'Первый экран лендинга «Сибфармконтракт»',
+                en: 'Sibpharmcontract landing page',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/sibfarm/cover.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Первый экран лендинга «Сибфармконтракт»', en: 'Sibpharmcontract landing page' },
+                alt: {
+                    ru: 'Первый экран лендинга «Сибфармконтракт»',
+                    en: 'Sibpharmcontract landing page',
+                },
             },
             {
                 src: '/static/img/cases/sibfarm/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Преимущества производства', en: 'Manufacturing capabilities' },
+                alt: {
+                    ru: 'Преимущества производства',
+                    en: 'Manufacturing capabilities',
+                },
             },
             {
                 src: '/static/img/cases/sibfarm/gallery-02.jpg',
@@ -488,13 +597,19 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/sibfarm/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Галерея производственных помещений', en: 'Production facility photo gallery' },
+                alt: {
+                    ru: 'Галерея производственных помещений',
+                    en: 'Production facility photo gallery',
+                },
             },
             {
                 src: '/static/img/cases/sibfarm/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Окно с информацией о компании', en: 'Company information dialog' },
+                alt: {
+                    ru: 'Окно с информацией о компании',
+                    en: 'Company information dialog',
+                },
             },
             {
                 src: '/static/img/cases/sibfarm/gallery-05.jpg',
@@ -503,7 +618,12 @@ export const CASES: ICase[] = [
                 alt: { ru: 'Форма «Задать вопрос»', en: 'Contact form' },
             },
         ],
-        icon: { src: '/static/img/cases/sibfarm/icon.png', width: 128, height: 128, alt: 'Sibpharmcontract' },
+        icon: {
+            src: '/static/img/cases/sibfarm/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Sibpharmcontract',
+        },
     },
     {
         slug: 'energoline',
@@ -543,31 +663,46 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/energoline/cover.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Первый экран сайта «Энерголайн»', en: 'Energoline homepage' },
+                alt: {
+                    ru: 'Первый экран сайта «Энерголайн»',
+                    en: 'Energoline homepage',
+                },
             },
             {
                 src: '/static/img/cases/energoline/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Раскрытый список бурового оборудования', en: 'Expanded drilling equipment category' },
+                alt: {
+                    ru: 'Раскрытый список бурового оборудования',
+                    en: 'Expanded drilling equipment category',
+                },
             },
             {
                 src: '/static/img/cases/energoline/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Проекты по поставке и ремонту оборудования', en: 'Equipment supply and repair projects' },
+                alt: {
+                    ru: 'Проекты по поставке и ремонту оборудования',
+                    en: 'Equipment supply and repair projects',
+                },
             },
             {
                 src: '/static/img/cases/energoline/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'География работы компании', en: 'Regions served by Energoline' },
+                alt: {
+                    ru: 'География работы компании',
+                    en: 'Regions served by Energoline',
+                },
             },
             {
                 src: '/static/img/cases/energoline/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Форма по кнопке «Написать нам»', en: 'Contact form opened from the header' },
+                alt: {
+                    ru: 'Форма по кнопке «Написать нам»',
+                    en: 'Contact form opened from the header',
+                },
             },
             {
                 src: '/static/img/cases/energoline/gallery-05.jpg',
@@ -576,7 +711,12 @@ export const CASES: ICase[] = [
                 alt: { ru: 'Раздел «Свяжитесь с нами»', en: 'Contact section' },
             },
         ],
-        icon: { src: '/static/img/cases/energoline/icon.png', width: 128, height: 128, alt: 'Energoline' },
+        icon: {
+            src: '/static/img/cases/energoline/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'Energoline',
+        },
     },
     {
         slug: 'bkk',
@@ -610,32 +750,47 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/bkk/cover.jpg',
             width: 1024,
             height: 613,
-            alt: { ru: 'Бренд «Знак заботы» на главной странице БКК', en: 'Znak Zaboty on the BKK homepage' },
+            alt: {
+                ru: 'Бренд «Знак заботы» на главной странице БКК',
+                en: 'Znak Zaboty on the BKK homepage',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/bkk/cover.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Бренд «Знак заботы» на главной странице БКК', en: 'Znak Zaboty on the BKK homepage' },
+                alt: {
+                    ru: 'Бренд «Знак заботы» на главной странице БКК',
+                    en: 'Znak Zaboty on the BKK homepage',
+                },
             },
             {
                 src: '/static/img/cases/bkk/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Главная страница Белгородского консервного комбината', en: 'Belgorod Cannery homepage' },
+                alt: {
+                    ru: 'Главная страница Белгородского консервного комбината',
+                    en: 'Belgorod Cannery homepage',
+                },
             },
             {
                 src: '/static/img/cases/bkk/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Производственная линия комбината', en: 'Production line at the cannery' },
+                alt: {
+                    ru: 'Производственная линия комбината',
+                    en: 'Production line at the cannery',
+                },
             },
             {
                 src: '/static/img/cases/bkk/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Первый экран страницы «Знак заботы»', en: 'Znak Zaboty brand page' },
+                alt: {
+                    ru: 'Первый экран страницы «Знак заботы»',
+                    en: 'Znak Zaboty brand page',
+                },
             },
             {
                 src: '/static/img/cases/bkk/gallery-04.jpg',
@@ -650,16 +805,27 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/bkk/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Упаковки овощей бренда «Союз спелых»', en: 'Soyuz Spelykh vegetable packaging' },
+                alt: {
+                    ru: 'Упаковки овощей бренда «Союз спелых»',
+                    en: 'Soyuz Spelykh vegetable packaging',
+                },
             },
             {
                 src: '/static/img/cases/bkk/gallery-06.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Преимущества бренда «Союз спелых»', en: 'Soyuz Spelykh brand benefits' },
+                alt: {
+                    ru: 'Преимущества бренда «Союз спелых»',
+                    en: 'Soyuz Spelykh brand benefits',
+                },
             },
         ],
-        icon: { src: '/static/img/cases/bkk/icon.png', width: 128, height: 128, alt: 'BKK' },
+        icon: {
+            src: '/static/img/cases/bkk/icon.png',
+            width: 128,
+            height: 128,
+            alt: 'BKK',
+        },
     },
     {
         slug: 'chillbase',
@@ -690,14 +856,20 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/chillbase/cover.jpg',
             width: 1024,
             height: 611,
-            alt: { ru: 'Chillbase — главная страница сайта', en: 'Chillbase — homepage' },
+            alt: {
+                ru: 'Chillbase — главная страница сайта',
+                en: 'Chillbase — homepage',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/chillbase/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Chillbase — главная страница сайта', en: 'Chillbase — homepage' },
+                alt: {
+                    ru: 'Chillbase — главная страница сайта',
+                    en: 'Chillbase — homepage',
+                },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-01.jpg',
@@ -709,25 +881,37 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/chillbase/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Chillbase — бренд и футер', en: 'Chillbase — branding and footer' },
+                alt: {
+                    ru: 'Chillbase — бренд и футер',
+                    en: 'Chillbase — branding and footer',
+                },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Chillbase — открытые вакансии', en: 'Chillbase — open positions' },
+                alt: {
+                    ru: 'Chillbase — открытые вакансии',
+                    en: 'Chillbase — open positions',
+                },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Chillbase — карточка вакансии', en: 'Chillbase — job description' },
+                alt: {
+                    ru: 'Chillbase — карточка вакансии',
+                    en: 'Chillbase — job description',
+                },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Chillbase — ценности и релокация', en: 'Chillbase — values and relocation' },
+                alt: {
+                    ru: 'Chillbase — ценности и релокация',
+                    en: 'Chillbase — values and relocation',
+                },
             },
             {
                 src: '/static/img/cases/chillbase/gallery-06.jpg',
@@ -879,7 +1063,10 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/vki/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'VKI — характеристики товара', en: 'VKI — product specifications' },
+                alt: {
+                    ru: 'VKI — характеристики товара',
+                    en: 'VKI — product specifications',
+                },
             },
             {
                 src: '/static/img/cases/vki/gallery-05.jpg',
@@ -891,7 +1078,10 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/vki/gallery-06.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'VKI — доставка и оплата', en: 'VKI — delivery and payment' },
+                alt: {
+                    ru: 'VKI — доставка и оплата',
+                    en: 'VKI — delivery and payment',
+                },
             },
         ],
         icon: {
@@ -935,20 +1125,29 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/composit/cover.jpg',
             width: 1024,
             height: 611,
-            alt: { ru: 'Composit — главная страница сайта', en: 'Composit — homepage' },
+            alt: {
+                ru: 'Composit — главная страница сайта',
+                en: 'Composit — homepage',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/composit/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Composit — главная страница сайта', en: 'Composit — homepage' },
+                alt: {
+                    ru: 'Composit — главная страница сайта',
+                    en: 'Composit — homepage',
+                },
             },
             {
                 src: '/static/img/cases/composit/gallery-01.jpg',
                 width: 1024,
                 height: 609,
-                alt: { ru: 'Composit — экран загрузки', en: 'Composit — loading screen' },
+                alt: {
+                    ru: 'Composit — экран загрузки',
+                    en: 'Composit — loading screen',
+                },
             },
             {
                 src: '/static/img/cases/composit/gallery-02.jpg',
@@ -960,13 +1159,19 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/composit/gallery-03.jpg',
                 width: 1024,
                 height: 609,
-                alt: { ru: 'Composit — каталог с фильтром', en: 'Composit — filtered catalogue' },
+                alt: {
+                    ru: 'Composit — каталог с фильтром',
+                    en: 'Composit — filtered catalogue',
+                },
             },
             {
                 src: '/static/img/cases/composit/gallery-04.jpg',
                 width: 1024,
                 height: 609,
-                alt: { ru: 'Composit — карточка товара', en: 'Composit — product details' },
+                alt: {
+                    ru: 'Composit — карточка товара',
+                    en: 'Composit — product details',
+                },
             },
             {
                 src: '/static/img/cases/composit/gallery-05.jpg',
@@ -1013,14 +1218,20 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/zagranitsa/cover.jpg',
             width: 1024,
             height: 611,
-            alt: { ru: 'Заграница — главная страница сайта', en: 'Zagranitsa — homepage' },
+            alt: {
+                ru: 'Заграница — главная страница сайта',
+                en: 'Zagranitsa — homepage',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/zagranitsa/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Заграница — главная страница сайта', en: 'Zagranitsa — homepage' },
+                alt: {
+                    ru: 'Заграница — главная страница сайта',
+                    en: 'Zagranitsa — homepage',
+                },
             },
             {
                 src: '/static/img/cases/zagranitsa/gallery-01.jpg',
@@ -1038,7 +1249,10 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/zagranitsa/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Заграница — связанные работы', en: 'Zagranitsa — related projects' },
+                alt: {
+                    ru: 'Заграница — связанные работы',
+                    en: 'Zagranitsa — related projects',
+                },
             },
             {
                 src: '/static/img/cases/zagranitsa/gallery-04.jpg',
@@ -1090,25 +1304,37 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/artlife/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Artlife — главная страница сайта', en: 'Artlife — homepage' },
+                alt: {
+                    ru: 'Artlife — главная страница сайта',
+                    en: 'Artlife — homepage',
+                },
             },
             {
                 src: '/static/img/cases/artlife/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Artlife — каталог сырья', en: 'Artlife — raw materials catalogue' },
+                alt: {
+                    ru: 'Artlife — каталог сырья',
+                    en: 'Artlife — raw materials catalogue',
+                },
             },
             {
                 src: '/static/img/cases/artlife/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Artlife — фильтры сырья', en: 'Artlife — raw material filters' },
+                alt: {
+                    ru: 'Artlife — фильтры сырья',
+                    en: 'Artlife — raw material filters',
+                },
             },
             {
                 src: '/static/img/cases/artlife/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Artlife — карточка сырья', en: 'Artlife — raw material details' },
+                alt: {
+                    ru: 'Artlife — карточка сырья',
+                    en: 'Artlife — raw material details',
+                },
             },
             {
                 src: '/static/img/cases/artlife/gallery-04.jpg',
@@ -1159,38 +1385,56 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/october/cover.jpg',
             width: 1024,
             height: 611,
-            alt: { ru: 'КДЦ Октябрь — главная страница сайта', en: 'October Cultural Centre — homepage' },
+            alt: {
+                ru: 'КДЦ Октябрь — главная страница сайта',
+                en: 'October Cultural Centre — homepage',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/october/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'КДЦ Октябрь — главная страница сайта', en: 'October Cultural Centre — homepage' },
+                alt: {
+                    ru: 'КДЦ Октябрь — главная страница сайта',
+                    en: 'October Cultural Centre — homepage',
+                },
             },
             {
                 src: '/static/img/cases/october/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'КДЦ Октябрь — афиша', en: 'October Cultural Centre — event calendar' },
+                alt: {
+                    ru: 'КДЦ Октябрь — афиша',
+                    en: 'October Cultural Centre — event calendar',
+                },
             },
             {
                 src: '/static/img/cases/october/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'КДЦ Октябрь — пушкинская карта', en: 'October Cultural Centre — Pushkin Card programme' },
+                alt: {
+                    ru: 'КДЦ Октябрь — пушкинская карта',
+                    en: 'October Cultural Centre — Pushkin Card programme',
+                },
             },
             {
                 src: '/static/img/cases/october/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'КДЦ Октябрь — коллективы', en: 'October Cultural Centre — performing groups' },
+                alt: {
+                    ru: 'КДЦ Октябрь — коллективы',
+                    en: 'October Cultural Centre — performing groups',
+                },
             },
             {
                 src: '/static/img/cases/october/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'КДЦ Октябрь — версия для слабовидящих', en: 'October Cultural Centre — low vision mode' },
+                alt: {
+                    ru: 'КДЦ Октябрь — версия для слабовидящих',
+                    en: 'October Cultural Centre — low vision mode',
+                },
             },
         ],
         icon: {
@@ -1230,44 +1474,65 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/dvizh/cover.jpg',
             width: 1024,
             height: 611,
-            alt: { ru: 'Dvizh Online School — главная страница сайта', en: 'Dvizh Online School — homepage' },
+            alt: {
+                ru: 'Dvizh Online School — главная страница сайта',
+                en: 'Dvizh Online School — homepage',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/dvizh/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'Dvizh Online School — главная страница сайта', en: 'Dvizh Online School — homepage' },
+                alt: {
+                    ru: 'Dvizh Online School — главная страница сайта',
+                    en: 'Dvizh Online School — homepage',
+                },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Школа Движение — непрерывное обучение', en: 'Dvizh Online School — continuing education' },
+                alt: {
+                    ru: 'Школа Движение — непрерывное обучение',
+                    en: 'Dvizh Online School — continuing education',
+                },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Школа Движение — образовательная лицензия', en: 'Dvizh Online School — education licence' },
+                alt: {
+                    ru: 'Школа Движение — образовательная лицензия',
+                    en: 'Dvizh Online School — education licence',
+                },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Школа Движение — каталог курсов', en: 'Dvizh Online School — course catalogue' },
+                alt: {
+                    ru: 'Школа Движение — каталог курсов',
+                    en: 'Dvizh Online School — course catalogue',
+                },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Школа Движение — пакет курсов', en: 'Dvizh Online School — course bundle' },
+                alt: {
+                    ru: 'Школа Движение — пакет курсов',
+                    en: 'Dvizh Online School — course bundle',
+                },
             },
             {
                 src: '/static/img/cases/dvizh/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Школа Движение — тарифы', en: 'Dvizh Online School — pricing' },
+                alt: {
+                    ru: 'Школа Движение — тарифы',
+                    en: 'Dvizh Online School — pricing',
+                },
             },
         ],
         icon: {
@@ -1332,13 +1597,19 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/eldis/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Eldis — новости и статьи', en: 'Eldis — news and articles' },
+                alt: {
+                    ru: 'Eldis — новости и статьи',
+                    en: 'Eldis — news and articles',
+                },
             },
             {
                 src: '/static/img/cases/eldis/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Eldis — вход в личный кабинет', en: 'Eldis — account sign-in' },
+                alt: {
+                    ru: 'Eldis — вход в личный кабинет',
+                    en: 'Eldis — account sign-in',
+                },
             },
         ],
         icon: {
@@ -1377,26 +1648,38 @@ export const CASES: ICase[] = [
             src: '/static/img/cases/gtenergo/cover.jpg',
             width: 1024,
             height: 611,
-            alt: { ru: 'GT Energo — главная страница сайта', en: 'GT Energo — homepage' },
+            alt: {
+                ru: 'GT Energo — главная страница сайта',
+                en: 'GT Energo — homepage',
+            },
         },
         gallery: [
             {
                 src: '/static/img/cases/gtenergo/cover.jpg',
                 width: 1024,
                 height: 611,
-                alt: { ru: 'GT Energo — главная страница сайта', en: 'GT Energo — homepage' },
+                alt: {
+                    ru: 'GT Energo — главная страница сайта',
+                    en: 'GT Energo — homepage',
+                },
             },
             {
                 src: '/static/img/cases/gtenergo/gallery-01.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'GT Energo — главная, объекты генерации', en: 'GT Energo — power plants on the homepage' },
+                alt: {
+                    ru: 'GT Energo — главная, объекты генерации',
+                    en: 'GT Energo — power plants on the homepage',
+                },
             },
             {
                 src: '/static/img/cases/gtenergo/gallery-02.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'GT Energo — о компании', en: 'GT Energo — about the company' },
+                alt: {
+                    ru: 'GT Energo — о компании',
+                    en: 'GT Energo — about the company',
+                },
             },
             {
                 src: '/static/img/cases/gtenergo/gallery-03.jpg',
@@ -1460,13 +1743,19 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/daigo/gallery-04.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Daigo — Daigo Dent, светлая тема', en: 'Daigo — Daigo Dent, light mode' },
+                alt: {
+                    ru: 'Daigo — Daigo Dent, светлая тема',
+                    en: 'Daigo — Daigo Dent, light mode',
+                },
             },
             {
                 src: '/static/img/cases/daigo/gallery-05.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Daigo — Daigo Dent, тёмная тема', en: 'Daigo — Daigo Dent, dark mode' },
+                alt: {
+                    ru: 'Daigo — Daigo Dent, тёмная тема',
+                    en: 'Daigo — Daigo Dent, dark mode',
+                },
             },
             {
                 src: '/static/img/cases/daigo/gallery-01.jpg',
@@ -1484,7 +1773,10 @@ export const CASES: ICase[] = [
                 src: '/static/img/cases/daigo/gallery-03.jpg',
                 width: 1024,
                 height: 613,
-                alt: { ru: 'Daigo — состав и эффекты', en: 'Daigo — ingredients and effects' },
+                alt: {
+                    ru: 'Daigo — состав и эффекты',
+                    en: 'Daigo — ingredients and effects',
+                },
             },
         ],
         icon: {

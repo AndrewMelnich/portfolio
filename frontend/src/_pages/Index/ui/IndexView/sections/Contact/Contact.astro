@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { SOCIALS } from '@/shared/config';
+import { CONTACT_EMAIL, SOCIALS } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
 
@@ -26,8 +26,8 @@ const channels = [
     },
     {
         label: 'Email',
-        href: 'mailto:andrew.melnich@yandex.ru',
-        value: 'andrew.melnich@yandex.ru',
+        href: `mailto:${CONTACT_EMAIL}`,
+        value: CONTACT_EMAIL,
         external: false,
     },
     {

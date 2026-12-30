@@ -1,6 +1,6 @@
 ---
-import type { BreadcrumbList, CreativeWork, Person, Service, WebSite, WithContext } from 'schema-dts';
-import type { AppLocale } from '@/shared/config';
+import type { BreadcrumbList, CreativeWork, Person, ProfilePage, Service, WebSite, WithContext } from 'schema-dts';
+import { CONTACT_EMAIL, getProfile, PROFILE_NAME, SOCIALS, type AppLocale } from '@/shared/config';
 import type { PageMeta } from '@/shared/model';
 import JsonLd from './JsonLd.astro';
 
@@ -14,27 +14,45 @@ type Props = {
 
 const { locale, home, url, image, meta } = Astro.props;
 const en = locale === 'en';
-const englishName = 'Andrew Melnichenko';
-const russianName = 'Андрей Мельниченко';
-const name = en ? englishName : russianName;
+const isHome = url === home;
+const profile = getProfile(locale);
+const author = { '@id': new URL('/#person', home).href };
+const site = { '@id': new URL('/#website', home).href };
+const casesUrl = new URL('cases/', home).href;
 const person: WithContext<Person> = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id': new URL('/#person', home).href,
-    name,
-    alternateName: en ? russianName : englishName,
-    jobTitle: en ? 'Frontend developer' : 'Фронтенд-разработчик',
+    ...author,
+    name: profile.name,
+    alternateName: profile.alternateName,
+    jobTitle: isHome || meta.caseStudy?.tags.includes('Fullstack') ? profile.jobTitle : profile.frontendTitle,
     url: home,
+    sameAs: SOCIALS.map(({ href }) => href),
+    email: isHome || meta.serviceTitle ? CONTACT_EMAIL : undefined,
+    description: isHome ? profile.description : undefined,
+    worksFor: isHome ? { '@type': 'Organization', name: 'Chipsa' } : undefined,
+    knowsAbout: isHome ? profile.skills : undefined,
 };
 const website: WithContext<WebSite> = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': new URL('/#website', home).href,
-    name: englishName,
-    alternateName: russianName,
+    ...site,
+    name: PROFILE_NAME.en,
+    alternateName: PROFILE_NAME.ru,
     url: new URL('/', home).href,
     inLanguage: ['ru', 'en'],
-    author: { '@id': person['@id'] },
+    author,
+};
+const profilePage: WithContext<ProfilePage> = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': home,
+    url: home,
+    name: meta.title,
+    description: meta.description,
+    inLanguage: locale,
+    isPartOf: site,
+    mainEntity: author,
 };
 const breadcrumbs: WithContext<BreadcrumbList> = {
     '@context': 'https://schema.org',
@@ -44,27 +62,33 @@ const breadcrumbs: WithContext<BreadcrumbList> = {
         ...(meta.serviceParent
             ? [{ name: meta.serviceParent.name, item: new URL(meta.serviceParent.path, home).href }]
             : []),
-        meta.serviceTitle
-            ? { name: meta.serviceTitle, item: url }
-            : { name: en ? 'Cases' : 'Кейсы', item: new URL('cases/', home).href },
-        ...(meta.caseTitle ? [{ name: meta.caseTitle, item: url }] : []),
+        meta.serviceTitle ? { name: meta.serviceTitle, item: url } : { name: en ? 'Cases' : 'Кейсы', item: casesUrl },
+        ...(meta.caseStudy ? [{ name: meta.caseStudy.name, item: url }] : []),
     ].map((entry, index) => ({ '@type': 'ListItem' as const, position: index + 1, ...entry })),
 };
 const service: WithContext<Service> = {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': url + '#service',
     name: meta.serviceTitle,
     description: meta.description,
-    provider: { '@id': person['@id'] },
+    provider: author,
+    offers: meta.serviceOffers,
+    mainEntityOfPage: url,
     url,
     image,
 };
 const work: WithContext<CreativeWork> = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: meta.caseTitle,
+    '@id': url,
+    name: meta.caseStudy?.name,
+    genre: en ? 'Case study' : 'Кейс',
     description: meta.description,
-    author: { '@id': person['@id'] },
+    author,
+    keywords: meta.caseStudy?.tags,
+    about: { '@type': 'CreativeWork', name: meta.caseStudy?.name, url: meta.caseStudy?.liveUrl },
+    isPartOf: { '@id': casesUrl },
     url,
     image,
     inLanguage: locale,
@@ -72,6 +96,7 @@ const work: WithContext<CreativeWork> = {
 ---
 
 <JsonLd data={person} />
-{url === home ? <JsonLd data={website} /> : <JsonLd data={breadcrumbs} />}
-{meta.caseTitle && <JsonLd data={work} />}
+{isHome ? <JsonLd data={website} /> : <JsonLd data={breadcrumbs} />}
+{isHome && <JsonLd data={profilePage} />}
+{meta.caseStudy && <JsonLd data={work} />}
 {meta.serviceTitle && <JsonLd data={service} />}

@@ -1,11 +1,13 @@
+import type { Offer } from 'schema-dts';
 import type { AppCommonPageData } from '../api';
 
 export type PageMeta = Partial<{
     title: string;
     description: string;
     ogImage: string;
-    caseTitle: string;
+    caseStudy: { name: string; tags: string[]; liveUrl?: string };
     serviceTitle: string;
+    serviceOffers: Offer[];
     serviceParent: { name: string; path: string };
 }>;
 

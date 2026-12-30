@@ -1,4 +1,5 @@
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import type { Offer } from 'schema-dts';
 import { CASES, getCaseBySlug } from '@/entities/case';
 import type { AppLocale } from '@/shared/config';
 import {
@@ -9,6 +10,7 @@ import {
     extraScreenPrice,
     formatPrice,
     offers,
+    priceAmount,
     priceFrom,
 } from './sections/Services/prices';
 import { englishCopy } from './servicePages.en';
@@ -299,7 +301,7 @@ export const servicePages: ServicePage[] = [
         intro: 'Покажу ваш продукт в движении. Сделаю промосайт с анимацией при прокрутке или интерактивной 3D-моделью.',
         pricing: [
             'Сколько стоит сайт с анимацией?',
-            `Промостраница стоит ${creativePrice}. В цену входят индивидуальный дизайн, адаптивная вёрстка, анимация при прокрутке и запуск. Доплата за интерактивную 3D-сцену — ${priceFrom(withScene - creative.price, false)}.`,
+            `Промостраница под ключ стоит ${creativePrice}. В цену входят индивидуальный дизайн, адаптивная вёрстка, запуск и анимация по авторскому сценарию. Доплата за интерактивную 3D-сцену — ${priceFrom(withScene - creative.price, false)}.`,
         ],
         projectsTitle: 'Пример интерактивной страницы',
         projects: tnf?.gallery?.[1]
@@ -309,8 +311,8 @@ export const servicePages: ServicePage[] = [
                       image: tnf.gallery[1],
                       title: { ru: 'TNF Live', en: 'TNF Live' },
                       teaser: {
-                          ru: 'Для форума TNF я разработал страницу культурной программы Live на Three.js. В других разделах сделал анимированный фон на Canvas и интерактивную карту выставки.',
-                          en: 'I built the TNF forum’s Live cultural programme page with Three.js. Elsewhere on the site, I built an animated Canvas background and an interactive exhibition map.',
+                          ru: `${tnf.teaser.ru} Страницу культурной программы TNF Live сделал на Three.js. Больше всего времени заняла интерактивная карта выставки.`,
+                          en: `${tnf.teaser.en} I used Three.js for TNF Live, the cultural programme page. The interactive exhibition map took the most time.`,
                       },
                   },
               ]
@@ -427,7 +429,7 @@ export const servicePages: ServicePage[] = [
         ],
         author: [
             'Кто будет разрабатывать приложение',
-            'В SOMA и Тренлоге я сделал и интерфейс, и серверную часть. В SOMA реализовал приглашения в общий календарь, в Тренлоге — шаблоны тренировок и статистику.',
+            'В SOMA и Тренлоге я работал fullstack-разработчиком. В SOMA реализовал приглашения в общий календарь, в Тренлоге — шаблоны тренировок и статистику.',
             'Вы общаетесь со мной напрямую. Я покажу прототип, напишу код и подключу приложение к вашему боту.',
         ],
         stepsTitle: 'Как проходит разработка мини-приложения',
@@ -491,6 +493,27 @@ const englishPages: ServicePage[] = servicePages.map(({ slug, offer, heroShape, 
 }));
 
 export const getServicePages = (locale: AppLocale) => (locale === 'en' ? englishPages : servicePages);
+
+export function getServiceOffers(locale: AppLocale, service?: ServicePage): Offer[] {
+    const en = locale === 'en';
+    const pages = service ? [service] : getServicePages(locale);
+
+    return pages.map(({ slug, heading, offer }) => {
+        const url = getAbsoluteLocaleUrl(locale, slug);
+
+        return {
+            '@type': 'Offer',
+            name: heading.join(' '),
+            itemOffered: { '@id': url + '#service' },
+            url: url + '#prices',
+            priceSpecification: {
+                '@type': 'PriceSpecification',
+                minPrice: priceAmount(offers[offer]!.price, en),
+                priceCurrency: en ? 'USD' : 'RUB',
+            },
+        };
+    });
+}
 
 export const getServicePaths = (locale: AppLocale) =>
     getServicePages(locale).map((service) => ({ params: { service: service.slug }, props: { service } }));

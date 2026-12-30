@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/shared/config';
 import { track, watchPrices } from '../../analytics';
 import { duration, estimate, examples, infrastructure, offers, priceFrom } from './prices';
 import { translateOffer } from './translations';
@@ -179,7 +180,7 @@ function initCalculator(dialog: HTMLDialogElement) {
         email.onclick = () => {
             track('contact_email', offer.title);
             window.location.href =
-                'mailto:andrew.melnich@yandex.ru?subject=' +
+                `mailto:${CONTACT_EMAIL}?subject=` +
                 encodeURIComponent(t(offer.title)) +
                 '&body=' +
                 encodeURIComponent(draft);

@@ -78,7 +78,7 @@ Prefer ARIA role + accessible name over CSS. Copy a handle from here when drivin
 ### Website development
 
 - `goto /` → `click --role link --name "Разработка сайтов под ключ"` → heading "Разработка сайтов под ключ".
-- `click --role link --name "от 60 000 ₽"` opens «Услуги и цены». One list shows five services with starting prices and delivery times. «Корпоративный сайт» starts at 120 000 ₽. Open «Рассчитать стоимость» and select a service. Close the calculator and scroll to "Примеры работ", open РЭН and go back.
+- Click the starting price link below the heading. Check that it shows «от 60 000 ₽» and opens «Услуги и цены». One list shows five services with starting prices and delivery times. «Корпоративный сайт» starts at 120 000 ₽. Open «Рассчитать стоимость» and select a service. Close the calculator and scroll to "Примеры работ", open РЭН and go back.
 - `goto /razrabotka-saytov-pod-klyuch/` → `click --role link --name "Обсудить проект"` → Telegram and andrew.melnich@yandex.ru.
 - On the home and pricing pages, click «Показать навигацию по разделам» → the bottom panel shows the current section. Use «Следующий раздел» and «Предыдущий раздел» → the heading and panel label change together. Press Escape → the panel collapses.
 - With motion enabled, scroll from the pricing page title to the contacts. Headings assemble letter by letter, text and rows rise into view, and project cards scale in. With reduced motion the content is visible immediately.

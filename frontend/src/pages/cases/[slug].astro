@@ -4,7 +4,7 @@ import ErrorView from '@/_pages/Error';
 import RootLayout from '@/app/layouts/RootLayout';
 import { CASES, getCaseBySlug } from '@/entities/case';
 import { getCommonPageProps } from '@/shared/api/get-common-page-props';
-import { DICT, type AppLocale } from '@/shared/config';
+import { DICT, PROFILE_NAME, type AppLocale } from '@/shared/config';
 
 export const getStaticPaths = () => CASES.map((item) => ({ params: { slug: item.slug } }));
 
@@ -22,14 +22,13 @@ Astro.cache.set({
 });
 
 const commonPageProps = await getCommonPageProps();
-const brandName = locale === 'en' ? 'Andrew Melnichenko' : 'Андрей Мельниченко';
 const htmlClass = item ? 'case-page' : 'error-page';
 const meta = {
     ...commonPageProps.meta,
     description: item?.metaDescription[locale],
     ogImage: item?.image ? '/og/' + item.slug + '.jpg' : commonPageProps.meta.ogImage,
-    caseTitle: item?.title[locale],
-    title: item ? `${item.title[locale]} — ${brandName}` : DICT.PAGE_NOT_FOUND[locale],
+    caseStudy: item && { name: item.title[locale], tags: item.tags, liveUrl: item.liveUrl },
+    title: item ? `${item.title[locale]} — ${PROFILE_NAME[locale]}` : DICT.PAGE_NOT_FOUND[locale],
 };
 ---
 

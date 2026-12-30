@@ -1,10 +1,11 @@
 ---
-import WebsiteView, { getServiceParent, type ServiceProps as Props } from '@/_pages/Website';
+import WebsiteView, { getServiceOffers, getServiceParent, type ServiceProps as Props } from '@/_pages/Website';
 import RootLayout from '@/app/layouts/RootLayout';
 import { getCommonPageProps } from '@/shared/api/get-common-page-props';
 import type { AppLocale } from '@/shared/config';
 
 const { service } = Astro.props;
+const locale = Astro.currentLocale as AppLocale;
 const commonPageProps = await getCommonPageProps();
 const meta = {
     ...commonPageProps.meta,
@@ -12,7 +13,8 @@ const meta = {
     description: service.description,
     ogImage: `/og/${service.slug}.jpg`,
     serviceTitle: service.heading.join(' '),
-    serviceParent: getServiceParent(Astro.currentLocale as AppLocale),
+    serviceParent: getServiceParent(locale),
+    serviceOffers: getServiceOffers(locale, service),
 };
 ---
 

@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import type { AppLocale } from '@/shared/config';
+import { getProfile, PROFILE_NAME, type AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
 
@@ -12,17 +12,15 @@ const locale = Astro.currentLocale as AppLocale;
 
 const copy = {
     ru: {
-        lead: 'Веб-разработка с вниманием к деталям.',
         subline:
-            'Сайты и интерфейсы с продуманной структурой, визуальной подачей и логикой взаимодействия. От лендингов и многостраничных сайтов до сложных веб-приложений.',
+            'Делаю сайты для бизнеса, интерактивные страницы с 3D и мини-приложения для Telegram. Могу взять проект от дизайна до запуска или сверстать сайт по вашему макету.',
         cases: 'Смотреть работы',
         contact: 'Обсудить задачу',
         services: 'Разработка сайтов под ключ',
     },
     en: {
-        lead: 'Web development with a focus on details.',
         subline:
-            'Sites and interfaces with a well-thought-out structure, visual presentation, and logical interaction. From landing pages and multi-page sites to complex web applications.',
+            'I build business websites, interactive 3D pages and Telegram Mini Apps. I can take a project from design to launch or work from your Figma files.',
         cases: 'See the work',
         contact: 'Discuss a project',
         services: 'Website design and development',
@@ -40,10 +38,10 @@ const copy = {
         {tp('Portfolio', locale)}
     </p>
     <h1 class="hero__title h1" data-reveal="scatter-instant">
-        {tp('Andrew Melnichenko', locale)}
+        {tp(PROFILE_NAME.en, locale)}
     </h1>
     <p class="hero__lead text-lead text-intro" data-reveal="instant" data-reveal-delay="0.08">
-        {tp(copy.lead, locale)}
+        {tp(getProfile(locale).jobTitle, locale)}
     </p>
     <p class="hero__subline text-default" data-reveal="instant" data-reveal-delay="0.16">
         {tp(copy.subline, locale)}

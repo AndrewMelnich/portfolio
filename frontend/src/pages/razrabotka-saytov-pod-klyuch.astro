@@ -1,16 +1,18 @@
 ---
-import WebsiteView from '@/_pages/Website';
+import WebsiteView, { formatPrice, getServiceOffers, offers } from '@/_pages/Website';
 import RootLayout from '@/app/layouts/RootLayout';
 import { getCommonPageProps } from '@/shared/api/get-common-page-props';
 
 const commonPageProps = await getCommonPageProps();
+const landingPrice = formatPrice(offers[0]!.price, false);
+const corporatePrice = formatPrice(offers[1]!.price, false);
 const meta = {
     ...commonPageProps.meta,
-    title: 'Заказать сайт под ключ от 60 000 ₽ — Андрей Мельниченко',
-    description:
-        'Создание сайта под ключ для бизнеса. Лендинг по готовому макету от 60 000 ₽, корпоративный сайт с дизайном от 120 000 ₽. Примеры работ и калькулятор стоимости.',
+    title: `Заказать сайт под ключ от ${landingPrice} — Андрей Мельниченко`,
+    description: `Создание сайта под ключ для бизнеса. Лендинг по готовому макету от ${landingPrice}, корпоративный сайт с дизайном от ${corporatePrice}. Примеры работ и калькулятор стоимости.`,
     ogImage: '/og/website.jpg',
     serviceTitle: 'Разработка сайтов под ключ',
+    serviceOffers: getServiceOffers('ru'),
 };
 ---
 

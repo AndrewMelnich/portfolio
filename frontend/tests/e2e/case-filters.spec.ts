@@ -56,4 +56,7 @@ test('switches between formats and existing categories on mobile in English', as
     await filters.getByText('Full implementation').click();
     await expect(cards).toHaveCount(5);
     await expect(cards.filter({ hasText: /SOMA|Trenlog/i })).toHaveCount(2);
+    await expect(cards.filter({ hasText: 'TNF' })).toHaveAttribute('href', '/en/cases/tnf/');
+    await filters.getByText('Key implementation').click();
+    await expect(cards.filter({ hasText: 'TNF' })).toHaveCount(0);
 });

@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { SOCIALS } from '@/shared/config';
+import { CONTACT_EMAIL, SOCIALS } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
 
@@ -41,8 +41,8 @@ const telegram = SOCIALS.find((item) => item.id === 'telegram');
                     Telegram
                 </a>
             )}
-            <a class="website__link link link--underlined" href="mailto:andrew.melnich@yandex.ru" data-press>
-                andrew.melnich@yandex.ru
+            <a class="website__link link link--underlined" href={`mailto:${CONTACT_EMAIL}`} data-press>
+                {CONTACT_EMAIL}
             </a>
         </div>
     </div>

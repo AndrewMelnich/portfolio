@@ -161,7 +161,6 @@ export default defineConfig({
         sitemap({
             changefreq: 'monthly',
             priority: 0.7,
-            lastmod: new Date(),
             filter: (page) => {
                 return !page.includes('/api/') && !page.includes('/_image/');
             },

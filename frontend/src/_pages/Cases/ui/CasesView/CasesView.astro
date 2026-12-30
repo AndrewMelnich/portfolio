@@ -1,8 +1,11 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import type { CollectionPage, WithContext } from 'schema-dts';
 import { BUILT_CASES, CaseCard, KEY_CASES, SUPPORT_CASES, TELEGRAM_CASES } from '@/entities/case';
 import type { AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
+import { JsonLd } from '@/shared/lib/seo';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'div'> & RawProps;
@@ -13,8 +16,8 @@ const locale = Astro.currentLocale as AppLocale;
 const title = locale === 'en' ? 'Cases' : 'Кейсы';
 const intro =
     locale === 'en'
-        ? 'Web development, Telegram Mini Apps, and technical support.'
-        : 'Разработка сайтов и мини-приложений для Telegram, техническое сопровождение.';
+        ? 'My work on websites and Telegram Mini Apps, from building new interfaces to supporting live projects.'
+        : 'Здесь я рассказываю, как разрабатывал сайты и мини-приложения для Telegram и что менял после запуска.';
 
 const groups = [
     {
@@ -40,6 +43,29 @@ const groups = [
     },
 ];
 
+const url = getAbsoluteLocaleUrl(locale, 'cases');
+const collection: WithContext<CollectionPage> = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': url,
+    url,
+    name: title,
+    description: intro,
+    inLanguage: locale,
+    author: { '@id': new URL('/#person', url).href },
+    mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: groups
+            .flatMap((group) => group.cases)
+            .map((item, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name: item.title[locale],
+                item: { '@id': getAbsoluteLocaleUrl(locale, `cases/${item.slug}`) },
+            })),
+    },
+};
+
 const filterLabel = locale === 'en' ? 'Filter cases by category' : 'Фильтр кейсов по категориям';
 const filters = [
     { value: '', label: locale === 'en' ? 'All' : 'Все', shape: 'cases' },
@@ -50,6 +76,7 @@ const filters = [
 ];
 ---
 
+<JsonLd data={collection} />
 <div
     class:list={['cases-view', className]}
     {...props}
@@ -69,8 +96,8 @@ const filters = [
         <fieldset>
             <legend class="visually-hidden">{tp(filterLabel, locale)}</legend>
             <div class="cases-view__filter-track">
-                {filters.map(({ value, label, shape }) => (
-                    <label class="cases-view__filter">
+                {filters.map(({ value, label, shape }, index) => (
+                    <label class="cases-view__filter" data-reveal="instant" data-reveal-delay={0.16 + index * 0.04}>
                         <input
                             class="visually-hidden"
                             type="radio"
