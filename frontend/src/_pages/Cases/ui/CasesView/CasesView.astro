@@ -34,7 +34,6 @@ const groups = [
     },
     {
         id: 'telegram',
-        alsoIn: ['built'],
         title: locale === 'en' ? 'Telegram Mini Apps' : 'Мини-приложения для Telegram',
         filterTitle: locale === 'en' ? 'Telegram Mini Apps' : 'Mini-app Telegram',
         cases: TELEGRAM_CASES,
@@ -43,8 +42,11 @@ const groups = [
 
 const filterLabel = locale === 'en' ? 'Filter cases by category' : 'Фильтр кейсов по категориям';
 const filters = [
-    { value: '', label: locale === 'en' ? 'All' : 'Все' },
-    ...groups.map(({ id, title, filterTitle }) => ({ value: id, label: filterTitle ?? title })),
+    { value: '', label: locale === 'en' ? 'All' : 'Все', shape: 'cases' },
+    { value: 'corporate', label: locale === 'en' ? 'Corporate websites' : 'Корпоративные сайты', shape: 'windows' },
+    { value: 'landing', label: locale === 'en' ? 'Landing pages' : 'Лендинги', shape: 'plane' },
+    { value: 'shop', label: locale === 'en' ? 'Online stores' : 'Интернет-магазины', shape: 'cases-shop' },
+    ...groups.map(({ id, title, filterTitle }) => ({ value: id, label: filterTitle ?? title, shape: `cases-${id}` })),
 ];
 ---
 
@@ -67,13 +69,14 @@ const filters = [
         <fieldset>
             <legend class="visually-hidden">{tp(filterLabel, locale)}</legend>
             <div class="cases-view__filter-track">
-                {filters.map(({ value, label }) => (
+                {filters.map(({ value, label, shape }) => (
                     <label class="cases-view__filter">
                         <input
                             class="visually-hidden"
                             type="radio"
                             name="case-category"
                             value={value}
+                            data-filter-shape={shape}
                             checked={value === ''}
                         />
                         <span class="case-tag text-tag">{tp(label, locale)}</span>
@@ -87,14 +90,19 @@ const filters = [
         <section
             class="cases-view__group wrapper"
             aria-labelledby={`cases-${group.id}-title`}
-            data-case-group={[group.id, ...(group.alsoIn ?? [])].join(' ')}
+            data-case-group={group.id}
         >
             <h2 id={`cases-${group.id}-title`} class="cases-view__group-title h3" data-reveal="scatter">
                 {tp(group.title, locale)}
             </h2>
             <ul class="cases-view__grid js-case-card-mid-grid list-unstyled">
                 {group.cases.map((item, index) => (
-                    <li class="cases-view__item" data-reveal="card" data-reveal-delay={index * 0.08}>
+                    <li
+                        class="cases-view__item"
+                        data-case-categories={[item.role, ...item.formats].join(' ')}
+                        data-reveal="card"
+                        data-reveal-delay={index * 0.08}
+                    >
                         <CaseCard item={item} locale={locale} />
                     </li>
                 ))}
@@ -131,12 +139,18 @@ const filters = [
         const saved = readCategory();
         const selected = options.find((option) => option.value === saved) ?? options[0];
 
-        const showCategory = (category: string) => {
+        const showCategory = (input: HTMLInputElement) => {
             for (const group of groups) {
-                group.hidden = category !== '' && !group.dataset.caseGroup?.split(' ').includes(category);
+                const items = group.querySelectorAll<HTMLElement>('[data-case-categories]');
+
+                for (const item of items) {
+                    item.hidden = input.value !== '' && !item.dataset.caseCategories?.split(' ').includes(input.value);
+                }
+
+                group.hidden = !group.querySelector('[data-case-categories]:not([hidden])');
             }
 
-            const shape = `/static/img/key-visual-cases${category ? `-${category}` : ''}.jpg`;
+            const shape = `/static/img/key-visual-${input.dataset.filterShape}.jpg`;
 
             if (catalog.dataset.keyVisualShape === shape) return;
 
@@ -145,7 +159,7 @@ const filters = [
         };
 
         selected.checked = true;
-        showCategory(selected.value);
+        showCategory(selected);
         filters.hidden = false;
 
         let cancel: (() => void) | undefined;
@@ -156,7 +170,7 @@ const filters = [
             if (!(input instanceof HTMLInputElement)) return;
 
             cancel?.();
-            cancel = switchCards(catalog, () => showCategory(input.value));
+            cancel = switchCards(catalog, () => showCategory(input));
 
             try {
                 sessionStorage.setItem(storageKey, input.value);

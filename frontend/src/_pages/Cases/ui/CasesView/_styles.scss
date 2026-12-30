@@ -1,3 +1,4 @@
+@use 'app/css/base/variables' as *;
 @use 'app/css/utils/mixins' as *;
 
 .cases-view {
@@ -42,6 +43,10 @@
     display: flex;
     flex-wrap: wrap;
     column-gap: 8px;
+
+    @include mobile() {
+        column-gap: 4px;
+    }
 }
 
 .cases-view__filter {
@@ -54,19 +59,35 @@
     min-height: 44px;
     cursor: pointer;
 
+    .case-tag {
+        background-color: #141414;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition:
+                color $app-default-duration $app-default-easing,
+                background-color $app-default-duration $app-default-easing,
+                border-color $app-default-duration $app-default-easing;
+        }
+
+        @include mobile() {
+            padding-inline: 6px;
+        }
+    }
+
     &:not(:has(:checked)) {
         @include hover {
             .case-tag {
-                color: #fff;
-                background-color: rgb(255 255 255 / 12%);
+                border-color: $neon;
+                color: $neon-light;
+                background-color: #232323;
             }
         }
     }
 
     &:has(:checked) .case-tag {
-        border-color: rgb(255 255 255 / 56%);
-        color: #fff;
-        background-color: rgb(255 255 255 / 18%);
+        border-color: $neon;
+        color: $neon-light;
+        background-color: color-mix(in srgb, #{$neon} 40%, $body-bg);
     }
 
     &:has(:focus-visible) .case-tag {

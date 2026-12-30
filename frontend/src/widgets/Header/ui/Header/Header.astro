@@ -4,18 +4,18 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getNavItems, LOCALES, type AppLocale } from '@/shared/config';
 import { tp } from '@/shared/lib/formatting';
 
-type Props = HTMLAttributes<'header'> & { hasTranslations: boolean };
+type Props = HTMLAttributes<'header'> & { hasTranslations: boolean; isService: boolean };
 
-const { class: className, hasTranslations, ...props } = Astro.props;
+const { class: className, hasTranslations, isService, ...props } = Astro.props;
 const locale = Astro.currentLocale as AppLocale;
 const homeHref = getRelativeLocaleUrl(locale, '/');
 const currentPath = Astro.url.pathname;
 const currentHash = Astro.url.hash.replace(/^#/, '');
-const pricesHref = `${getRelativeLocaleUrl(locale, '/razrabotka-saytov-pod-klyuch/')}#prices`;
+const pricesHref = isService ? '#prices' : `${getRelativeLocaleUrl(locale, '/razrabotka-saytov-pod-klyuch/')}#prices`;
 const pricesLabel = locale === 'en' ? 'Pricing' : 'Цены';
 const navItems = [
     ...getNavItems(locale, homeHref).map((item) =>
-        item.id === 'contact' && pricesHref === currentPath + '#prices' ? { ...item, href: '#discuss' } : item,
+        item.id === 'contact' && isService ? { ...item, href: '#discuss' } : item,
     ),
     {
         href: pricesHref,

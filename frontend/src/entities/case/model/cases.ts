@@ -23,7 +23,8 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
-        tags: ['Telegram Mini App', 'Frontend', 'Backend', 'SCSS', 'JavaScript', 'Node.js', 'PostgreSQL'],
+        formats: ['telegram'],
+        tags: ['Frontend', 'Backend', 'SCSS', 'JavaScript', 'Node.js', 'PostgreSQL', 'Built with my wife'],
         liveUrl: 'https://t.me/soma_calendar_bot?startapp',
         image: {
             src: '/static/img/cases/soma/cover.jpg',
@@ -99,7 +100,8 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
-        tags: ['Telegram Mini App', 'Frontend', 'Backend', 'SCSS', 'Python', 'SQLite'],
+        formats: ['telegram'],
+        tags: ['Frontend', 'Backend', 'SCSS', 'Python', 'SQLite', 'Built with my wife'],
         liveUrl: 'https://t.me/TrenLogTrackBot?startapp',
         image: {
             src: '/static/img/cases/trenlog/cover.jpg',
@@ -184,6 +186,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
+        formats: ['event'],
         tags: ['Frontend', 'SCSS', 'JavaScript', 'a11y', 'Microdata'],
         featured: true,
         liveUrl: 'https://rusenergyweek.com/',
@@ -269,6 +272,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
+        formats: ['event'],
         tags: ['Frontend', 'SCSS', 'Next.js', 'Three.js', 'Microdata', 'Support'],
         featured: true,
         liveUrl: 'https://oilgasforum.ru/',
@@ -343,8 +347,8 @@ export const CASES: ICase[] = [
         },
         title: { ru: 'Vileda Professional', en: 'Vileda Professional' },
         teaser: {
-            ru: 'B2B-сайт профессиональных решений для уборки: каталог продукции, системы, сегменты и информационные разделы.',
-            en: 'B2B site for professional cleaning solutions: product catalogue, systems, segments and information sections.',
+            ru: 'B2B-магазин инвентаря для профессиональной уборки. Обновил меню, страницу контактов и анимацию на главной.',
+            en: 'A B2B online store for professional cleaning equipment. I updated the menu, contact page and homepage animation.',
         },
         description: {
             ru: [
@@ -357,7 +361,8 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'built',
-        tags: ['Frontend', 'SCSS', 'JavaScript', 'Pug', 'B2B', 'Microdata', 'Support', 'Redesign'],
+        formats: ['shop'],
+        tags: ['B2B', 'Frontend', 'SCSS', 'JavaScript', 'Pug', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://vileda-prof.ru',
         featured: true,
         image: {
@@ -425,6 +430,238 @@ export const CASES: ICase[] = [
         },
     },
     {
+        slug: 'sibfarm',
+        title: { ru: 'Сибфармконтракт', en: 'Sibpharmcontract' },
+        metaDescription: {
+            ru: 'Сопровождение лендинга «Сибфармконтракт». Как я доработал мобильное меню, форму обратной связи и галерею производства.',
+            en: 'Frontend support for the Sibpharmcontract landing page. I improved the mobile menu, contact form and production gallery.',
+        },
+        teaser: {
+            ru: 'Доработал меню, форму связи и галерею на лендинге производителя БАД и косметики.',
+            en: 'I updated the mobile menu, contact form and gallery on a manufacturer’s landing page.',
+        },
+        description: {
+            ru: [
+                'На одной странице «Сибфармконтракт» показывает, как устроено производство. Здесь можно посмотреть фотографии цехов, изучить сертификаты и задать вопрос о сотрудничестве.',
+                'На телефонах меню иногда закрывалось от касания внутри него. Я исправил эту ошибку и убрал смещение шапки при открытии всплывающих окон. В форме «Задать вопрос» поправил оформление полей при автозаполнении и настроил их очистку при закрытии.',
+                'Для фотографий ниже первого экрана добавил отложенную загрузку. В галерее настроил длительность анимации, чтобы снимки сменялись плавнее.',
+            ],
+            en: [
+                'Sibpharmcontract presents its manufacturing process on a single page. Visitors can browse photos of the production facilities, review certificates and send a partnership enquiry.',
+                'On phones, tapping inside the menu sometimes closed it. I fixed the tap handling and kept the header in place when dialogs opened. I also adjusted the styling of autofilled fields and made the contact form clear when closed.',
+                'I added lazy loading for photos below the fold and adjusted the gallery timing for smoother transitions between slides.',
+            ],
+        },
+        role: 'support',
+        formats: ['landing'],
+        tags: ['Frontend', 'TypeScript', 'SCSS', 'GSAP', 'Support'],
+        liveUrl: 'https://sibphcontract.ru/',
+        image: {
+            src: '/static/img/cases/sibfarm/cover.jpg',
+            width: 1024,
+            height: 613,
+            alt: { ru: 'Первый экран лендинга «Сибфармконтракт»', en: 'Sibpharmcontract landing page' },
+        },
+        gallery: [
+            {
+                src: '/static/img/cases/sibfarm/cover.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Первый экран лендинга «Сибфармконтракт»', en: 'Sibpharmcontract landing page' },
+            },
+            {
+                src: '/static/img/cases/sibfarm/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Преимущества производства', en: 'Manufacturing capabilities' },
+            },
+            {
+                src: '/static/img/cases/sibfarm/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: {
+                    ru: 'Этапы производства и входной контроль',
+                    en: 'Production stages and incoming quality control',
+                },
+            },
+            {
+                src: '/static/img/cases/sibfarm/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Галерея производственных помещений', en: 'Production facility photo gallery' },
+            },
+            {
+                src: '/static/img/cases/sibfarm/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Окно с информацией о компании', en: 'Company information dialog' },
+            },
+            {
+                src: '/static/img/cases/sibfarm/gallery-05.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Форма «Задать вопрос»', en: 'Contact form' },
+            },
+        ],
+        icon: { src: '/static/img/cases/sibfarm/icon.png', width: 128, height: 128, alt: 'Sibpharmcontract' },
+    },
+    {
+        slug: 'energoline',
+        title: { ru: 'Энерголайн', en: 'Energoline' },
+        metaDescription: {
+            ru: 'Сопровождение сайта «Энерголайн». Как я адаптировал первую версию для телефонов и планшетов, настроил навигацию по разделам и форму связи.',
+            en: 'Frontend support for Energoline. I adapted the original site for phones and tablets and updated section navigation, equipment lists and the contact form.',
+        },
+        teaser: {
+            ru: 'Адаптировал сайт поставщика энергетического оборудования для телефонов и планшетов. Добавил мобильное меню и форму связи по кнопке «Написать нам».',
+            en: 'I adapted an energy equipment supplier’s website for phones and tablets, added a mobile menu and connected the contact buttons to a form.',
+        },
+        description: {
+            ru: [
+                'В первой версии «Энерголайна» направления работы, проекты и контакты компании помещались на одной странице. Я настроил переходы из меню к нужным разделам и сверстал мобильное меню.',
+                'У каждого направления есть список оборудования. Я настроил его так, чтобы при выборе новой категории предыдущая сворачивалась. Ко всем кнопкам «Написать нам» подключил всплывающую форму. Теперь посетитель может задать вопрос, оставаясь в том же разделе.',
+                'В галерее показана первая версия, над которой я работал. Позже компания вынесла услуги, проекты и новости на отдельные страницы.',
+            ],
+            en: [
+                'The original Energoline website presented services, projects and contact details on one page. I linked the menu to each section and built the mobile navigation.',
+                'Each service includes a list of equipment. I set up the list to close the previous category when a visitor opens another one. Every contact button opens a form without taking visitors away from the section they are reading.',
+                'The gallery shows the original version I worked on. The company has since moved services, projects and news to separate pages.',
+            ],
+        },
+        role: 'support',
+        formats: ['corporate'],
+        tags: ['B2B', 'Frontend', 'Astro', 'TypeScript', 'SCSS', 'Support'],
+        liveUrl: 'https://nrgoline.ru/',
+        image: {
+            src: '/static/img/cases/energoline/cover.jpg',
+            width: 1024,
+            height: 613,
+            alt: { ru: 'Первый экран сайта «Энерголайн»', en: 'Energoline homepage' },
+        },
+        gallery: [
+            {
+                src: '/static/img/cases/energoline/cover.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Первый экран сайта «Энерголайн»', en: 'Energoline homepage' },
+            },
+            {
+                src: '/static/img/cases/energoline/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Раскрытый список бурового оборудования', en: 'Expanded drilling equipment category' },
+            },
+            {
+                src: '/static/img/cases/energoline/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Проекты по поставке и ремонту оборудования', en: 'Equipment supply and repair projects' },
+            },
+            {
+                src: '/static/img/cases/energoline/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'География работы компании', en: 'Regions served by Energoline' },
+            },
+            {
+                src: '/static/img/cases/energoline/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Форма по кнопке «Написать нам»', en: 'Contact form opened from the header' },
+            },
+            {
+                src: '/static/img/cases/energoline/gallery-05.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Раздел «Свяжитесь с нами»', en: 'Contact section' },
+            },
+        ],
+        icon: { src: '/static/img/cases/energoline/icon.png', width: 128, height: 128, alt: 'Energoline' },
+    },
+    {
+        slug: 'bkk',
+        title: { ru: 'БКК', en: 'BKK' },
+        metaDescription: {
+            ru: 'Сопровождение сайта Белгородского консервного комбината. Как я доработал слайдеры, мобильную вёрстку и анимацию на страницах двух брендов.',
+            en: 'Frontend support for Belgorod Cannery. I updated product sliders, mobile layouts and animations on the Znak Zaboty and Soyuz Spelykh brand pages.',
+        },
+        teaser: {
+            ru: 'Доработал страницы брендов «Знак заботы» и «Союз спелых» на сайте Белгородского консервного комбината.',
+            en: 'I updated two brand pages on the Belgorod Cannery website, Znak Zaboty and Soyuz Spelykh.',
+        },
+        description: {
+            ru: [
+                'У каждого бренда на сайте комбината своя страница. На ней можно познакомиться с линейкой продуктов, рассмотреть упаковку и перейти в общий каталог.',
+                'Для «Знака заботы» я добавил продукты в слайдер, скорректировал размер банок и поправил вёрстку для горизонтальной ориентации телефона. На странице бренда «Союз спелых» убрал круговую анимацию во втором блоке.',
+                'На основном сайте доработал кнопку обратной связи и добавил в контакты ссылки на Яндекс Карты и Google Maps.',
+            ],
+            en: [
+                'Each brand has its own page where visitors can explore the product range, see the packaging and open the full catalogue.',
+                'For Znak Zaboty, I added products to the slider, adjusted the size of the cans and fixed the layout on phones in landscape orientation. On the Soyuz Spelykh page, I removed a circular animation from the second section.',
+                'I also updated the contact button on the main site and added links to Yandex Maps and Google Maps on the contact page.',
+            ],
+        },
+        role: 'support',
+        formats: ['corporate'],
+        hasLandingPage: true,
+        tags: ['Frontend', 'JavaScript', 'SCSS', 'GSAP', 'Support'],
+        liveUrl: 'https://belkk.ru/',
+        image: {
+            src: '/static/img/cases/bkk/cover.jpg',
+            width: 1024,
+            height: 613,
+            alt: { ru: 'Бренд «Знак заботы» на главной странице БКК', en: 'Znak Zaboty on the BKK homepage' },
+        },
+        gallery: [
+            {
+                src: '/static/img/cases/bkk/cover.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Бренд «Знак заботы» на главной странице БКК', en: 'Znak Zaboty on the BKK homepage' },
+            },
+            {
+                src: '/static/img/cases/bkk/gallery-01.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Главная страница Белгородского консервного комбината', en: 'Belgorod Cannery homepage' },
+            },
+            {
+                src: '/static/img/cases/bkk/gallery-02.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Производственная линия комбината', en: 'Production line at the cannery' },
+            },
+            {
+                src: '/static/img/cases/bkk/gallery-03.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Первый экран страницы «Знак заботы»', en: 'Znak Zaboty brand page' },
+            },
+            {
+                src: '/static/img/cases/bkk/gallery-04.jpg',
+                width: 1024,
+                height: 613,
+                alt: {
+                    ru: 'Слайдер продуктов без добавления сахара',
+                    en: 'Product slider for the no-added-sugar range',
+                },
+            },
+            {
+                src: '/static/img/cases/bkk/gallery-05.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Упаковки овощей бренда «Союз спелых»', en: 'Soyuz Spelykh vegetable packaging' },
+            },
+            {
+                src: '/static/img/cases/bkk/gallery-06.jpg',
+                width: 1024,
+                height: 613,
+                alt: { ru: 'Преимущества бренда «Союз спелых»', en: 'Soyuz Spelykh brand benefits' },
+            },
+        ],
+        icon: { src: '/static/img/cases/bkk/icon.png', width: 128, height: 128, alt: 'BKK' },
+    },
+    {
         slug: 'chillbase',
         metaDescription: {
             ru: 'Как я поддерживал сайт Chillbase, исправлял ошибки интерфейса и дорабатывал компоненты в рамках существующей архитектуры.',
@@ -432,8 +669,8 @@ export const CASES: ICase[] = [
         },
         title: { ru: 'Chillbase', en: 'Chillbase' },
         teaser: {
-            ru: 'Техническое сопровождение продуктового сайта.',
-            en: 'Technical support for a product site.',
+            ru: 'Для игровой студии Chillbase доработал карту офисов и раздел о карьере.',
+            en: 'I updated the office map and careers section for game studio Chillbase.',
         },
         description: {
             ru: [
@@ -446,7 +683,8 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
-        tags: ['Frontend', 'SCSS', 'product', 'Support'],
+        formats: ['careers', 'corporate'],
+        tags: ['Frontend', 'SCSS', 'Support'],
         liveUrl: 'https://chillbase.net/',
         image: {
             src: '/static/img/cases/chillbase/cover.jpg',
@@ -519,8 +757,8 @@ export const CASES: ICase[] = [
         },
         title: { ru: 'Chipsa', en: 'Chipsa' },
         teaser: {
-            ru: 'Техническое сопровождение корпоративного сайта.',
-            en: 'Technical support for the corporate site.',
+            ru: 'Поддерживаю сайт дизайн-студии. Обновляю вёрстку разделов и дорабатываю интерактивные блоки.',
+            en: 'I maintain the design studio’s website, updating page layouts and refining interactive elements.',
         },
         description: {
             ru: [
@@ -533,6 +771,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
+        formats: ['corporate'],
         tags: ['Frontend', 'SCSS', 'Microdata', 'Support'],
         liveUrl: 'https://chipsa.ru/',
         image: {
@@ -588,8 +827,8 @@ export const CASES: ICase[] = [
         },
         title: { ru: 'VKI', en: 'VKI' },
         teaser: {
-            ru: 'Редизайн и доработка корпоративного сайта.',
-            en: 'Corporate site redesign and refinement.',
+            ru: 'Переработал меню продукции, каталог, карточки товаров и раздел с отзывами.',
+            en: 'I reworked the product menu, catalogue, product pages and reviews.',
         },
         description: {
             ru: [
@@ -602,6 +841,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
+        formats: ['corporate'],
         tags: ['Frontend', 'SCSS', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://vk-ing.ru/',
         image: {
@@ -688,6 +928,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
+        formats: ['shop'],
         tags: ['Frontend', 'SCSS', 'JavaScript', 'Yandex Maps', 'B2B', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://kompozit.online',
         image: {
@@ -749,8 +990,8 @@ export const CASES: ICase[] = [
         },
         title: { ru: 'Заграница', en: 'Zagranitsa' },
         teaser: {
-            ru: 'Техническое сопровождение и контентное обновление сайта.',
-            en: 'Technical support and ongoing content updates.',
+            ru: 'Доработал навигацию по портфолио видеостудии. После просмотра проекта посетитель возвращается к его карточке в списке работ.',
+            en: 'I improved navigation in the video studio’s portfolio. When visitors go back, the list scrolls to the project they just viewed.',
         },
         description: {
             ru: [
@@ -765,6 +1006,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
+        formats: ['portfolio', 'corporate'],
         tags: ['Frontend', 'SCSS', 'media', 'content', 'Microdata', 'Support'],
         liveUrl: 'https://zagranitsa.pro/',
         image: {
@@ -820,8 +1062,8 @@ export const CASES: ICase[] = [
         },
         title: { ru: 'Artlife', en: 'Artlife' },
         teaser: {
-            ru: 'Комплексный редизайн корпоративного сайта.',
-            en: 'Full corporate site redesign.',
+            ru: 'По новому дизайну сверстал главную, каталог сырья и карточки товаров для производителей.',
+            en: 'I implemented the redesigned homepage, ingredients catalogue and product pages for manufacturers.',
         },
         description: {
             ru: [
@@ -834,6 +1076,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
+        formats: ['corporate'],
         tags: ['Frontend', 'SCSS', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://biotech.artlife.ru/',
         image: {
@@ -895,8 +1138,8 @@ export const CASES: ICase[] = [
         },
         title: { ru: 'КДЦ Октябрь', en: 'KDC October' },
         teaser: {
-            ru: 'Техническое сопровождение и развитие функционала.',
-            en: 'Technical support and feature development.',
+            ru: 'Доработал афишу культурного центра. Если у события несколько дат, зритель может выбрать подходящую перед покупкой билета.',
+            en: 'I updated the cultural centre’s event listings so visitors can choose a date before buying tickets to an event with multiple performances.',
         },
         description: {
             ru: [
@@ -909,6 +1152,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
+        formats: ['institution', 'corporate'],
         tags: ['Frontend', 'SCSS', 'JavaScript', 'Support'],
         liveUrl: 'https://kdc-hm.ru/',
         image: {
@@ -978,7 +1222,9 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
-        tags: ['Frontend', 'SCSS', 'education', 'forms', 'Microdata', 'Support'],
+        formats: ['school'],
+        hasLandingPage: true,
+        tags: ['Frontend', 'SCSS', 'forms', 'Microdata', 'Support'],
         liveUrl: 'https://dvizhenie.school',
         image: {
             src: '/static/img/cases/dvizh/cover.jpg',
@@ -1053,6 +1299,8 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'key',
+        formats: ['product'],
+        hasLandingPage: true,
         tags: ['Frontend', 'SCSS', 'Microdata', 'Support', 'Redesign'],
         liveUrl: 'https://eldis24.ru',
         image: {
@@ -1108,8 +1356,8 @@ export const CASES: ICase[] = [
         },
         title: { ru: 'GT Energo', en: 'GT Energo' },
         teaser: {
-            ru: 'Техническое сопровождение и развитие сайта.',
-            en: 'Technical support and site development.',
+            ru: 'Добавляю разделы на сайт энергетической компании и дорабатываю существующие компоненты.',
+            en: 'I build new sections for the energy company’s website and update existing components.',
         },
         description: {
             ru: [
@@ -1122,6 +1370,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
+        formats: ['corporate'],
         tags: ['Frontend', 'SCSS', 'JavaScript', 'Microdata', 'Support'],
         liveUrl: 'https://www.gtenergo.ru',
         image: {
@@ -1191,6 +1440,7 @@ export const CASES: ICase[] = [
             ],
         },
         role: 'support',
+        formats: ['catalogue'],
         tags: ['Frontend', 'SCSS', 'Microdata', 'Support'],
         liveUrl: 'https://daigo.chipsa.design',
         image: {
@@ -1250,7 +1500,7 @@ export const getCaseBySlug = (slug: string): ICase | undefined => CASES.find((it
 
 export const FEATURED_CASES = CASES.filter((item) => item.featured);
 
-const isTelegramMiniApp = (item: ICase): boolean => item.tags.includes('Telegram Mini App');
+const isTelegramMiniApp = (item: ICase): boolean => item.formats.includes('telegram');
 
 export const BUILT_CASES = CASES.filter((item) => item.role === 'built' && !isTelegramMiniApp(item));
 

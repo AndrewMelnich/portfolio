@@ -1,0 +1,44 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { tp } from '@/shared/lib/formatting';
+import { servicePages } from '../../servicePages';
+import { duration, offers, priceFrom } from './prices';
+import { translateOffer } from './translations';
+
+const en = Astro.currentLocale === 'en';
+const locale = en ? 'en' : 'ru';
+const rates = offers.map((offer, index) => ({
+    title: tp(translateOffer(offer.title, en), locale),
+    summary: tp(translateOffer(offer.summary, en).replace('{count}', String(offer.included)), locale),
+    page: servicePages.find((page) => page.offer === index),
+    price: priceFrom(offer.price, en),
+    time: duration(offer, en),
+}));
+---
+
+<ul class="quote__rates list-unstyled">
+    {rates.map(({ title, summary, page, price, time }, index) => (
+        <li class="quote__rate" data-reveal data-reveal-delay={0.08 + index * 0.04}>
+            <div>
+                <h3 class="quote__name h5">
+                    {page ? (
+                        <a
+                            class="quote__service link link--underlined"
+                            href={getRelativeLocaleUrl(locale, `/${page.slug}/`)}
+                            data-press
+                        >
+                            {title}
+                        </a>
+                    ) : (
+                        title
+                    )}
+                </h3>
+                <p class="quote__hint text-s">{summary}</p>
+            </div>
+            <div class="quote__price text-l">
+                {price}
+                <p class="quote__hint text-s">{time}</p>
+            </div>
+        </li>
+    ))}
+</ul>

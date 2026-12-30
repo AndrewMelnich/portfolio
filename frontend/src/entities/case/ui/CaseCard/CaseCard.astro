@@ -7,36 +7,48 @@ import { previewUrl } from '../../lib/preview';
 import type { ICase } from '../../model';
 
 type Props = {
-    item: ICase;
+    item: Pick<ICase, 'slug' | 'title' | 'teaser' | 'image'>;
     locale: AppLocale;
+    horizontal?: boolean;
 } & HTMLAttributes<'a'>;
 
-const { item, locale, class: className, ...props } = Astro.props;
-
+const { item, locale, horizontal, class: className, ...props } = Astro.props;
+const Title = horizontal ? 'h3' : 'span';
 const title = item.title[locale];
+const image = item.image;
 const href = getRelativeLocaleUrl(locale, `cases/${item.slug}`);
 ---
 
-<a class:list={['case-card', 'js-case-card', className]} href={href} {...props} data-press data-case-slug={item.slug}>
+<a
+    class:list={['case-card', 'js-case-card', { 'case-card--horizontal': horizontal }, className]}
+    href={href}
+    {...props}
+    data-press
+    data-case-slug={item.slug}
+>
     <span class="case-card__media" aria-hidden="true">
-        {item.image && (
+        {image && (
             <img
                 class="case-card__image js-case-card__image"
-                src={item.image.src}
-                srcset={`${previewUrl(item.image.src, 480)} 480w, ${previewUrl(item.image.src, 800)} 800w, ${previewUrl(item.image.src, 1024)} 1024w`}
-                sizes="(max-width: 767px) 90vw, (max-width: 1199px) 45vw, 30vw"
+                src={horizontal ? previewUrl(image.src, 480) : image.src}
+                srcset={
+                    horizontal
+                        ? undefined
+                        : `${previewUrl(image.src, 480)} 480w, ${previewUrl(image.src, 800)} 800w, ${previewUrl(image.src, 1024)} 1024w`
+                }
+                sizes={horizontal ? undefined : '(max-width: 767px) 90vw, (max-width: 1199px) 45vw, 30vw'}
                 alt=""
-                width={item.image.width ?? 1440}
-                height={item.image.height ?? 900}
+                width={image.width ?? 1440}
+                height={image.height ?? 900}
                 loading="lazy"
                 decoding="async"
             />
         )}
     </span>
-    <span class="case-card__content">
-        <span class="case-card__title h4">{tp(title, locale)}</span>
+    <div class="case-card__content">
+        <Title class="case-card__title h4">{tp(title, locale)}</Title>
         <span class="case-card__teaser text-s">{tp(item.teaser[locale], locale)}</span>
-    </span>
+    </div>
 </a>
 
 <style lang="scss" is:global>

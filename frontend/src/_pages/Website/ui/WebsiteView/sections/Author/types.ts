@@ -1,1 +1,1 @@
-export type RawProps = {};
+export type { RawProps } from '../../types';

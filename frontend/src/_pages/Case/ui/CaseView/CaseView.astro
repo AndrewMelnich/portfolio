@@ -22,7 +22,30 @@ const roleLabels = {
     support: { ru: 'Техническое сопровождение', en: 'Technical support' },
 } as const;
 const roleLabel = roleLabels[item.role][locale];
-const liveLabels = item.liveUrl?.startsWith('https://t.me/')
+const formatLabels = {
+    telegram: { ru: 'Telegram Mini App', en: 'Telegram Mini App' },
+    event: { ru: 'Сайт мероприятия', en: 'Event website' },
+    landing: { ru: 'Лендинг', en: 'Landing page' },
+    corporate: { ru: 'Корпоративный сайт', en: 'Corporate website' },
+    careers: { ru: 'Карьерный сайт', en: 'Careers website' },
+    product: { ru: 'Сайт продукта', en: 'Product website' },
+    shop: { ru: 'Интернет-магазин', en: 'Online store' },
+    portfolio: { ru: 'Сайт-портфолио', en: 'Portfolio website' },
+    institution: { ru: 'Сайт учреждения', en: 'Institutional website' },
+    school: { ru: 'Сайт онлайн-школы', en: 'Online school' },
+    catalogue: { ru: 'Сайт-каталог', en: 'Catalogue website' },
+};
+const tags = item.formats.map((format) => formatLabels[format][locale]);
+if (item.hasLandingPage) {
+    tags.push(locale === 'en' ? 'Includes a landing page' : 'Лендинг в составе сайта');
+}
+tags.push(...item.tags);
+const isTelegram = item.formats.includes('telegram');
+const pricesPath = isTelegram ? '/telegram-mini-app-pod-klyuch/' : '/razrabotka-saytov-pod-klyuch/';
+const pricesLabels = isTelegram
+    ? { ru: 'Сколько стоит разработка Telegram Mini App', en: 'Telegram Mini App pricing' }
+    : { ru: 'Сколько стоит разработка сайта', en: 'Website pricing' };
+const liveLabels = isTelegram
     ? { ru: 'Открыть в Telegram', en: 'Open in Telegram' }
     : { ru: 'Смотреть сайт', en: 'Visit site' };
 const ctaLabel = locale === 'en' ? 'Discuss a project like this' : 'Обсудить похожий проект';
@@ -90,15 +113,13 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
             ))}
         </div>
 
-        {item.tags.length > 0 && (
-            <ul class="case-view__tags list-unstyled">
-                {item.tags.map((tag, index) => (
-                    <li class="case-view__tag case-tag text-tag" data-reveal data-reveal-delay={index * 0.04}>
-                        {tp(tag, locale)}
-                    </li>
-                ))}
-            </ul>
-        )}
+        <ul class="case-view__tags list-unstyled">
+            {tags.map((tag, index) => (
+                <li class="case-view__tag case-tag text-tag" data-reveal data-reveal-delay={index * 0.04}>
+                    {tp(tag, locale)}
+                </li>
+            ))}
+        </ul>
 
         {item.liveUrl && (
             <p class="case-view__live-wrap" data-reveal>
@@ -114,17 +135,15 @@ const gallery = item.gallery && item.gallery.length > 1 ? item.gallery : null;
             </p>
         )}
 
-        {!item.tags.includes('Telegram Mini App') && (
-            <p class="case-view__cta-wrap" data-reveal>
-                <a
-                    class="case-view__cta text-m link link--underlined"
-                    href={getRelativeLocaleUrl(locale, '/razrabotka-saytov-pod-klyuch/') + '#prices'}
-                    data-press
-                >
-                    {locale === 'en' ? 'Website pricing' : 'Сколько стоит разработка сайта'}
-                </a>
-            </p>
-        )}
+        <p class="case-view__cta-wrap" data-reveal>
+            <a
+                class="case-view__cta text-m link link--underlined"
+                href={getRelativeLocaleUrl(locale, pricesPath) + '#prices'}
+                data-press
+            >
+                {pricesLabels[locale]}
+            </a>
+        </p>
         <p class="case-view__cta-wrap" data-reveal>
             <a
                 class="case-view__cta text-m link link--underlined"

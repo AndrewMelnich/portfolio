@@ -151,6 +151,7 @@ const speculationRules = JSON.stringify({
         {!htmlClass?.includes('error-page') && (
             <Header
                 hasTranslations={hasTranslations}
+                isService={Boolean(meta.serviceTitle)}
                 transition:persist={`site-header-${locale}-${hasTranslations}-${Boolean(meta.serviceTitle)}`}
             />
         )}

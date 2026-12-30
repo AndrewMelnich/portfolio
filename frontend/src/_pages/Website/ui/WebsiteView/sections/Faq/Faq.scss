@@ -51,6 +51,8 @@
     }
 
     @include hover {
+        color: $neon;
+
         :where(.faq__toggle) {
             border-color: $neon;
             background-color: rgba($neon, 0.18);
@@ -120,6 +122,10 @@
             grid-template-rows 420ms $app-default-easing,
             opacity 300ms ease,
             visibility 420ms;
+    }
+
+    .faq__question {
+        transition: color $app-default-duration $app-default-easing;
     }
 
     .faq__item,

@@ -81,8 +81,9 @@ html:has(.quote[open]) {
     [data-back],
     [data-email] {
         min-width: 44px;
+
         @include hover {
-            color: #d7a3fc;
+            color: $neon-light;
         }
     }
 
@@ -98,6 +99,7 @@ html:has(.quote[open]) {
     margin: -14px 0 26px;
 }
 
+.quote__rate,
 .quote__example,
 .quote__row,
 .quote__head,
@@ -108,6 +110,60 @@ html:has(.quote[open]) {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+}
+
+.website__content.quote__overview {
+    @include mobile {
+        .website__heading {
+            margin-bottom: 16px;
+        }
+
+        .website__actions {
+            margin-top: 16px;
+        }
+    }
+}
+
+.quote__rate {
+    align-items: baseline;
+    padding-block: 22px;
+    border-top: 1px solid #383838;
+
+    &:last-child {
+        border-bottom: 1px solid #383838;
+    }
+
+    .quote__hint {
+        margin-top: 6px;
+        color: #aaa;
+        letter-spacing: normal;
+    }
+
+    .quote__service {
+        @include clickable;
+
+        display: inline-block;
+        padding-block: 0;
+    }
+
+    @include mobile {
+        gap: 8px;
+        padding-block: 10px;
+
+        .quote__name {
+            font-size: clamp(16px, 5vw, 20px);
+        }
+    }
+}
+
+.quote__price {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+
+    @include mobile {
+        font-size: clamp(15px, 4.5vw, 18px);
+    }
 }
 
 .quote__example {
@@ -125,8 +181,9 @@ html:has(.quote[open]) {
     .quote__label:last-child {
         white-space: nowrap;
     }
+
     @include hover {
-        color: #d7a3fc;
+        color: $neon-light;
     }
 }
 
@@ -177,10 +234,15 @@ html:has(.quote[open]) {
     }
 
     &:has(:checked) .quote__hint {
-        color: #d7a3fc;
+        color: $neon-light;
     }
+
+    &:has(:focus-visible) {
+        color: $neon-light;
+    }
+
     @include hover {
-        color: #d7a3fc;
+        color: $neon-light;
     }
 }
 
@@ -356,7 +418,38 @@ html:has(.quote[open]) {
     flex: 1;
 }
 
+.quote__quantity,
+.quote__select,
+.quote__comment .quote__field {
+    @include hover {
+        border-color: $neon;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+    .quote__example {
+        @include press($app-press-scale-card);
+
+        transition:
+            color $app-default-duration $app-default-easing,
+            transform $app-press-duration $app-default-easing;
+    }
+
+    .quote__quantity,
+    .quote__select,
+    .quote__comment .quote__field {
+        transition: border-color $app-default-duration $app-default-easing;
+    }
+
+    .quote__close,
+    .quote__adjust,
+    [data-back],
+    [data-email] {
+        transition:
+            color 210ms ease,
+            opacity 240ms ease;
+    }
+
     .quote {
         --quote-backdrop-duration: 300ms;
         --quote-open-duration: 500ms;
@@ -441,16 +534,6 @@ html:has(.quote[open]) {
     }
 
     .quote__controls {
-        .action-button,
-        [data-back],
-        [data-email] {
-            transition:
-                opacity 240ms ease,
-                background-color 210ms ease,
-                border-color 210ms ease,
-                color 210ms ease;
-        }
-
         @starting-style {
             .action-button,
             [data-back],

@@ -1,10 +1,32 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
 const en = Astro.currentLocale === 'en';
-const { class: className, ...props } = Astro.props;
+const locale = en ? 'en' : 'ru';
+const { class: className, service, ...props } = Astro.props;
+const steps: [string, string][] = service?.steps ?? [
+    [
+        en ? 'We set the goals' : 'Выбор страниц',
+        en
+            ? 'Tell me who your customers are and what they ask most often. We’ll decide what to put on the site and agree on a price and timeline.'
+            : 'Расскажите, что вы предлагаете клиентам. Для записи на один курс обычно хватает лендинга. Если курсов много, я предложу каталог с фильтрами по темам и датам.',
+    ],
+    [
+        en ? 'I design the pages' : 'Дизайн и вёрстка',
+        en
+            ? 'I’ll share a site map and suggest what to include in each section. Then I’ll use your copy and photos to design the pages.'
+            : 'Покажу, как будут выглядеть страницы на телефоне и компьютере. Когда утвердим дизайн, сверстаю их и подключу форму заявки. Если есть готовый макет в Figma, начну сразу с вёрстки.',
+    ],
+    [
+        en ? 'We review and launch' : 'Проверка и запуск',
+        en
+            ? 'I’ll build the pages, connect the forms and set up SEO. You’ll get a preview link before we go live. After launch, I can help with updates.'
+            : 'Пришлю ссылку, чтобы вы посмотрели сайт и отправили пробную заявку. После проверки опубликую сайт и настрою его для поиска в Google и Яндексе. Домен и хостинг оплачиваются отдельно.',
+    ],
+];
 ---
 
 <section
@@ -14,33 +36,17 @@ const { class: className, ...props } = Astro.props;
 >
     <div class="website__content">
         <h2 class="website__heading h2" data-reveal="scatter">
-            {en ? 'How it works' : 'Что входит в создание сайта под ключ?'}
+            {service ? tp(service.stepsTitle, locale) : en ? 'How it works' : 'Что входит в создание сайта под ключ?'}
         </h2>
         <ol class="website__steps">
-            <li class="website__step" data-reveal data-reveal-delay="0.08">
-                <h3 class="h4">{en ? 'We set the goals' : 'Выбор страниц'}</h3>
-                <p class="website__description text-m text-description">
-                    {en
-                        ? 'Tell me who your customers are and what they ask most often. We’ll decide what to put on the site and agree on a price and timeline.'
-                        : 'Расскажите, что вы предлагаете клиентам. Для записи на один курс обычно хватает лендинга. Если курсов много, я предложу каталог с фильтрами по темам и датам.'}
-                </p>
-            </li>
-            <li class="website__step" data-reveal data-reveal-delay="0.16">
-                <h3 class="h4">{en ? 'I design the pages' : 'Дизайн и вёрстка'}</h3>
-                <p class="website__description text-m text-description">
-                    {en
-                        ? 'I’ll share a site map and suggest what to include in each section. Then I’ll use your copy and photos to design the pages.'
-                        : 'Покажу, как будут выглядеть страницы на телефоне и компьютере. Когда утвердим дизайн, сверстаю их и подключу форму заявки. Если есть готовый макет в Figma, начну сразу с вёрстки.'}
-                </p>
-            </li>
-            <li class="website__step" data-reveal data-reveal-delay="0.24">
-                <h3 class="h4">{en ? 'We review and launch' : 'Проверка и запуск'}</h3>
-                <p class="website__description text-m text-description">
-                    {en
-                        ? 'I’ll build the pages, connect the forms and set up SEO. You’ll get a preview link before we go live. After launch, I can help with updates.'
-                        : 'Пришлю ссылку, чтобы вы посмотрели сайт и отправили пробную заявку. После проверки опубликую сайт и настрою его для поиска в Google и Яндексе. Домен и хостинг оплачиваются отдельно.'}
-                </p>
-            </li>
+            {steps.map(([title, description], index) => (
+                <li class="website__step" data-reveal data-reveal-delay={(index + 1) * 0.08}>
+                    <h3 class="h4">{service ? tp(title, locale) : title}</h3>
+                    <p class="website__description text-m text-description">
+                        {service ? tp(description, locale) : description}
+                    </p>
+                </li>
+            ))}
         </ol>
     </div>
 </section>

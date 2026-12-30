@@ -2,8 +2,16 @@ import { track, watchPrices } from '../../analytics';
 import { duration, estimate, examples, infrastructure, offers, priceFrom } from './prices';
 import { translateOffer } from './translations';
 
-const drafts = new Map<string, { step: number; fields: FormData }>();
-let lastDraft = 'default';
+type Draft = { step: number; fields: FormData };
+const sessions = new Map<string, { current: string; drafts: Map<string, Draft> }>();
+
+function quoteSession(offer = 'overview') {
+    const session = sessions.get(offer) ?? { current: 'default', drafts: new Map<string, Draft>() };
+
+    sessions.set(offer, session);
+
+    return session;
+}
 
 function initCalculator(dialog: HTMLDialogElement) {
     const en = document.documentElement.lang === 'en';
@@ -11,9 +19,6 @@ function initCalculator(dialog: HTMLDialogElement) {
     const titles = en
         ? ['What do you need?', 'What’s included?', 'Your estimate']
         : ['Что нужно сделать?', 'Что войдёт в работу?', 'Ваш расчёт'];
-    const blockLabel = copy('Блоков на странице — ', 'Sections on the page — ');
-    const pageLabel = copy('Количество страниц — ', 'Number of pages — ');
-    const quantityLabels = [blockLabel, pageLabel, pageLabel, copy('Количество экранов — ', 'Number of screens — ')];
     const nextLabel = copy('Далее', 'Next');
     const summaryLabel = copy('Показать расчёт', 'Show estimate');
     const t = (text: string) => translateOffer(text, en);
@@ -80,16 +85,17 @@ function initCalculator(dialog: HTMLDialogElement) {
         no: copy('нет', 'needed'),
         unknown: copy('уточнить', 'to be confirmed'),
     };
-    let current = lastDraft;
+    const session = quoteSession(form.dataset.offer);
+    const firstStep = form.dataset.offer === undefined ? 0 : 1;
     let step = 0;
 
     function save() {
-        drafts.set(current, { step, fields: new FormData(form) });
+        session.drafts.set(session.current, { step, fields: new FormData(form) });
     }
     function restore(key: string) {
-        current = key;
+        session.current = key;
         form.reset();
-        const saved = drafts.get(key);
+        const saved = session.drafts.get(key);
 
         step = saved?.step ?? 0;
 
@@ -102,10 +108,11 @@ function initCalculator(dialog: HTMLDialogElement) {
             }
         });
     }
-    restore(current);
+    restore(session.current);
     document.addEventListener('astro:before-swap', save, { once: true });
     const counters = [...dialog.querySelectorAll<HTMLElement>('[data-count]')].map((container) => ({
         container,
+        label: container.querySelector('label')!.textContent.trim(),
         input: container.querySelector<HTMLInputElement>('input')!,
         buttons: [...container.querySelectorAll<HTMLButtonElement>('button')],
     }));
@@ -149,7 +156,7 @@ function initCalculator(dialog: HTMLDialogElement) {
         const admin = adminInput.checked;
         const kind = offers.indexOf(offer);
         const summary = rows.map((row) => t(row.label) + ' — ' + priceFrom(row.price, en));
-        const scope = quantityLabels[kind] + quantity(kind);
+        const scope = counters[kind]!.label + ' — ' + quantity(kind);
         const details = (admin ? hosting : hosting.slice(0, 1)).map(
             ({ label, input }) => t(label) + ' — ' + answers[input.value],
         );
@@ -206,8 +213,11 @@ function initCalculator(dialog: HTMLDialogElement) {
         stages.forEach((el, i) => {
             el.hidden = i !== step;
         });
-        find('[data-progress]').textContent = en ? `Step ${step + 1} of 3` : `Шаг ${step + 1} из 3`;
-        back.hidden = step === 0;
+        const position = step + 1 - firstStep;
+        const total = stages.length - firstStep;
+
+        find('[data-progress]').textContent = en ? `Step ${position} of ${total}` : `Шаг ${position} из ${total}`;
+        back.hidden = step === firstStep;
         next.hidden = step === 2;
         setText(next, step ? summaryLabel : nextLabel);
         email.hidden = telegram.hidden = step !== 2;
@@ -243,26 +253,26 @@ function initCalculator(dialog: HTMLDialogElement) {
         }
     };
 
-    function openDraft(key = lastDraft) {
-        lastDraft = key;
+    function openDraft(key: string) {
         track('estimate_open');
 
-        if (key === current) return;
+        if (key === session.current) return;
         save();
         restore(key);
     }
 
     document.querySelectorAll<HTMLElement>('[data-estimate]').forEach((button) => {
         button.onclick = () => {
-            openDraft();
-            show(step);
+            track('estimate_open');
+
+            if (firstStep && !step) track('service_selected', offers[Number(form.dataset.offer)]!.title);
+            show(Math.max(firstStep, step));
         };
     });
 
-    document.querySelectorAll<HTMLElement>('[data-example],[data-format]').forEach((button) => {
-        const example = examples[Number(button.dataset.example)];
-        const kind = example?.offer ?? Number(button.dataset.format);
-        const key = (example ? 'example-' : 'format-') + kind;
+    document.querySelectorAll<HTMLElement>('[data-example]').forEach((button) => {
+        const { offer: kind, selected, admin } = examples[Number(button.dataset.example)]!;
+        const key = 'example-' + button.dataset.example;
 
         button.onclick = () => {
             openDraft(key);
@@ -275,12 +285,10 @@ function initCalculator(dialog: HTMLDialogElement) {
 
             track('service_selected', offers[kind]!.title);
 
-            if (example) {
-                adminInput.checked = example.admin;
-                groups[kind]!.querySelectorAll<HTMLInputElement>('input').forEach((input, index) => {
-                    input.checked = example.selected.includes(index);
-                });
-            }
+            adminInput.checked = admin;
+            groups[kind]!.querySelectorAll<HTMLInputElement>('input').forEach((input, index) => {
+                input.checked = selected.includes(index);
+            });
             kinds[kind]!.checked = true;
             show(1);
         };
@@ -355,8 +363,7 @@ function initCalculator(dialog: HTMLDialogElement) {
         const kind = kinds.findIndex((input) => input.checked);
 
         if (!step) {
-            lastDraft = 'default';
-            current = lastDraft;
+            session.current = 'default';
             track('service_selected', offers[kind]!.title);
         } else {
             track('estimate_ready', offers[kind]!.title);

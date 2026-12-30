@@ -61,15 +61,13 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
                     </li>
                 ))}
             </ul>
-            <div class="case-view__gallery-controls">
+            <div class="case-view__gallery-controls" data-reveal data-reveal-delay={slides.length * 0.05}>
                 <button
                     type="button"
                     class="case-view__gallery-btn case-view__gallery-btn--prev js-case-gallery-prev"
                     aria-label={prevSlideLabel}
                     disabled
                     aria-disabled="true"
-                    data-reveal
-                    data-reveal-delay={slides.length * 0.05}
                 >
                     <svg
                         class="case-view__gallery-icon"
@@ -93,8 +91,6 @@ const { slides, title, galleryLabel, galleryStatus, prevSlideLabel, nextSlideLab
                     type="button"
                     class="case-view__gallery-btn case-view__gallery-btn--next js-case-gallery-next"
                     aria-label={nextSlideLabel}
-                    data-reveal
-                    data-reveal-delay={slides.length * 0.06}
                 >
                     <svg
                         class="case-view__gallery-icon"

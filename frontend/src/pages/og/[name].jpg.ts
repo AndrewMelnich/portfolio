@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import type { APIRoute } from 'astro';
 import sharp from 'sharp';
+import { servicePages } from '@/_pages/Website';
 import { CASES } from '@/entities/case';
 
 export const prerender = true;
@@ -19,6 +20,12 @@ export function getStaticPaths() {
                 ),
             },
         },
+        ...servicePages.map(({ slug, projects }) => ({
+            params: { name: slug },
+            props: {
+                sources: projects.slice(0, projects.length >= 4 ? 4 : 1).map(({ image }) => image.src),
+            },
+        })),
         ...CASES.flatMap(({ slug, image }) =>
             image ? [{ params: { name: slug }, props: { sources: [image.src] } }] : [],
         ),

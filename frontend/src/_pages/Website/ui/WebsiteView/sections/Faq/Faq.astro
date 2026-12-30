@@ -1,19 +1,26 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { duration, estimate, offers, priceFrom } from '../Services/prices';
+import { tp } from '@/shared/lib/formatting';
+import { duration, estimate, formatPrice, offers, priceFrom } from '../Services/prices';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
-const { class: className, ...props } = Astro.props;
+const { class: className, service, ...props } = Astro.props;
 const en = Astro.currentLocale === 'en';
+const locale = en ? 'en' : 'ru';
 const landing = offers[0]!;
+const withDesign = estimate(landing, landing.included, [0]).total;
 const fullPrice = priceFrom(estimate(landing, landing.included, [0, 1, 2]).total, en);
-const [landingTime, corporateTime, promoTime] = offers.map((offer) => duration(offer, en));
-const questions = en
+const [landingTime, corporateTime, shopTime, promoTime] = offers.map((offer) => duration(offer, en));
+const questions: [string, string][] = en
     ? [
           [
               'How much does a landing page cost if I have no design or copy?',
               `${fullPrice} for up to ${landing.included} sections. I’ll design the page, write the copy, choose images, set up an enquiry form and publish the site. Domain registration and hosting are separate.`,
+          ],
+          [
+              'Can you build a landing page from my Figma design?',
+              `Yes. Send me a link to the file. A landing page with up to ${landing.included} sections starts at ${formatPrice(landing.price, en)} using your design, or ${formatPrice(withDesign, en)} if I design it. Both include a responsive layout, an enquiry form and launch.`,
           ],
           [
               'Do I need a full website or will one page do?',
@@ -25,7 +32,7 @@ const questions = en
           ],
           [
               'Why does a site with a catalogue cost more?',
-              'The example above includes filters and an admin panel. Customers can narrow down their choices, and you can add products and update prices yourself. For a small range, a simple page with photos and prices may be enough.',
+              'A filterable catalogue and an admin panel each take extra work. Customers can narrow down their choices, and you can add products and update prices yourself. For a small range, a simple page with photos and prices may be enough.',
           ],
           [
               'What will I pay for after launch?',
@@ -33,7 +40,7 @@ const questions = en
           ],
           [
               'How long does it take to build a website?',
-              `Allow ${landingTime} for a landing page, ${corporateTime} for a company website and ${promoTime} for an animated site. I’ll confirm the launch date once we’ve reviewed the content and features.`,
+              `Allow ${landingTime} for a landing page, ${corporateTime} for a company website, ${shopTime} for an online store and ${promoTime} for an animated site. I’ll confirm the launch date once we’ve reviewed the content and features.`,
           ],
           [
               'Can I pay in stages? Do you use a contract?',
@@ -62,6 +69,10 @@ const questions = en
               `Лендинг из ${landing.included} блоков стоит ${fullPrice}. Я подготовлю макет, напишу тексты, подберу изображения, подключу форму заявки и опубликую сайт. Домен и хостинг оплачиваются отдельно.`,
           ],
           [
+              'Можно заказать вёрстку по макету из Figma?',
+              `Да, пришлите ссылку на макет. Лендинг до ${landing.included} блоков по вашему макету стоит ${priceFrom(landing.price, en)}, с моим дизайном — ${priceFrom(withDesign, en)}. В обоих случаях я адаптирую страницу для телефонов, подключу форму заявки и опубликую сайт.`,
+          ],
+          [
               'Как понять, хватит ли мне лендинга?',
               'Если вы делаете кухни на заказ, на одной странице можно показать работы, объяснить, от чего зависит цена, и предложить вызвать замерщика. А если вы продаёте готовые кухни, удобнее сделать каталог с размерами и ценой каждой модели.',
           ],
@@ -71,7 +82,7 @@ const questions = en
           ],
           [
               'Почему сайт с каталогом стоит дороже?',
-              'В примере выше в цену входят фильтры и панель управления. Покупатель сможет, например, выбрать кухни по ширине. А вы сможете сами добавлять товары и менять цены. Если товаров всего пять, возможно, хватит страницы с фото и ценами.',
+              'К базовой цене добавляется разработка каталога с фильтрами. Если нужно обновлять товары самостоятельно, я подключу панель управления. Покупатель сможет, например, выбрать кухни по ширине, а вы сможете менять цены. Если товаров всего пять, возможно, хватит страницы с фото и ценами.',
           ],
           [
               'За что придётся платить после запуска?',
@@ -79,7 +90,7 @@ const questions = en
           ],
           [
               'Сколько времени займёт разработка?',
-              `На лендинг закладывайте ${landingTime}, на корпоративный сайт — ${corporateTime}, на промосайт с анимацией — ${promoTime}. Точный срок зависит от ваших пожеланий к дизайну и от того, какие функции нужны на сайте.`,
+              `На лендинг закладывайте ${landingTime}, на корпоративный сайт — ${corporateTime}, на интернет-магазин — ${shopTime}, на промосайт с анимацией — ${promoTime}. Точный срок зависит от дизайна и функций сайта.`,
           ],
           [
               'Можно ли платить частями? А заключить договор?',
@@ -113,18 +124,18 @@ const questions = en
         <h2 class="website__heading h2" data-reveal="scatter">
             {en ? 'Frequently asked questions' : 'Частые вопросы'}
         </h2>
-        {questions.map(([question, answer], index) => (
+        {(service?.questions ?? questions).map(([question, answer], index) => (
             <div class="faq__row" data-reveal data-reveal-delay={index * 0.04}>
                 <details class="faq__item">
                     <summary class="faq__question text-l">
                         <span class="faq__number text-s" aria-hidden="true">
                             {String(index + 1).padStart(2, '0')}
                         </span>
-                        {question}
+                        {service ? tp(question, locale) : question}
                         <span class="faq__toggle" aria-hidden="true"></span>
                     </summary>
                     <div class="faq__answer">
-                        <p class="faq__text text-m text-description">{answer}</p>
+                        <p class="faq__text text-m text-description">{service ? tp(answer, locale) : answer}</p>
                     </div>
                 </details>
             </div>

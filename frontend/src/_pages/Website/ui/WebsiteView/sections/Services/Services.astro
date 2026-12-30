@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { SOCIALS } from '@/shared/config';
+import { tp } from '@/shared/lib/formatting';
 import {
     duration,
     estimate,
@@ -13,23 +14,27 @@ import {
     offers,
     priceFrom,
 } from './prices';
+import Rates from './Rates.astro';
 import { translateOffer } from './translations';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
-const { class: className, ...props } = Astro.props;
+const { class: className, service, ...props } = Astro.props;
 const en = Astro.currentLocale === 'en';
+const locale = en ? 'en' : 'ru';
 const copy = (ru: string, english: string) => (en ? english : ru);
+const title = service?.pricing[0] ?? copy('Услуги и цены', 'Services and pricing');
 const telegram = SOCIALS.find((item) => item.id === 'telegram');
-const landing = offers[0]!;
-const withDesign = estimate(landing, landing.included, [0]).total;
-const pages = {
-    label: copy('Количество страниц', 'Number of pages'),
-    minus: copy('Убрать страницу', 'Remove a page'),
-    plus: copy('Добавить страницу', 'Add a page'),
-};
-const quantityFields = [
-    {
+const pricingExamples = examples.filter((item) => item.offer === service?.offer);
+
+function examplePrice(item: (typeof examples)[number]) {
+    const offer = offers[item.offer]!;
+
+    return estimate(offer, offer.included, item.selected, item.admin).total;
+}
+
+const fields = {
+    blocks: {
         label: copy('Блоков на странице', 'Sections on the page'),
         minus: copy('Убрать блок', 'Remove a section'),
         plus: copy('Добавить блок', 'Add a section'),
@@ -38,14 +43,25 @@ const quantityFields = [
             `Count content sections only. Each section after the first five adds ${formatPrice(extraBlockPrice, en)}.`,
         ),
     },
-    ...offers.slice(1, 3).map(({ included }) => ({
-        ...pages,
+    pages: {
+        label: copy('Количество страниц', 'Number of pages'),
+        minus: copy('Убрать страницу', 'Remove a page'),
+        plus: copy('Добавить страницу', 'Add a page'),
         hint: copy(
-            `Страниц в базовой цене — ${included}. За каждую следующую — ${priceFrom(extraPagePrice, false)}.`,
-            `Pages included in the base price: ${included}. Each additional page starts at ${formatPrice(extraPagePrice, en)}.`,
+            `Страниц в базовой цене — {count}. За каждую следующую — ${priceFrom(extraPagePrice, false)}.`,
+            `Pages included in the base price: {count}. Each additional page starts at ${formatPrice(extraPagePrice, en)}.`,
         ),
-    })),
-    {
+    },
+    templates: {
+        label: copy('Шаблонов страниц', 'Page templates'),
+        minus: copy('Убрать шаблон', 'Remove a template'),
+        plus: copy('Добавить шаблон', 'Add a template'),
+        hint: copy(
+            `В цену входят {count} шаблонов. Для всех карточек с одинаковым дизайном нужен один шаблон. Каждый дополнительный — ${priceFrom(extraPagePrice, false)}.`,
+            `Includes {count} templates. Product pages with the same layout count as one template. Each additional template starts at ${formatPrice(extraPagePrice, en)}.`,
+        ),
+    },
+    screens: {
         label: copy('Количество экранов', 'Number of screens'),
         minus: copy('Убрать экран', 'Remove a screen'),
         plus: copy('Добавить экран', 'Add a screen'),
@@ -54,46 +70,40 @@ const quantityFields = [
             `Two screens are included. Each additional screen starts at ${formatPrice(extraScreenPrice, en)}.`,
         ),
     },
-].map((field, index) => ({ ...field, included: offers[index]!.included }));
+};
+const quantityFields = offers.map(({ unit, included }) => ({ ...fields[unit], included }));
 ---
 
 <section
     class:list={['website__section', className]}
     {...props}
     id="prices"
+    aria-labelledby="pricing-title"
     data-key-visual-shape="/static/img/key-visual-calculator.jpg"
 >
-    <div class="website__content">
-        <h2 class="website__heading h2" data-reveal="scatter">
-            {copy('Сколько стоит сделать сайт?', 'Website pricing')}
+    <div class:list={['website__content', { quote__overview: !service }]}>
+        <h2 id="pricing-title" class="website__heading h2" data-reveal="scatter">
+            {tp(title, locale)}
         </h2>
-        <p class="quote__intro text-m" data-reveal data-reveal-delay="0.08">
-            {copy(
-                `Лендинг по вашему макету стоит ${priceFrom(landing.price, false)}, с моим дизайном — ${priceFrom(withDesign, false)}. Корпоративный сайт до ${offers[1]!.included} страниц стоит ${priceFrom(offers[1]!.price, false)} вместе с дизайном. Нажмите на пример, чтобы пересчитать цену.`,
-                'Choose an example to customise or start a new estimate.',
-            )}
-        </p>
-        {examples.map((item, index) => (
-            <button
-                type="button"
-                class="quote__example text-l"
-                data-example={index}
-                data-reveal
-                data-reveal-delay={0.12 + index * 0.04}
-            >
-                <span class="quote__label">
-                    {translateOffer(item.title, en)}
-                    <small class="quote__hint text-s">
-                        {translateOffer(item.description, en)} · {duration(offers[item.offer]!, en)}
-                    </small>
-                </span>
-                <span class="quote__label">
-                    {priceFrom(
-                        estimate(offers[item.offer]!, offers[item.offer]!.included, item.selected, item.admin).total,
-                        en,
-                    )}
-                </span>
-            </button>
+        {service ? (
+            <p class="quote__intro text-m" data-reveal data-reveal-delay="0.08">
+                {tp(service.pricing[1], locale)}
+            </p>
+        ) : (
+            <Rates />
+        )}
+        {pricingExamples.map((item, index) => (
+            <div data-reveal data-reveal-delay={0.12 + index * 0.04}>
+                <button type="button" class="quote__example text-l" data-example={examples.indexOf(item)} data-press>
+                    <span class="quote__label">
+                        {tp(translateOffer(item.title, en), locale)}
+                        <small class="quote__hint text-s">
+                            {tp(translateOffer(item.description, en), locale)} · {duration(offers[item.offer]!, en)}
+                        </small>
+                    </span>
+                    <span class="quote__label">{priceFrom(examplePrice(item), en)}</span>
+                </button>
+            </div>
         ))}
         <div class="website__actions text-lead" data-reveal="instant" data-reveal-delay="0.24">
             <button type="button" class="action-button" data-estimate data-press>
@@ -102,17 +112,17 @@ const quantityFields = [
             {telegram && (
                 <a
                     href={telegram.href}
-                    class="link link--underlined"
+                    class="website__link link link--underlined"
                     target="_blank"
                     rel="noopener noreferrer"
                     data-press
                 >
-                    {copy('Уточнить цену в Telegram', 'Ask about pricing on Telegram')}
+                    {service ? copy('Уточнить цену в Telegram', 'Ask about pricing on Telegram') : 'Telegram'}
                 </a>
             )}
         </div>
     </div>
-    <form class="quote__form text-m" id="quote-form" hidden>
+    <form class="quote__form text-m" id="quote-form" data-offer={service?.offer} hidden>
         <div class="quote__head text-s">
             <span class="quote__label">{copy('Калькулятор стоимости', 'Project estimate')}</span>
             <button type="submit" class="quote__close h4" aria-label={copy('Закрыть калькулятор', 'Close calculator')}>
@@ -126,7 +136,13 @@ const quantityFields = [
             <div data-stage>
                 {offers.map((offer, index) => (
                     <label class="quote__row">
-                        <input class="quote__input" type="radio" name="kind" value={index} checked={index === 0} />
+                        <input
+                            class="quote__input"
+                            type="radio"
+                            name="kind"
+                            value={index}
+                            checked={index === (service?.offer ?? 0)}
+                        />
                         <span class="quote__label">{translateOffer(offer.title, en)}</span>
                         <small class="quote__hint text-s">{priceFrom(offer.price, en)}</small>
                     </label>
@@ -159,7 +175,7 @@ const quantityFields = [
                             </button>
                         </div>
                         <small class="quote__hint text-s">
-                            {hint}{' '}
+                            {hint.replace('{count}', String(included))}{' '}
                             {copy('Итоговая стоимость зависит от сложности.', 'The final price depends on complexity.')}
                         </small>
                     </div>

@@ -2,8 +2,6 @@
 @use 'app/css/utils/mixins' as *;
 
 .action-button {
-    @include press($app-press-scale-card);
-
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -14,7 +12,19 @@
     background-color: rgb(255 255 255 / 8%);
     color: #fff;
 
+    @media (prefers-reduced-motion: no-preference) {
+        @include press($app-press-scale-card);
+
+        transition:
+            color $app-default-duration $app-default-easing,
+            border-color $app-default-duration $app-default-easing,
+            background-color $app-default-duration $app-default-easing,
+            opacity $app-default-duration $app-default-easing,
+            transform $app-press-duration $app-default-easing;
+    }
+
     @include hover {
+        color: $neon-light;
         border-color: $neon;
         background-color: rgb(255 255 255 / 12%);
     }

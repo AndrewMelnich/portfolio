@@ -41,6 +41,9 @@ const breadcrumbs: WithContext<BreadcrumbList> = {
     '@type': 'BreadcrumbList',
     itemListElement: [
         { name: en ? 'Home' : 'Главная', item: home },
+        ...(meta.serviceParent
+            ? [{ name: meta.serviceParent.name, item: new URL(meta.serviceParent.path, home).href }]
+            : []),
         meta.serviceTitle
             ? { name: meta.serviceTitle, item: url }
             : { name: en ? 'Cases' : 'Кейсы', item: new URL('cases/', home).href },

@@ -23,12 +23,15 @@
     color: #fff;
     backdrop-filter: blur(0);
     transition:
+        color $app-default-duration $app-default-easing,
         background-color 0.9s $app-default-easing,
         backdrop-filter 0.9s $app-default-easing,
         transform $app-press-duration $app-default-easing;
 
     @include hover() {
         @include case-card-active;
+
+        color: $neon-light;
     }
 
     @include tablet {
@@ -68,7 +71,7 @@
     filter: grayscale(1);
     transition: filter 0.9s $app-default-easing;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: inherit;
 
     @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -82,19 +85,50 @@
     gap: 10px;
 }
 
-.case-card__title {
-    @include clamp(2);
-
-    min-height: calc(1.1em * 2);
+.case-card__teaser {
+    color: rgb(255 255 255 / 72%);
 }
 
-.case-card__teaser {
-    @include clamp(3);
+.case-card:not(.case-card--horizontal) {
+    .case-card__title {
+        @include clamp(2);
 
-    min-height: calc(1.4em * 3);
-    color: rgb(255 255 255 / 72%);
+        min-height: calc(1.1em * 2);
+    }
+
+    .case-card__teaser {
+        @include clamp(3);
+
+        min-height: calc(1.4em * 3);
+
+        @include mobile {
+            min-height: unset;
+        }
+    }
+}
+
+.case-card--horizontal {
+    flex-direction: row;
+    align-items: center;
+    height: auto;
+
+    .case-card__media {
+        width: min(28%, 180px);
+        border-radius: 10px;
+    }
+
+    .case-card__content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
 
     @include mobile {
-        min-height: unset;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px;
+
+        .case-card__title {
+            font-size: 20px;
+        }
     }
 }

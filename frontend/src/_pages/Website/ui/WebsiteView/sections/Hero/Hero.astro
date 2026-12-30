@@ -1,41 +1,63 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { tp } from '@/shared/lib/formatting';
 import { duration, offers, priceFrom } from '../Services/prices';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
 const en = Astro.currentLocale === 'en';
-const title = en ? 'Website design' : 'Разработка';
-const subtitle = en ? 'and development' : 'сайтов под ключ';
-const { class: className, ...props } = Astro.props;
+const { class: className, service, ...props } = Astro.props;
+const [title, subtitle] =
+    service?.heading ?? (en ? ['Website design', 'and development'] : ['Разработка', 'сайтов под ключ']);
+const locale = en ? 'en' : 'ru';
+const offer = offers[service?.offer ?? 0]!;
+const contactLabel = service
+    ? { ru: 'Заказать', en: 'Get in touch' }
+    : { ru: 'Обсудить проект', en: 'Discuss a project' };
+const projectsLabel =
+    service?.projects.length === 1
+        ? { ru: 'Посмотреть пример', en: 'View example' }
+        : { ru: 'Посмотреть работы', en: 'View work' };
 ---
 
-<section class:list={['website__hero', className]} {...props} data-key-visual-shape="/static/img/key-visual-plane.jpg">
+<section
+    class:list={['website__hero', className]}
+    {...props}
+    data-key-visual-shape={service?.heroShape ?? '/static/img/key-visual-plane.jpg'}
+>
     <div class="website__visual js-key-visual-anchor" aria-hidden="true"></div>
     <div class="website__opening">
         <h1 class="h1" aria-label={title + ' ' + subtitle}>
             <span aria-hidden="true" data-reveal="scatter-instant">
-                {title}
+                {tp(title, locale)}
             </span>
             <br />
             <span aria-hidden="true" data-reveal="scatter-instant" data-reveal-delay="0.12">
-                {subtitle}
+                {tp(subtitle, locale)}
             </span>
         </h1>
         <p class="website__intro text-lead-l text-intro" data-reveal="instant" data-reveal-delay="0.08">
-            {en
-                ? 'I design and build landing pages and company websites. You’ll work directly with me, from the first sketch to launch.'
-                : 'Делаю сайты для бизнеса. Вы общаетесь со мной напрямую. Я сам готовлю дизайн, пишу код и запускаю сайт.'}
+            {service
+                ? tp(service.intro, locale)
+                : en
+                  ? 'I design and build landing pages, company websites and online stores. You’ll work directly with me, from the first sketch to launch.'
+                  : 'Делаю сайты для бизнеса. Вы общаетесь со мной напрямую. Я сам готовлю дизайн, пишу код и запускаю сайт.'}
+            {service?.motionHint && <span class="website__motion-hint text-s">{tp(service.motionHint, locale)}</span>}
         </p>
         <div class="website__actions text-lead" data-reveal="instant" data-reveal-delay="0.24">
-            <a class="website__link link link--underlined" href="#discuss" data-press>
-                {en ? 'Discuss a project' : 'Обсудить проект'}
+            <a
+                class="website__link link link--underlined"
+                href="#discuss"
+                aria-label={en ? undefined : service?.contact[0]}
+                data-press
+            >
+                {contactLabel[locale]}
             </a>
             <a class="website__link link text-intro" href="#prices" data-press>
-                {priceFrom(offers[0]!.price, en)} · {duration(offers[0]!, en)}
+                {priceFrom(offer.price, en)} · {duration(offer, en)}
             </a>
             <a class="website__link link link--underlined" href="#projects" data-press>
-                {en ? 'View work' : 'Посмотреть работы'}
+                {projectsLabel[locale]}
             </a>
         </div>
     </div>

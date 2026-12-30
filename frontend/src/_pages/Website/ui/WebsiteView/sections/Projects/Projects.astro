@@ -1,84 +1,79 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { getRelativeLocaleUrl } from 'astro:i18n';
-import { getCaseBySlug, previewUrl } from '@/entities/case';
+import { CaseCard, getCaseBySlug } from '@/entities/case';
 import type { AppLocale } from '@/shared/config';
+import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
 const locale = Astro.currentLocale as AppLocale;
 const en = locale === 'en';
-const { class: className, ...props } = Astro.props;
-const projects = [
-    {
-        project: getCaseBySlug('composit'),
-        role: en
-            ? 'I helped grow a one-page site into a B2B shop with a catalogue, filters and checkout.'
-            : 'Начал с карты на одностраничном сайте. Когда компания запустила интернет-магазин, я добавил каталог, фильтры и оформление заказа.',
-    },
-    {
-        project: getCaseBySlug('trenlog'),
-        role: en
-            ? 'I built a Telegram Mini App for logging sets, saving workout templates and tracking progress.'
-            : 'Сделал мини-приложение в Telegram, где можно записывать подходы, сохранять тренировки как шаблоны и следить за прогрессом.',
-    },
-    {
-        project: getCaseBySlug('artlife'),
-        role: en
-            ? 'I updated the homepage, ingredients catalogue and product pages for manufacturers.'
-            : 'На сайте Artlife производители выбирают сырьё для своей продукции. Я обновил главную страницу, каталог и карточки товаров.',
-    },
-    {
-        project: getCaseBySlug('ren'),
-        role: en
-            ? 'I built the exhibition and participation pages, adapted them for multiple languages and improved accessibility.'
-            : 'Сверстал страницы о выставке и вариантах участия в форуме. Адаптировал их для разных языков и улучшил доступность.',
-    },
-    {
-        project: getCaseBySlug('dvizh'),
-        role: en
-            ? 'I supported the school for two years, improving course listings and enrolment forms.'
-            : 'Два года поддерживал сайт школы «Движение». Дорабатывал каталог курсов и формы записи.',
-    },
-];
+const { class: className, service, ...props } = Astro.props;
+const heading = service?.projectsTitle ?? (en ? 'Selected work' : 'Примеры работ');
+const projects =
+    service?.projects ??
+    [
+        {
+            project: getCaseBySlug('composit'),
+            teaser: {
+                ru: 'Начал с карты на одностраничном сайте. Когда компания запустила интернет-магазин, я добавил каталог, фильтры и оформление заказа.',
+                en: 'I helped grow a one-page site into a B2B shop with a catalogue, filters and checkout.',
+            },
+        },
+        {
+            project: getCaseBySlug('trenlog'),
+            teaser: {
+                ru: 'Сделал мини-приложение в Telegram, где можно записывать подходы, сохранять тренировки как шаблоны и следить за прогрессом.',
+                en: 'I built a Telegram Mini App for logging sets, saving workout templates and tracking progress.',
+            },
+        },
+        {
+            project: getCaseBySlug('artlife'),
+            teaser: {
+                ru: 'На сайте Artlife производители выбирают сырьё для своей продукции. Я обновил главную страницу, каталог и карточки товаров.',
+                en: 'I updated the homepage, ingredients catalogue and product pages for manufacturers.',
+            },
+        },
+        {
+            project: getCaseBySlug('ren'),
+            teaser: {
+                ru: 'Сверстал страницы о выставке и вариантах участия в форуме. Адаптировал их для разных языков и улучшил доступность.',
+                en: 'I built the exhibition and participation pages, adapted them for multiple languages and improved accessibility.',
+            },
+        },
+        {
+            project: getCaseBySlug('dvizh'),
+            teaser: {
+                ru: 'Два года поддерживал сайт школы «Движение». Дорабатывал каталог курсов и формы записи.',
+                en: 'I supported the school for two years, improving course listings and enrolment forms.',
+            },
+        },
+    ].flatMap(({ project, teaser }) => {
+        if (!project?.image) return [];
+
+        return [{ title: project.title, image: project.image, teaser, slug: project.slug }];
+    });
 ---
 
 <section
     class:list={['website__section', className]}
     {...props}
     id="projects"
+    aria-labelledby="projects-title"
     data-key-visual-shape="/static/img/key-visual-windows.jpg"
 >
     <div class="website__content">
-        <h2 class="website__heading h2" data-reveal="scatter">
-            {en ? 'Selected work' : 'Примеры работ'}
+        <h2 class="website__heading h2" id="projects-title" data-reveal="scatter">
+            {tp(heading, locale)}
         </h2>
-        {projects.map(
-            ({ project, role }, index) =>
-                project && (
-                    <a
-                        class="website__project js-case-card"
-                        href={getRelativeLocaleUrl(locale, `/cases/${project.slug}/`)}
-                        data-case-slug={project.slug}
-                        data-reveal="card"
-                        data-reveal-delay={index * 0.08}
-                        data-press
-                    >
-                        <img
-                            class="website__cover js-case-card__image"
-                            src={previewUrl(project.image.src, 480)}
-                            alt=""
-                            width={project.image.width}
-                            height={project.image.height}
-                            loading="lazy"
-                        />
-                        <div>
-                            <h3 class="h4">{project.title[locale]}</h3>
-                            <p class="website__description text-m text-description">{role}</p>
-                        </div>
-                    </a>
-                ),
-        )}
+        <ul class="website__projects js-case-card-mid-grid list-unstyled">
+            {projects.map((item, index) => (
+                <li data-reveal="card" data-reveal-delay={index * 0.08}>
+                    <CaseCard item={item} locale={locale} horizontal />
+                </li>
+            ))}
+        </ul>
         <div class="website__actions text-lead" data-reveal="instant" data-reveal-delay="0.24">
             <a class="action-button" href="#discuss" data-press>
                 {en ? 'Discuss a similar project' : 'Обсудить похожий проект'}

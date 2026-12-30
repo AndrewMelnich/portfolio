@@ -251,6 +251,10 @@
 .case-view__title {
     max-width: 18ch;
     color: #fff;
+
+    @include mobile {
+        @include responsive-font-size(34px, 40px, 320px, 375px);
+    }
 }
 
 .case-view__lead {

@@ -1,11 +1,13 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { SOCIALS } from '@/shared/config';
+import { tp } from '@/shared/lib/formatting';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'section'> & RawProps;
 const en = Astro.currentLocale === 'en';
-const { class: className, ...props } = Astro.props;
+const locale = en ? 'en' : 'ru';
+const { class: className, service, ...props } = Astro.props;
 const telegram = SOCIALS.find((item) => item.id === 'telegram');
 ---
 
@@ -18,12 +20,14 @@ const telegram = SOCIALS.find((item) => item.id === 'telegram');
 >
     <div class="website__content">
         <h2 class="h2" data-reveal="scatter">
-            {en ? 'Discuss a project' : 'Обсудить проект'}
+            {service ? tp(service.contact[0], locale) : en ? 'Discuss a project' : 'Обсудить проект'}
         </h2>
         <p class="website__intro text-m text-description" data-reveal data-reveal-delay="0.08">
-            {en
-                ? 'Tell me what your business does and when you’d like to launch. If you already have a website, send me a link.'
-                : '«У нас столярная мастерская. Хотим показать работы и принимать заказы на мебель». Для начала хватит такого сообщения. Я уточню детали и скажу, сколько будет стоить сайт и когда он будет готов.'}
+            {service
+                ? tp(service.contact[1], locale)
+                : en
+                  ? 'Tell me what your business does and when you’d like to launch. If you already have a website, send me a link.'
+                  : '«У нас столярная мастерская. Хотим показать работы и принимать заказы на мебель». Для начала хватит такого сообщения. Я уточню детали и скажу, сколько будет стоить сайт и когда он будет готов.'}
         </p>
         <div class="website__channels text-xl" data-reveal data-reveal-delay="0.16">
             {telegram && (

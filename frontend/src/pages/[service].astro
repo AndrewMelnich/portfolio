@@ -1,0 +1,8 @@
+---
+import { getServicePaths, type ServiceProps as Props } from '@/_pages/Website';
+import ServicePage from './_ServicePage.astro';
+
+export const getStaticPaths = () => getServicePaths('ru');
+---
+
+<ServicePage service={Astro.props.service} />

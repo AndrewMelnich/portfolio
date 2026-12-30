@@ -12,18 +12,18 @@ import Steps from './sections/Steps';
 import type { RawProps } from './types';
 
 type Props = HTMLAttributes<'div'> & RawProps;
-const { class: className, ...props } = Astro.props;
+const { class: className, service, ...props } = Astro.props;
 const en = Astro.currentLocale === 'en';
 const reviews: { author: string; quote: string; locale: string }[] = [];
 const published = reviews.filter((review) => review.locale === Astro.currentLocale);
 ---
 
 <div data-website class:list={['website wrapper', className]} {...props}>
-    <Hero />
-    <Services />
-    <Projects />
-    <Formats id="formats" />
-    <Author id="author" />
+    <Hero service={service} />
+    <Services service={service} />
+    <Projects service={service} />
+    {service && <Formats service={service} id="formats" />}
+    <Author service={service} id="author" />
     {published.length > 0 && (
         <section class="website__section" data-key-visual-shape="/static/img/key-visual-hands.jpg">
             <div class="website__content">
@@ -39,15 +39,15 @@ const published = reviews.filter((review) => review.locale === Astro.currentLoca
             </div>
         </section>
     )}
-    <Steps id="steps" />
-    <Faq id="faq" />
-    <Contact />
+    <Steps service={service} id="steps" />
+    <Faq service={service} id="faq" />
+    <Contact service={service} />
     <PageNavigation
         items={[
             { id: 'intro', label: en ? 'Overview' : 'Начало' },
             { id: 'prices', label: en ? 'Pricing' : 'Стоимость' },
             { id: 'projects', label: en ? 'Work' : 'Работы' },
-            { id: 'formats', label: en ? 'Services' : 'Услуги' },
+            ...(service ? [{ id: 'formats', label: en ? 'Structure' : 'Структура' }] : []),
             { id: 'author', label: en ? 'About me' : 'Обо мне' },
             { id: 'steps', label: en ? 'Process' : 'Этапы' },
             { id: 'faq', label: en ? 'FAQ' : 'Вопросы' },
