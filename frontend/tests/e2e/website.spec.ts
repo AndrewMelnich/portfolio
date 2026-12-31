@@ -521,6 +521,16 @@ test('opens the store from a related service on a narrow phone', async ({ page }
     await expect(dialog.getByLabel('Предварительная стоимость')).toHaveText('от 250 000 ₽');
 });
 
+test('keeps the store heading within the page when the viewport narrows', async ({ page }) => {
+    await page.setViewportSize({ width: 428, height: 700 });
+    await openRoute(page, '/internet-magazin-pod-klyuch/');
+    const heading = page.getByRole('heading', { level: 1 });
+
+    await expect(heading).toHaveText('Интернет-магазин под ключ');
+    await page.setViewportSize({ width: 320, height: 700 });
+    expect(await heading.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+});
+
 test('prices animation, interactive 3D and editing on the creative service page', async ({ page }) => {
     const errors = collectErrors(page);
 

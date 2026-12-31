@@ -162,7 +162,11 @@
 
 @include mobile {
     .website__opening .h1 {
-        @include responsive-font-size(34px, 40px, 320px, 368px);
+        @include responsive-font-size(29px, 40px, 320px, 420px);
+
+        .reveal-word {
+            max-width: max-content;
+        }
     }
 
     .website__actions {
